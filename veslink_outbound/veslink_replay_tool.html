@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Veslink outbound replay tool</title>
+<style>
+:root{
+  --surface-2:#ffffff; --surface-1:#f6f5f2; --surface-0:#efeee9;
+  --text-primary:#1f1e1c; --text-secondary:#5f5e5a; --text-muted:#888780;
+  --border:#e2e0d8; --border-strong:#cfcdc3;
+  --accent:#185fa5; --accent-bg:#e6f1fb; --accent-text:#0c447c;
+  --danger:#a32d2d; --danger-bg:#fcebeb; --danger-text:#791f1f;
+  --success:#3b6d11; --success-bg:#eaf3de; --success-text:#27500a;
+  --radius:8px;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --surface-2:#232220; --surface-1:#2c2b28; --surface-0:#1a1918;
+    --text-primary:#f1efe8; --text-secondary:#b4b2a9; --text-muted:#888780;
+    --border:#3a3935; --border-strong:#4a4944;
+    --accent:#85b7eb; --accent-bg:#0c447c; --accent-text:#e6f1fb;
+    --danger:#f09595; --danger-bg:#501313; --danger-text:#fcebeb;
+    --success:#97c459; --success-bg:#173404; --success-text:#eaf3de;
+  }
+}
+*{box-sizing:border-box}
+body{background:var(--surface-0);color:var(--text-primary);margin:0;padding:24px;line-height:1.55}
+.wrap{max-width:980px;margin:0 auto}
+h1{font-size:20px;font-weight:500;margin:0 0 4px}
+h2{font-size:15px;font-weight:500;margin:0 0 10px}
+.sub{color:var(--text-secondary);font-size:13px;margin:0 0 20px}
+.card{background:var(--surface-2);border:0.5px solid var(--border);border-radius:12px;padding:18px 20px;margin-bottom:18px}
+.tabs{display:flex;gap:8px;margin-bottom:14px}
+.tab{padding:6px 14px;border-radius:var(--radius);border:0.5px solid var(--border-strong);background:var(--surface-1);cursor:pointer;font-size:13px;color:var(--text-secondary)}
+.tab.active{background:var(--accent-bg);color:var(--accent-text);border-color:var(--accent)}
+.hidden{display:none}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;color:var(--text-secondary);font-weight:500;font-size:12px;padding:6px 8px;border-bottom:0.5px solid var(--border)}
+td{padding:4px 6px;border-bottom:0.5px solid var(--border)}
+input,textarea,select{width:100%;padding:6px 8px;border:0.5px solid var(--border-strong);border-radius:6px;background:var(--surface-1);color:var(--text-primary);font-size:13px;font-family:inherit}
+textarea{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px}
+button{padding:7px 14px;border-radius:var(--radius);border:0.5px solid var(--border-strong);background:var(--surface-1);color:var(--text-primary);cursor:pointer;font-size:13px}
+button:hover{background:var(--surface-0)}
+button.primary{background:var(--accent-bg);color:var(--accent-text);border-color:var(--accent)}
+button.small{padding:3px 9px;font-size:12px}
+.row-actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.pill{display:inline-block;padding:2px 9px;border-radius:20px;font-size:12px;font-weight:500}
+.pill-warn{background:#faeeda;color:#633806}
+.pill-ok{background:var(--success-bg);color:var(--success-text)}
+.summary{display:flex;gap:24px;margin:14px 0;flex-wrap:wrap}
+.metric{background:var(--surface-1);border-radius:var(--radius);padding:10px 16px;min-width:110px}
+.metric .label{font-size:12px;color:var(--text-secondary)}
+.metric .val{font-size:20px;font-weight:500;margin-top:2px}
+.tenant-block{border:0.5px solid var(--border);border-radius:10px;padding:14px 16px;margin-bottom:12px}
+.tenant-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.tenant-head b{font-size:14px}
+.meta-line{font-size:12px;color:var(--text-secondary);margin:2px 0}
+.payload-box{background:var(--surface-1);border-radius:6px;padding:8px 10px;font-family:ui-monospace,monospace;font-size:11px;word-break:break-all;margin-top:8px;white-space:pre-wrap}
+.copybtn{float:right}
+.dropzone{border:1.5px dashed var(--border-strong);border-radius:10px;padding:22px;text-align:center;color:var(--text-secondary);font-size:13px;cursor:pointer}
+.dropzone:hover{border-color:var(--accent)}
+.note{font-size:12px;color:var(--text-muted);margin-top:6px}
+.toolbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.actions-top{display:flex;gap:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>Veslink outbound replay tool</h1>
+<p class="sub">Build a reports-replay payload grouped by tenant, from a manually entered list, a pasted table, or an uploaded CSV. Mirrors dag_generator.py / bulk_dag_generator.py / group_by_tenant_dag.py.</p>
+
+<div class="card">
+  <h2>1. Enter your records</h2>
+  <div class="tabs">
+    <div class="tab active" id="tab-manual" onclick="switchTab('manual')">Manual entry</div>
+    <div class="tab" id="tab-upload" onclick="switchTab('upload')">Upload / paste CSV</div>
+  </div>
+
+  <div id="panel-manual">
+    <table id="manual-table">
+      <thead>
+        <tr><th style="width:16%">Tenant</th><th style="width:12%">IMO</th><th style="width:20%">Vessel</th><th style="width:18%">Reference ID</th><th style="width:24%">External message ID (optional)</th><th style="width:6%"></th></tr>
+      </thead>
+      <tbody id="manual-tbody"></tbody>
+    </table>
+    <div class="row-actions">
+      <button onclick="addManualRow()"><i class="ti ti-plus"></i> Add row</button>
+      <button onclick="clearRows()">Clear all</button>
+    </div>
+  </div>
+
+  <div id="panel-upload" class="hidden">
+    <div class="dropzone" onclick="document.getElementById('file-input').click()">
+      Click to choose a CSV file, or drag one here<br>
+      <input type="file" id="file-input" accept=".csv,.tsv,.txt" style="display:none" onchange="handleFile(this.files[0])">
+    </div>
+    <p class="note">Expected columns (any order, case-insensitive): Tenant/Company, IMO/ID, Vessel, Reference ID/Code. An External Message ID or Payload column is optional.</p>
+    <h2 style="margin-top:16px">Or paste CSV/TSV text</h2>
+    <textarea id="paste-area" rows="6" placeholder="Tenant,IMO,Vessel,Reference ID
+cmbtech,9941855,Brugge,173kxx8-r8v"></textarea>
+    <div class="row-actions"><button class="primary" onclick="loadPasted()">Load pasted data</button></div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="toolbar"><h2 style="margin:0">2. Loaded data</h2></div>
+  <div class="summary">
+    <div class="metric"><div class="label">Rows</div><div class="val" id="m-rows">0</div></div>
+    <div class="metric"><div class="label">Tenants</div><div class="val" id="m-tenants">0</div></div>
+    <div class="metric"><div class="label">Missing external ID</div><div class="val" id="m-missing">0</div></div>
+  </div>
+  <div class="note">External message ID cells are editable — paste query results directly into the table, or use the merge tool below.</div>
+</div>
+
+<div class="card">
+  <h2>3. Look up missing external message IDs</h2>
+  <p class="sub" style="margin-bottom:10px">For rows with no external message ID, generate the Snowflake SQL to fetch it (grouped by tenant, matched on exact IMO + reference ID pairs), run it, then paste the results back in.</p>
+  <div class="row-actions"><button class="primary" onclick="generateSQL()"><i class="ti ti-code"></i> Generate lookup SQL</button></div>
+  <div id="sql-output"></div>
+
+  <h2 style="margin-top:20px">Merge query results back in</h2>
+  <p class="sub" style="margin-bottom:8px">Paste CSV/TSV with columns Reference ID, External Message ID (IMO optional, recommended for accuracy).</p>
+  <textarea id="merge-area" rows="5" placeholder="reference_id,external_message_id
+173kxx8-r8v,40e2e6ee-f72b-451e-a367-09dd1d583738"></textarea>
+  <div class="row-actions"><button class="primary" onclick="mergeResults()"><i class="ti ti-arrow-merge"></i> Merge into table</button></div>
+  <div id="merge-msg" class="note"></div>
+</div>
+
+<div class="card">
+  <h2>4. Generate DAG payload, grouped by tenant</h2>
+  <div class="row-actions">
+    <button class="primary" onclick="generatePayloads()"><i class="ti ti-hierarchy-2"></i> Generate</button>
+    <button onclick="downloadTxt()"><i class="ti ti-download"></i> Download .txt</button>
+    <button onclick="downloadJson()"><i class="ti ti-download"></i> Download .json</button>
+  </div>
+  <div id="payload-output" style="margin-top:14px"></div>
+</div>
+
+</div>
+
+<script>
+let rows = [];
+let rowSeq = 0;
+
+function newRow(data){
+  data = data || {};
+  return {
+    id: ++rowSeq,
+    tenant: data.tenant || '',
+    imo: data.imo || '',
+    vessel: data.vessel || '',
+    referenceId: data.referenceId || '',
+    externalMessageId: data.externalMessageId || ''
+  };
+}
+
+function switchTab(name){
+  document.getElementById('panel-manual').classList.toggle('hidden', name !== 'manual');
+  document.getElementById('panel-upload').classList.toggle('hidden', name !== 'upload');
+  document.getElementById('tab-manual').classList.toggle('active', name === 'manual');
+  document.getElementById('tab-upload').classList.toggle('active', name === 'upload');
+}
+
+function fieldUpdate(id, field, value){
+  const r = rows.find(x => x.id === id);
+  if(r){ r[field] = value; updateSummary(); }
+}
+
+function addManualRow(data){
+  const r = newRow(data);
+  rows.push(r);
+  const tbody = document.getElementById('manual-tbody');
+  const tr = document.createElement('tr');
+  tr.dataset.id = r.id;
+  tr.innerHTML =
+    '<td><input value="'+esc(r.tenant)+'" oninput="fieldUpdate('+r.id+',\'tenant\',this.value)"></td>'+
+    '<td><input value="'+esc(r.imo)+'" oninput="fieldUpdate('+r.id+',\'imo\',this.value)"></td>'+
+    '<td><input value="'+esc(r.vessel)+'" oninput="fieldUpdate('+r.id+',\'vessel\',this.value)"></td>'+
+    '<td><input value="'+esc(r.referenceId)+'" oninput="fieldUpdate('+r.id+',\'referenceId\',this.value)"></td>'+
+    '<td><input value="'+esc(r.externalMessageId)+'" oninput="fieldUpdate('+r.id+',\'externalMessageId\',this.value)"></td>'+
+    '<td><button class="small" onclick="removeRow('+r.id+')"><i class="ti ti-trash"></i></button></td>';
+  tbody.appendChild(tr);
+  updateSummary();
+}
+
+function removeRow(id){
+  rows = rows.filter(r => r.id !== id);
+  const tr = document.querySelector('tr[data-id="'+id+'"]');
+  if(tr) tr.remove();
+  updateSummary();
+}
+
+function clearRows(){
+  rows = [];
+  document.getElementById('manual-tbody').innerHTML = '';
+  updateSummary();
+}
+
+function esc(s){
+  return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function parseDelimited(text){
+  text = text.replace(/\r\n/g,'\n').replace(/\r/g,'\n').trim();
+  const lines = text.split('\n').filter(l => l.trim().length);
+  const delim = lines[0] && lines[0].indexOf('\t') !== -1 ? '\t' : ',';
+  return lines.map(line => {
+    const out = [];
+    let cur = '', inQuotes = false;
+    for(let i=0;i<line.length;i++){
+      const ch = line[i];
+      if(ch === '"'){
+        if(inQuotes && line[i+1] === '"'){ cur += '"'; i++; }
+        else inQuotes = !inQuotes;
+      } else if(ch === delim && !inQuotes){
+        out.push(cur); cur = '';
+      } else cur += ch;
+    }
+    out.push(cur);
+    return out.map(c => c.trim());
+  });
+}
+
+function mapColumns(header){
+  const idx = { tenant:-1, imo:-1, vessel:-1, ref:-1, ext:-1 };
+  header.forEach((col, i) => {
+    const c = col.toLowerCase().replace(/[_ ]/g,'');
+    if(c.includes('externalmessage') || c === 'payload') idx.ext = i;
+    else if(c.includes('tenant') || c.includes('company')) idx.tenant = i;
+    else if(c.includes('reference') || c === 'code') idx.ref = i;
+    else if(c.includes('imo') || c === 'id') idx.imo = i;
+    else if(c.includes('vessel')) idx.vessel = i;
+  });
+  return idx;
+}
+
+function loadParsedRows(table){
+  if(!table.length) return;
+  const header = table[0];
+  const idx = mapColumns(header);
+  if(idx.tenant === -1 || idx.imo === -1 || idx.ref === -1){
+    alert('Could not find Tenant, IMO, and Reference ID columns. Headers found: ' + header.join(', '));
+    return;
+  }
+  clearRows();
+  for(let i=1;i<table.length;i++){
+    const r = table[i];
+    if(!r.length || r.every(c => !c)) continue;
+    addManualRow({
+      tenant: r[idx.tenant] || '',
+      imo: r[idx.imo] || '',
+      vessel: idx.vessel !== -1 ? (r[idx.vessel] || '') : '',
+      referenceId: r[idx.ref] || '',
+      externalMessageId: idx.ext !== -1 ? (r[idx.ext] || '') : ''
+    });
+  }
+  switchTab('manual');
+}
+
+function handleFile(file){
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = e => loadParsedRows(parseDelimited(e.target.result));
+  reader.readAsText(file);
+}
+
+function loadPasted(){
+  const text = document.getElementById('paste-area').value;
+  if(!text.trim()){ alert('Paste some CSV or TSV data first.'); return; }
+  loadParsedRows(parseDelimited(text));
+}
+
+function updateSummary(){
+  const valid = rows.filter(r => r.tenant && r.imo && r.referenceId);
+  const tenants = new Set(valid.map(r => r.tenant.trim()));
+  const missing = valid.filter(r => !r.externalMessageId).length;
+  document.getElementById('m-rows').textContent = valid.length;
+  document.getElementById('m-tenants').textContent = tenants.size;
+  document.getElementById('m-missing').textContent = missing;
+}
+
+function sqlLiteral(v){
+  if(v === '' || v === null || v === undefined) return 'NULL';
+  if(/^-?\d+$/.test(v)) return v;
+  return "'" + String(v).replace(/'/g,"''") + "'";
+}
+
+function generateSQL(){
+  const valid = rows.filter(r => r.tenant && r.imo && r.referenceId && !r.externalMessageId);
+  const out = document.getElementById('sql-output');
+  if(!valid.length){
+    out.innerHTML = '<p class="note">No rows are missing an external message ID.</p>';
+    return;
+  }
+  const groups = {};
+  valid.forEach(r => {
+    const t = r.tenant.trim();
+    (groups[t] = groups[t] || []).push(r);
+  });
+  let html = '';
+  Object.keys(groups).forEach(tenant => {
+    const rs = groups[tenant];
+    const values = rs.map(r => '  (' + sqlLiteral(r.imo) + ', ' + sqlLiteral(r.referenceId) + ')').join(',\n');
+    const sql =
+'select flt.tenant, flt.imo, flt.reference_id, flt.external_message_id, flt.ingestion_time\n' +
+'from prod_customer_data.veson_outbound.VESSEL_REPORTING_RAW_REPORTS_FLATTENED flt\n' +
+'join (\n  values\n' + values + '\n) as v(imo, reference_id)\n' +
+'  on flt.imo = v.imo and flt.reference_id = v.reference_id\n' +
+'where flt.tenant = ' + sqlLiteral(tenant) + '\n' +
+'qualify row_number() over (partition by flt.imo, flt.reference_id order by flt.ingestion_time desc) = 1;';
+    const boxId = 'sql-' + tenant.replace(/[^a-z0-9]/gi,'');
+    html += '<div style="margin-top:12px"><b>' + esc(tenant) + '</b> (' + rs.length + ' row(s))'
+      + '<button class="small copybtn" onclick="copyText(\''+boxId+'\')"><i class="ti ti-copy"></i> Copy</button>'
+      + '<textarea id="'+boxId+'" rows="'+Math.min(12, values.split('\n').length+6)+'" readonly>'+esc(sql)+'</textarea></div>';
+  });
+  out.innerHTML = html;
+}
+
+function mergeResults(){
+  const text = document.getElementById('merge-area').value;
+  const msg = document.getElementById('merge-msg');
+  if(!text.trim()){ msg.textContent = 'Paste query results first.'; return; }
+  const table = parseDelimited(text);
+  if(!table.length){ msg.textContent = 'Nothing parsed.'; return; }
+  let header = table[0].map(h => h.toLowerCase().replace(/[_ ]/g,''));
+  let startRow = 1;
+  let refIdx = header.findIndex(h => h.includes('reference'));
+  let extIdx = header.findIndex(h => h.includes('external') || h.includes('message'));
+  let imoIdx = header.findIndex(h => h.includes('imo'));
+  if(refIdx === -1 || extIdx === -1){
+    refIdx = 0; extIdx = table[0].length > 2 ? 2 : 1; imoIdx = table[0].length > 2 ? 1 : -1;
+    startRow = 0;
+  }
+  let updated = 0;
+  for(let i=startRow;i<table.length;i++){
+    const r = table[i];
+    if(!r.length) continue;
+    const refVal = (r[refIdx] || '').trim();
+    const extVal = (r[extIdx] || '').trim();
+    const imoVal = imoIdx !== -1 ? (r[imoIdx] || '').trim() : null;
+    if(!refVal || !extVal) continue;
+    rows.forEach(row => {
+      if(row.referenceId.trim() === refVal && (imoVal === null || row.imo.trim() === imoVal)){
+        row.externalMessageId = extVal;
+        updated++;
+        const tr = document.querySelector('tr[data-id="'+row.id+'"]');
+        if(tr){ tr.children[4].querySelector('input').value = extVal; }
+      }
+    });
+  }
+  msg.textContent = updated + ' row(s) updated.';
+  updateSummary();
+}
+
+let lastPayloads = [];
+
+function buildPayloads(){
+  const valid = rows.filter(r => r.tenant && r.imo && r.referenceId);
+  const groups = {};
+  valid.forEach(r => {
+    const t = r.tenant.trim();
+    (groups[t] = groups[t] || []).push(r);
+  });
+  const result = [];
+  Object.keys(groups).sort().forEach(tenant => {
+    const rs = groups[tenant];
+    const usedFallback = rs.some(r => !r.externalMessageId);
+    const referenceIds = rs.map(r => r.externalMessageId ? r.externalMessageId.trim() : r.referenceId.trim());
+    const inner = {
+      "reports-replay": true,
+      "tenant": tenant,
+      "reference-ids": referenceIds,
+      "external-message-flag": true
+    };
+    const outer = { event: JSON.stringify(inner) };
+    result.push({
+      tenant,
+      imos: rs.map(r => r.imo.trim()),
+      referenceIdsRaw: rs.map(r => r.referenceId.trim()),
+      usedFallback,
+      payload: JSON.stringify(outer)
+    });
+  });
+  return result;
+}
+
+function generatePayloads(){
+  lastPayloads = buildPayloads();
+  const out = document.getElementById('payload-output');
+  if(!lastPayloads.length){
+    out.innerHTML = '<p class="note">No valid rows yet. Add Tenant, IMO, and Reference ID for at least one row.</p>';
+    return;
+  }
+  let html = '';
+  lastPayloads.forEach((p, i) => {
+    const boxId = 'payload-' + i;
+    html += '<div class="tenant-block">'
+      + '<div class="tenant-head"><b>' + esc(p.tenant) + '</b>'
+      + (p.usedFallback ? '<span class="pill pill-warn">using raw reference ID for some rows</span>' : '<span class="pill pill-ok">all external IDs resolved</span>')
+      + '</div>'
+      + '<div class="meta-line">IMOs: ' + esc(p.imos.join(', ')) + '</div>'
+      + '<div class="meta-line">Reference IDs: ' + esc(p.referenceIdsRaw.join(', ')) + '</div>'
+      + '<div class="meta-line">Ref ID count: ' + p.referenceIdsRaw.length + '</div>'
+      + '<button class="small copybtn" onclick="copyText(\''+boxId+'\')"><i class="ti ti-copy"></i> Copy payload</button>'
+      + '<div class="payload-box" id="'+boxId+'-display">' + esc(p.payload) + '</div>'
+      + '<textarea id="'+boxId+'" style="display:none">'+esc(p.payload)+'</textarea>'
+      + '</div>';
+  });
+  out.innerHTML = html;
+}
+
+function copyText(id){
+  const el = document.getElementById(id);
+  const text = el.value !== undefined ? el.value : el.textContent;
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+  } else {
+    fallbackCopy(text);
+  }
+}
+
+function fallbackCopy(text){
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.left = '-9999px';
+  document.body.appendChild(ta);
+  ta.select();
+  try{ document.execCommand('copy'); } catch(e){}
+  document.body.removeChild(ta);
+}
+
+function downloadBlob(filename, content, type){
+  const blob = new Blob([content], { type: type });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+function downloadTxt(){
+  const payloads = lastPayloads.length ? lastPayloads : buildPayloads();
+  if(!payloads.length){ alert('Generate the payload first.'); return; }
+  let text = '='.repeat(80) + '\nVESLINK OUTBOUND - REPLAY PAYLOAD OUTPUT\n' + '='.repeat(80) + '\n\n';
+  payloads.forEach((p, i) => {
+    text += '[' + (i+1) + '] Tenant: ' + p.tenant + '\n';
+    text += '    IMOs          : ' + p.imos.join(', ') + '\n';
+    text += '    Reference IDs : ' + p.referenceIdsRaw.join(', ') + '\n';
+    text += '    Ref ID Count  : ' + p.referenceIdsRaw.length + '\n';
+    text += '    Payload       : ' + p.payload + '\n';
+    text += '-'.repeat(80) + '\n';
+  });
+  text += '\nTotal Tenants Processed: ' + payloads.length + '\n';
+  downloadBlob('table_output.txt', text, 'text/plain');
+}
+
+function downloadJson(){
+  const payloads = lastPayloads.length ? lastPayloads : buildPayloads();
+  if(!payloads.length){ alert('Generate the payload first.'); return; }
+  downloadBlob('dag_payloads.json', JSON.stringify(payloads, null, 2), 'application/json');
+}
+
+for(let i=0;i<3;i++) addManualRow();
+</script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tabler-icons/2.44.0/iconfont/tabler-icons.min.css">
+</body>
+</html>

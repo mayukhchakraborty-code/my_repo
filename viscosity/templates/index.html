@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>ZeroNorth Report Editor</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<style>
+  body{font-family:'Inter',system-ui,sans-serif;}
+  .locked{background:#f8fafc!important;color:#94a3b8!important;cursor:not-allowed!important;}
+  .fade-in{animation:fi .15s ease;}
+  @keyframes fi{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
+  .tab-active{border-bottom:2px solid #2563eb;color:#2563eb;font-weight:600;}
+  .tab-inactive{border-bottom:2px solid transparent;color:#64748b;}
+  .tab-inactive:hover{color:#334155;}
+  input[type=number]::-webkit-inner-spin-button{opacity:.4;}
+  ::-webkit-scrollbar{width:6px;height:6px;}
+  ::-webkit-scrollbar-track{background:#f1f5f9;}
+  ::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:3px;}
+  .truncate-cell{max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+</style>
+</head>
+<body class="bg-slate-50 min-h-screen">
+<div id="root"></div>
+<script type="text/babel">
+const { useState, useCallback, useRef, useMemo, useEffect } = React;
+
+/* ─────────────────────────── constants ─────────────────────────── */
+const CONSUMPTION_TYPES = new Set(['PORT','SEA','ARRIVAL','DEPARTURE']);
+const ALL_GRADES = ['hsfo','vlsfo','hsmgo','ulsfo','mgo','mdo','ulsmgo','lng',
+  'hsfoBio','ulsfoBio','mgoBio','propane','butane','methanol','ethanol',
+  'bioOther','lsfo','hydrogen','ammonia','bioDiesel','bioLNG','bioMethanol',
+  'bioH2','hvo','eDiesel','eMethanol','eLNG','eH2','eNH3','eLPG','eDME'];
+const TYPE_COLOR = {
+  PORT:'bg-blue-100 text-blue-800',SEA:'bg-emerald-100 text-emerald-800',
+  ARRIVAL:'bg-amber-100 text-amber-800',DEPARTURE:'bg-purple-100 text-purple-800',
+  FUEL_OIL_BUNKER:'bg-orange-100 text-orange-800',LUBE_OIL_BUNKER:'bg-cyan-100 text-cyan-800',
+  GARBAGE:'bg-red-100 text-red-800',FUEL_STOCK:'bg-teal-100 text-teal-800',
+};
+const LOADING_CONDITIONS = ['BALLAST','LADEN'];
+const BEAUFORT_SCALE = Array.from({length:13},(_,i)=>i);
+
+/* ─────────────────────────── utilities ─────────────────────────── */
+function deepClone(o){return JSON.parse(JSON.stringify(o));}
+
+function fmtUtc(s){
+  if(!s) return '—';
+  return s.replace('T',' ').replace(/\.\d+Z$/,'').replace('+00:00','').slice(0,16)+' UTC';
+}
+
+function parseDMS(str){
+  if(!str) return null;
+  const m=str.match(/(\d+)[°]([0-9.]+)[''′]([NSEW])/u);
+  if(!m) return null;
+  const v=parseFloat(m[1])+parseFloat(m[2])/60;
+  return (m[3]==='S'||m[3]==='W')?-v:v;
+}
+
+function getSection(r,type){return(r?.sections||[]).find(s=>s.type===type)||null;}
+function getSectionData(r,type){return getSection(r,type)?.data||{};}
+
+function getEnabledGrades(r){
+  const bg=getSectionData(r,'CONSUMPTION').bunkerGrades;
+  return Array.isArray(bg)?bg.filter(g=>g.enabled):[];
+}
+
+function safeDate(s){
+  return s.replace(/:/g,'-').replace(/\+00-00$|\+00:00$/,'Z');
+}
+function makeReportId(finishUtc,type,sub,idx){
+  const f=new Date(finishUtc),p=(n,l=2)=>String(n).padStart(l,'0');
+  const fp=`${p(f.getUTCFullYear()%100)}${p(f.getUTCMonth()+1)}${p(f.getUTCDate())}${p(f.getUTCHours())}${p(f.getUTCMinutes())}`;
+  const sp=`${p(sub.getUTCFullYear()%100)}${p(sub.getUTCMonth()+1)}${p(sub.getUTCDate())}${p(sub.getUTCHours())}${p(sub.getUTCMinutes())}${p(sub.getUTCSeconds())}`;
+  return `${fp}-${type}_${sp}${p(idx)}`;
+}
+function makeFilename(imo,refId,type,finishUtc){
+  return `${imo}-${refId||'noid'}-${type}-${safeDate(finishUtc)}.json`;
+}
+function buildOfflineMeta(orig,sub,ver){
+  return{
+    creationDate:orig?.creationDate,
+    submittedDate:sub.toISOString().split('.')[0]+'+00:00',
+    version:ver,browser:orig?.browser||'chrome',
+    browserVersion:orig?.browserVersion||'147.0.0',
+    sendFromOfflineApp:true,offlineVesselAppVersion:ver,
+    customReport:orig?.customReport||false,template:orig?.template,
+    validationWarnings:orig?.validationWarnings||{},
+  };
+}
+function buildSubmission(report,auth,idx,sub,ver){
+  const r=deepClone(report);
+  const origId=r.reportId;
+  delete r.local;
+  r.editedFromReportId=origId;
+  r.reportId=makeReportId(r.finishDateUTC,r.type,sub,idx);
+  r.meta=buildOfflineMeta(r.meta,sub,ver);
+  return{
+    item:{body:r,type:'report'},
+    auth:{tenant:auth.tenant,imo:r.imo,token:auth.token},
+    type:'email-ingest-plain',
+  };
+}
+
+/* recalculate system fields after manual edits */
+function recalcSection(type,data){
+  const d={...data};
+  if(type==='REPORTING_PERIOD'){
+    try{
+      const s=new Date((d.startDate||'')+(d.timezoneStart||''));
+      const f=new Date((d.finishDate||'')+(d.timezoneEnd||''));
+      const h=(f-s)/3600000;
+      if(!isNaN(h)&&h>0) d.durationHours=Math.round(h*100)/100;
+    }catch(_){}
+  }
+  if(type==='NAUTICAL_LOG'){
+    if(d.draughtAft!=null&&d.draughtFore!=null)
+      d.trim=Math.round((d.draughtAft-d.draughtFore)*1000)/1000;
+    const la=parseDMS(d.coordinateLatitudeString);
+    if(la!=null) d.coordinateLatitude=String(la);
+    const lo=parseDMS(d.coordinateLongitudeString);
+    if(lo!=null) d.coordinateLongitude=String(lo);
+    if(d.tripCounterGps!=null&&d.previousTripCounterGps!=null)
+      d.distanceOverGround=Math.round((d.tripCounterGps-d.previousTripCounterGps)*100)/100;
+    if(d.tripCounterLog!=null&&d.previousTripCounterLog!=null)
+      d.distanceThroughWater=Math.round((d.tripCounterLog-d.previousTripCounterLog)*100)/100;
+  }
+  return d;
+}
+
+/* ─────────────────────────── tiny UI atoms ─────────────────────── */
+function Badge({label,type}){
+  const cls=TYPE_COLOR[type]||'bg-slate-100 text-slate-700';
+  return<span className={`px-2 py-0.5 rounded text-xs font-semibold ${cls}`}>{label}</span>;
+}
+function Pill({children,color='blue'}){
+  const map={blue:'bg-blue-100 text-blue-700',green:'bg-green-100 text-green-700',
+    amber:'bg-amber-100 text-amber-700',slate:'bg-slate-100 text-slate-600'};
+  return<span className={`px-1.5 py-0.5 rounded text-xs ${map[color]||map.slate}`}>{children}</span>;
+}
+function LockIcon(){
+  return<svg className="w-3.5 h-3.5 inline mr-1 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
+      d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+  </svg>;
+}
+function Spinner(){
+  return<svg className="animate-spin h-4 w-4 text-current" fill="none" viewBox="0 0 24 24">
+    <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"/>
+    <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z"/>
+  </svg>;
+}
+function Toast({msg,kind,onDismiss}){
+  const colors={success:'bg-green-600',error:'bg-red-600',info:'bg-blue-600'};
+  useEffect(()=>{const t=setTimeout(onDismiss,4000);return()=>clearTimeout(t);},[]);
+  return<div className={`fixed bottom-6 right-6 z-50 flex items-center gap-3 px-4 py-3 rounded-lg text-white shadow-lg text-sm ${colors[kind]||colors.info} fade-in`}>
+    <span>{msg}</span>
+    <button onClick={onDismiss} className="opacity-70 hover:opacity-100">✕</button>
+  </div>;
+}
+
+/* ─────────────────────────── field inputs ───────────────────────── */
+function Field({label,value,locked,onChange,type='text',unit,min,max,step,options,hint}){
+  const baseInput='w-full rounded border px-2.5 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400';
+  const lockedCls='locked border-slate-200';
+  const editCls='border-slate-300 bg-white';
+  if(type==='checkbox'){
+    return<label className="flex items-center gap-2 text-sm cursor-pointer select-none">
+      <input type="checkbox" checked={!!value} disabled={locked}
+        onChange={e=>onChange&&onChange(e.target.checked)}
+        className="rounded border-slate-300 text-blue-600 focus:ring-blue-400"/>
+      <span className={locked?'text-slate-400':'text-slate-700'}>{locked&&<LockIcon/>}{label}</span>
+    </label>;
+  }
+  if(type==='select'){
+    return<div>
+      <label className="block text-xs font-medium text-slate-500 mb-1">{locked&&<LockIcon/>}{label}</label>
+      <select value={value??''} disabled={locked}
+        onChange={e=>onChange&&onChange(e.target.value)}
+        className={`${baseInput} ${locked?lockedCls:editCls}`}>
+        {(options||[]).map(o=><option key={o} value={o}>{o}</option>)}
+      </select>
+    </div>;
+  }
+  if(type==='textarea'){
+    return<div>
+      <label className="block text-xs font-medium text-slate-500 mb-1">{label}</label>
+      <textarea value={value??''} disabled={locked} rows={3}
+        onChange={e=>onChange&&onChange(e.target.value)}
+        className={`${baseInput} resize-none ${locked?lockedCls:editCls}`}/>
+    </div>;
+  }
+  return<div>
+    <label className="block text-xs font-medium text-slate-500 mb-1">
+      {locked&&<LockIcon/>}{label}{unit&&<span className="ml-1 text-slate-400 font-normal">({unit})</span>}
+    </label>
+    <div className="relative">
+      <input type={type==='number'?'number':'text'} value={value??''}
+        disabled={locked} min={min} max={max} step={step}
+        onChange={e=>onChange&&onChange(type==='number'?(e.target.value===''?'':parseFloat(e.target.value)):e.target.value)}
+        className={`${baseInput} ${locked?lockedCls:editCls}`}/>
+    </div>
+    {hint&&<p className="text-xs text-slate-400 mt-0.5">{hint}</p>}
+  </div>;
+}
+
+/* ─────────────────────────── section editors ────────────────────── */
+function ReportingPeriodEditor({data,onChange}){
+  const set=(k,v)=>onChange(recalcSection('REPORTING_PERIOD',{...data,[k]:v}));
+  return<div className="grid grid-cols-2 gap-3">
+    <Field label="Start Date" value={data.startDate} onChange={v=>set('startDate',v)} hint="Local time"/>
+    <Field label="Start Timezone" value={data.timezoneStart} onChange={v=>set('timezoneStart',v)}/>
+    <Field label="Finish Date" value={data.finishDate} onChange={v=>set('finishDate',v)}/>
+    <Field label="Finish Timezone" value={data.timezoneEnd} onChange={v=>set('timezoneEnd',v)}/>
+    <Field label="Duration" value={data.durationHours} unit="hrs" type="number" locked/>
+  </div>;
+}
+
+function GeneralEditor({data,onChange}){
+  const set=(k,v)=>onChange({...data,[k]:v});
+  return<div className="grid grid-cols-2 gap-3">
+    <Field label="Vessel Name" value={data.vesselName} locked/>
+    <Field label="Captain Name" value={data.captainName} onChange={v=>set('captainName',v)}/>
+    <Field label="Voyage Number" value={data.voyageNumber} onChange={v=>set('voyageNumber',v)}/>
+    {data.departurePort!==undefined&&
+      <Field label="Departure Port" value={data.departurePort} onChange={v=>set('departurePort',v)}/>}
+    {data.steamToPort!==undefined&&
+      <Field label="Steam To Port" value={data.steamToPort} onChange={v=>set('steamToPort',v)}/>}
+    {data.arrivalEOSP!==undefined&&
+      <Field label="Arrival EOSP" value={data.arrivalEOSP} onChange={v=>set('arrivalEOSP',v)}/>}
+    {data.arrivalPilotStation!==undefined&&
+      <Field label="Arrival Pilot Station" value={data.arrivalPilotStation} onChange={v=>set('arrivalPilotStation',v)}/>}
+    {data.arrivalTimeZone!==undefined&&
+      <Field label="Arrival Timezone" value={data.arrivalTimeZone} onChange={v=>set('arrivalTimeZone',v)}/>}
+    {data.voyagerInstruction!==undefined&&
+      <Field label="Voyage Instruction" value={data.voyagerInstruction} onChange={v=>set('voyagerInstruction',v)}/>}
+    {data.timeToArrivalEOSP!==undefined&&
+      <Field label="Time to EOSP" value={data.timeToArrivalEOSP} unit="hrs" type="number" locked/>}
+    {data.timeToArrivalPilotStation!==undefined&&
+      <Field label="Time to Pilot Station" value={data.timeToArrivalPilotStation} unit="hrs" type="number" locked/>}
+  </div>;
+}
+
+function ConditionEditor({data,onChange}){
+  const set=(k,v)=>onChange({...data,[k]:v});
+  const ops=data.portAndOperations||[];
+  return<div className="space-y-3">
+    <div className="grid grid-cols-2 gap-3">
+      <Field label="Port Stay Reason" value={data.portStayReason} onChange={v=>set('portStayReason',v)}
+        type="select" options={['BERTHING','ANCHORING','DRIFTING','STS','DRY_DOCK','OTHER','']}/>
+      <Field label="ETD" value={data.etd} onChange={v=>set('etd',v)}/>
+      <Field label="ETD Timezone" value={data.etdTimezone} onChange={v=>set('etdTimezone',v)}/>
+      <Field label="Time at Anchor" value={data.timeAtAnchor} type="number" unit="hrs"
+        onChange={v=>set('timeAtAnchor',v)}/>
+      <Field label="Outside Port Limit" value={data.outsidePortLimit} type="checkbox"
+        onChange={v=>set('outsidePortLimit',v)}/>
+      <Field label="At Sea" value={data.atSea} type="checkbox" locked/>
+    </div>
+    {ops.length>0&&<div>
+      <p className="text-xs font-medium text-slate-500 mb-1">Port Operations</p>
+      <div className="rounded border border-slate-200 overflow-hidden text-xs">
+        <table className="w-full"><thead className="bg-slate-50">
+          <tr>{['Condition','Activity','Start','Carry Over'].map(h=><th key={h} className="px-2 py-1 text-left text-slate-500 font-medium">{h}</th>)}</tr>
+        </thead><tbody>
+          {ops.map((op,i)=><tr key={i} className="border-t border-slate-100">
+            <td className="px-2 py-1">{op.operatingCondition||'—'}</td>
+            <td className="px-2 py-1">{op.associatedActivity||'—'}</td>
+            <td className="px-2 py-1 text-slate-500">{op.startTimestamp||'—'}</td>
+            <td className="px-2 py-1">{op.carryOverToNext?'Yes':'No'}</td>
+          </tr>)}
+        </tbody></table>
+      </div>
+    </div>}
+  </div>;
+}
+
+function NauticalLogEditor({data,onChange}){
+  const set=(k,v)=>onChange(recalcSection('NAUTICAL_LOG',{...data,[k]:v}));
+  return<div className="space-y-4">
+    <div>
+      <p className="text-xs font-semibold text-slate-400 uppercase tracking-wide mb-2">Position & Movement</p>
+      <div className="grid grid-cols-2 gap-3">
+        <Field label="Loading Condition" value={data.loadingCondition} type="select"
+          options={LOADING_CONDITIONS} onChange={v=>set('loadingCondition',v)}/>
+        <Field label="Operated Condition" value={data.operatedCondition} onChange={v=>set('operatedCondition',v)}/>
+        <Field label="Latitude" value={data.coordinateLatitudeString} onChange={v=>set('coordinateLatitudeString',v)}
+          hint="e.g. 44°18.911'N"/>
+        <Field label="Longitude" value={data.coordinateLongitudeString} onChange={v=>set('coordinateLongitudeString',v)}
+          hint="e.g. 013°56.239'E"/>
+        <Field label="Lat (decimal)" value={data.coordinateLatitude} locked/>
+        <Field label="Lon (decimal)" value={data.coordinateLongitude} locked/>
+        <Field label="Course Over Ground" value={data.courseOverground} type="number" unit="°"
+          onChange={v=>set('courseOverground',v)}/>
+        <Field label="Observed Speed" value={data.observedSpeed} type="number" unit="knots"
+          onChange={v=>set('observedSpeed',v)}/>
+        <Field label="Logged Speed" value={data.loggedSpeed} type="number" unit="knots"
+          onChange={v=>set('loggedSpeed',v)}/>
+        <Field label="Speed Log Malfunction" value={data.speedLogMalfunction} type="checkbox"
+          onChange={v=>set('speedLogMalfunction',v)}/>
+      </div>
+    </div>
+    <div>
+      <p className="text-xs font-semibold text-slate-400 uppercase tracking-wide mb-2">Draught & Distance</p>
+      <div className="grid grid-cols-2 gap-3">
+        <Field label="Draught Fore" value={data.draughtFore} type="number" unit="m"
+          onChange={v=>set('draughtFore',v)}/>
+        <Field label="Draught Aft" value={data.draughtAft} type="number" unit="m"
+          onChange={v=>set('draughtAft',v)}/>
+        <Field label="Trim" value={data.trim} unit="m" locked/>
+        <div/>
+        <Field label="Trip Counter GPS (prev)" value={data.previousTripCounterGps} type="number" locked/>
+        <Field label="Trip Counter GPS (current)" value={data.tripCounterGps} type="number"
+          onChange={v=>set('tripCounterGps',v)}/>
+        <Field label="Distance Over Ground" value={data.distanceOverGround} unit="NM" locked/>
+        <div/>
+        <Field label="Trip Counter Log (prev)" value={data.previousTripCounterLog} type="number" locked/>
+        <Field label="Trip Counter Log (current)" value={data.tripCounterLog} type="number"
+          onChange={v=>set('tripCounterLog',v)}/>
+        <Field label="Distance Through Water" value={data.distanceThroughWater} unit="NM" locked/>
+        <div/>
+        {data.remainingDistanceToEOSP!==undefined&&
+          <Field label="Rem. Distance to EOSP" value={data.remainingDistanceToEOSP} type="number" unit="NM"
+            onChange={v=>set('remainingDistanceToEOSP',v)}/>}
+        {data.remainingDistanceToHarbor!==undefined&&
+          <Field label="Rem. Distance to Harbor" value={data.remainingDistanceToHarbor} type="number" unit="NM"
+            onChange={v=>set('remainingDistanceToHarbor',v)}/>}
+        {data.remainingDistanceToPilotStation!==undefined&&
+          <Field label="Rem. Distance to Pilot Stn" value={data.remainingDistanceToPilotStation} type="number" unit="NM"
+            onChange={v=>set('remainingDistanceToPilotStation',v)}/>}
+      </div>
+    </div>
+    <div>
+      <p className="text-xs font-semibold text-slate-400 uppercase tracking-wide mb-2">Weather</p>
+      <div className="grid grid-cols-2 gap-3">
+        <Field label="Beaufort" value={data.beaufort} type="select"
+          options={BEAUFORT_SCALE.map(String)} onChange={v=>set('beaufort',parseInt(v))}/>
+        <Field label="Air Temperature" value={data.airTemperature} type="number" unit="°C"
+          onChange={v=>set('airTemperature',v)}/>
+        <Field label="Ambient Pressure" value={data.ambientPressure} type="number" unit="mbar"
+          onChange={v=>set('ambientPressure',v)}/>
+        <Field label="Sea Temperature" value={data.seaTemperature} type="number" unit="°C"
+          onChange={v=>set('seaTemperature',v)}/>
+        <Field label="True Wind Direction" value={data.trueWindDirection} type="number" unit="°"
+          onChange={v=>set('trueWindDirection',v)}/>
+        <Field label="True Wind Speed" value={data.trueWindSpeed} type="number" unit="knots"
+          onChange={v=>set('trueWindSpeed',v)}/>
+        <Field label="Significant Wave Height" value={data.significantWaveHeight} type="number" unit="m"
+          onChange={v=>set('significantWaveHeight',v)}/>
+        <Field label="Wave Direction" value={data.waveDirection} type="number" unit="°"
+          onChange={v=>set('waveDirection',v)}/>
+        <Field label="Swell Height" value={data.swellHeight} type="number" unit="m"
+          onChange={v=>set('swellHeight',v)}/>
+        <Field label="Swell Direction" value={data.swellDirection} type="number" unit="°"
+          onChange={v=>set('swellDirection',v)}/>
+        <Field label="Swell Period" value={data.swellPeriod} type="number" unit="s"
+          onChange={v=>set('swellPeriod',v)}/>
+        <Field label="Average Water Depth" value={data.averageWaterDepth} type="number" unit="m"
+          onChange={v=>set('averageWaterDepth',v)}/>
+        <Field label="Water Covered in Ice" value={data.waterCoveredInIce} type="checkbox"
+          onChange={v=>set('waterCoveredInIce',v)}/>
+      </div>
+    </div>
+    {(data.destinationPilotStationName||data.destinationPilotStationPosition)&&<div>
+      <p className="text-xs font-semibold text-slate-400 uppercase tracking-wide mb-2">Destination</p>
+      <div className="grid grid-cols-2 gap-3">
+        <Field label="Pilot Station Name" value={data.destinationPilotStationName}
+          onChange={v=>set('destinationPilotStationName',v)}/>
+        <Field label="Pilot Station Position" value={data.destinationPilotStationPosition}
+          onChange={v=>set('destinationPilotStationPosition',v)}/>
+        <Field label="Pilot Station Lat" value={data.destinationPilotStationLatitude} locked/>
+        <Field label="Pilot Station Lon" value={data.destinationPilotStationLongitude} locked/>
+      </div>
+    </div>}
+    {(data.observedSpeedAisReading||data.coordinateLatitudeAisReading)&&<div>
+      <p className="text-xs font-semibold text-slate-400 uppercase tracking-wide mb-2">
+        AIS Readings <span className="text-slate-300 font-normal">(system — read-only)</span>
+      </p>
+      <div className="grid grid-cols-2 gap-3">
+        {data.observedSpeedAisReading&&
+          <Field label="AIS Speed" value={data.observedSpeedAisReading?.value} unit="knots" locked/>}
+        {data.coordinateLatitudeStringAisReading&&
+          <Field label="AIS Latitude" value={data.coordinateLatitudeStringAisReading?.value} locked/>}
+        {data.coordinateLongitudeStringAisReading&&
+          <Field label="AIS Longitude" value={data.coordinateLongitudeStringAisReading?.value} locked/>}
+      </div>
+    </div>}
+  </div>;
+}
+
+function ConsumptionEditor({data,onChange}){
+  const set=(k,v)=>onChange({...data,[k]:v});
+  const grades=Array.isArray(data.bunkerGrades)?data.bunkerGrades:[];
+  const mfc=data.mainFuelConsumers||{};
+
+  function setGrade(idx,field,val){
+    const ng=[...grades];
+    ng[idx]={...ng[idx],[field]:val};
+    onChange({...data,bunkerGrades:ng});
+  }
+  function setMainEngine(eIdx,grade,val){
+    const me=[...(mfc.mainEngines||[])];
+    me[eIdx]={...me[eIdx],consumptions:{...(me[eIdx].consumptions||{}),[grade]:val===''?undefined:parseFloat(val)}};
+    onChange({...data,mainFuelConsumers:{...mfc,mainEngines:me}});
+  }
+  function setConsumerGrade(consumerKey,grade,val){
+    const c={...(mfc[consumerKey]||{}),[grade]:val===''?undefined:parseFloat(val)};
+    onChange({...data,mainFuelConsumers:{...mfc,[consumerKey]:c}});
+  }
+
+  const enabledGradeNames=grades.filter(g=>g.enabled).map(g=>g.grade);
+
+  return<div className="space-y-5">
+    {/* Bunker grades */}
+    <div>
+      <p className="text-xs font-semibold text-slate-400 uppercase tracking-wide mb-2">Bunker Grades</p>
+      <div className="rounded border border-slate-200 overflow-x-auto">
+        <table className="min-w-full text-xs">
+          <thead className="bg-slate-50"><tr>
+            {['Grade','Enabled','Viscosity 15°C (cSt)','Density 15°C (kg/m³)','Sulphur (%m/m)','LCV (kJ/kg)'].map(h=>
+              <th key={h} className="px-3 py-2 text-left text-slate-500 font-medium whitespace-nowrap">{h}</th>)}
+          </tr></thead>
+          <tbody>
+            {grades.map((g,i)=><tr key={g.grade} className={`border-t border-slate-100 ${g.enabled?'':'opacity-40'}`}>
+              <td className="px-3 py-2 font-semibold text-slate-700 uppercase">{g.grade}</td>
+              <td className="px-3 py-2">
+                <input type="checkbox" checked={!!g.enabled}
+                  onChange={e=>setGrade(i,'enabled',e.target.checked)}
+                  className="rounded border-slate-300 text-blue-600"/>
+              </td>
+              {g.enabled?<>
+                <td className="px-3 py-2"><input type="number" step="0.001" min="0"
+                  value={g.viscosity15Degrees??''} placeholder="—"
+                  onChange={e=>setGrade(i,'viscosity15Degrees',e.target.value===''?undefined:parseFloat(e.target.value))}
+                  className="w-28 rounded border border-slate-300 px-2 py-1 text-xs focus:ring-1 focus:ring-blue-400 focus:outline-none"/></td>
+                <td className="px-3 py-2"><input type="number" step="0.01" min="0"
+                  value={g.density15Degrees??''} placeholder="—"
+                  onChange={e=>setGrade(i,'density15Degrees',e.target.value===''?undefined:parseFloat(e.target.value))}
+                  className="w-28 rounded border border-slate-300 px-2 py-1 text-xs focus:ring-1 focus:ring-blue-400 focus:outline-none"/></td>
+                <td className="px-3 py-2"><input type="number" step="0.0001" min="0" max="10"
+                  value={g.sulphur??''} placeholder="—"
+                  onChange={e=>setGrade(i,'sulphur',e.target.value===''?undefined:parseFloat(e.target.value))}
+                  className="w-24 rounded border border-slate-300 px-2 py-1 text-xs focus:ring-1 focus:ring-blue-400 focus:outline-none"/></td>
+                <td className="px-3 py-2"><input type="number" step="1" min="0"
+                  value={g.lcv??''} placeholder="—"
+                  onChange={e=>setGrade(i,'lcv',e.target.value===''?undefined:parseFloat(e.target.value))}
+                  className="w-28 rounded border border-slate-300 px-2 py-1 text-xs focus:ring-1 focus:ring-blue-400 focus:outline-none"/></td>
+              </>:<>
+                <td colSpan={4} className="px-3 py-2 text-slate-400 italic">grade not in use</td>
+              </>}
+            </tr>)}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    {/* Main engine consumptions */}
+    {enabledGradeNames.length>0&&(mfc.mainEngines||[]).length>0&&<div>
+      <p className="text-xs font-semibold text-slate-400 uppercase tracking-wide mb-2">Main Engine Fuel Consumption (MT)</p>
+      <div className="rounded border border-slate-200 overflow-x-auto">
+        <table className="min-w-full text-xs"><thead className="bg-slate-50"><tr>
+          <th className="px-3 py-2 text-left text-slate-500 font-medium">Equipment</th>
+          {enabledGradeNames.map(g=><th key={g} className="px-3 py-2 text-left text-slate-500 font-medium uppercase">{g}</th>)}
+        </tr></thead><tbody>
+          {(mfc.mainEngines||[]).map((e,i)=><tr key={i} className="border-t border-slate-100">
+            <td className="px-3 py-2 text-slate-600">{e.equipment?.name||`Engine ${i+1}`}</td>
+            {enabledGradeNames.map(g=><td key={g} className="px-3 py-2">
+              <input type="number" step="0.001" min="0"
+                value={e.consumptions?.[g]??''} placeholder="—"
+                onChange={ev=>setMainEngine(i,g,ev.target.value)}
+                className="w-24 rounded border border-slate-300 px-2 py-1 text-xs focus:ring-1 focus:ring-blue-400 focus:outline-none"/>
+            </td>)}
+          </tr>)}
+        </tbody></table>
+      </div>
+    </div>}
+
+    {/* AE / boiler consumptions */}
+    {enabledGradeNames.length>0&&['auxEngines','boilers','iggSystems'].map(key=>{
+      const c=mfc[key];
+      if(!c||typeof c!=='object'||Array.isArray(c)) return null;
+      const hasValues=Object.keys(c).some(k=>enabledGradeNames.includes(k));
+      if(!hasValues) return null;
+      const labels={auxEngines:'Aux. Engine Fuel Consumption (MT)',
+        boilers:'Boiler Fuel Consumption (MT)',iggSystems:'IGG Fuel Consumption (MT)'};
+      return<div key={key}>
+        <p className="text-xs font-semibold text-slate-400 uppercase tracking-wide mb-2">{labels[key]||key}</p>
+        <div className="flex flex-wrap gap-3">
+          {enabledGradeNames.map(g=><div key={g} className="flex items-center gap-2">
+            <label className="text-xs text-slate-500 uppercase font-medium w-16">{g}</label>
+            <input type="number" step="0.001" min="0" value={c[g]??''} placeholder="—"
+              onChange={e=>setConsumerGrade(key,g,e.target.value)}
+              className="w-24 rounded border border-slate-300 px-2 py-1 text-xs focus:ring-1 focus:ring-blue-400 focus:outline-none"/>
+          </div>)}
+        </div>
+      </div>;
+    })}
+
+    {/* Lube & cylinder oil */}
+    <div>
+      <p className="text-xs font-semibold text-slate-400 uppercase tracking-wide mb-2">Lube & Cylinder Oil</p>
+      <div className="grid grid-cols-3 gap-3">
+        <Field label="Cylinder Oil" unit="L"
+          value={data.cylinderOil?.consumptionLiters??''}
+          type="number" step="1"
+          onChange={v=>set('cylinderOil',{...data.cylinderOil,consumptionLiters:parseFloat(v)||0})}/>
+        <Field label="ME Lube Oil" unit="L"
+          value={data.lubeOil?.meConsumption??''}
+          type="number" step="1"
+          onChange={v=>set('lubeOil',{...data.lubeOil,meConsumption:parseFloat(v)||0})}/>
+        <Field label="AE Lube Oil" unit="L"
+          value={data.lubeOil?.aeConsumption??''}
+          type="number" step="1"
+          onChange={v=>set('lubeOil',{...data.lubeOil,aeConsumption:parseFloat(v)||0})}/>
+      </div>
+    </div>
+
+    {/* ROB summary (read-only) */}
+    {data.calculatedRobSinceFuelStock&&<div>
+      <p className="text-xs font-semibold text-slate-400 uppercase tracking-wide mb-2">
+        ROB Summary <span className="text-slate-300 font-normal">(system calculated — read-only)</span>
+      </p>
+      <div className="rounded border border-slate-200 overflow-x-auto">
+        <table className="min-w-full text-xs"><thead className="bg-slate-50"><tr>
+          {['Grade','Previous ROB (MT)','Consumed (MT)','Bunkered (MT)','Current ROB (MT)'].map(h=>
+            <th key={h} className="px-3 py-2 text-left text-slate-500 font-medium">{h}</th>)}
+        </tr></thead><tbody>
+          {Object.entries(data.calculatedRobSinceFuelStock.bunkerGrades||{})
+            .filter(([,v])=>v&&(v.remaining||v.prevRemaining||v.accumulatedConsumption))
+            .map(([grade,v])=><tr key={grade} className="border-t border-slate-100 text-slate-500">
+              <td className="px-3 py-2 font-semibold uppercase text-slate-600">{grade}</td>
+              <td className="px-3 py-2">{v.prevRemaining?.toFixed(3)??'—'}</td>
+              <td className="px-3 py-2">{v.accumulatedConsumption?.toFixed(3)??'—'}</td>
+              <td className="px-3 py-2">{v.accumulatedBunkers?.toFixed(3)??'—'}</td>
+              <td className="px-3 py-2">{v.remaining?.toFixed(3)??'—'}</td>
+            </tr>)}
+        </tbody></table>
+      </div>
+    </div>}
+  </div>;
+}
+
+function EngineEditor({data,onChange}){
+  const me=data.mainEngineSummary||{};
+  const gen=data.generatorSummary||{};
+  function setMeField(idx,field,val){
+    const engines=[...(me.mainEngines||[])];
+    engines[idx]={...engines[idx],[field]:val===''?undefined:parseFloat(val)};
+    onChange({...data,mainEngineSummary:{...me,mainEngines:engines}});
+  }
+  function setMeRh(idx,val){
+    const engines=[...(me.mainEngines||[])];
+    const rh={...engines[idx].runningHours,current:val===''?undefined:parseFloat(val)};
+    rh.difference=(rh.current??0)-(rh.prev??0);
+    engines[idx]={...engines[idx],runningHours:rh};
+    onChange({...data,mainEngineSummary:{...me,mainEngines:engines}});
+  }
+  function setAeField(idx,field,val){
+    const aes=[...(gen.auxiliaryEngines||[])];
+    aes[idx]={...aes[idx],[field]:field==='used'?val:(val===''?undefined:parseFloat(val))};
+    onChange({...data,generatorSummary:{...gen,auxiliaryEngines:aes}});
+  }
+  function setAeRh(idx,val){
+    const aes=[...(gen.auxiliaryEngines||[])];
+    const rh={...aes[idx].runningHours,current:val===''?undefined:parseFloat(val)};
+    rh.difference=(rh.current??0)-(rh.prev??0);
+    aes[idx]={...aes[idx],runningHours:rh};
+    onChange({...data,generatorSummary:{...gen,auxiliaryEngines:aes}});
+  }
+  function setBoilerField(list,setter,idx,field,val){
+    const arr=[...list];
+    const item={...arr[idx],[field]:field==='used'?val:(val===''?undefined:parseFloat(val))};
+    arr[idx]=item;
+    setter(arr);
+  }
+
+  return<div className="space-y-5">
+    {/* Main engines */}
+    {(me.mainEngines||[]).map((e,i)=><div key={i} className="rounded border border-slate-200 p-3">
+      <p className="text-xs font-semibold text-slate-600 mb-3">{e.equipment?.name||'Main Engine'}</p>
+      <div className="grid grid-cols-3 gap-3">
+        <Field label="Running Hours (prev)" value={e.runningHours?.prev} type="number" locked/>
+        <Field label="Running Hours (current)" value={e.runningHours?.current} type="number"
+          onChange={v=>setMeRh(i,v)}/>
+        <Field label="Running Hours (diff)" value={e.runningHours?.difference} type="number" locked/>
+        <Field label="RPM" value={e.rpm} type="number" onChange={v=>setMeField(i,'rpm',v)}/>
+        <Field label="Torsion Meter Power" unit="kW" value={e.torsionMeterPowerKw} type="number"
+          onChange={v=>setMeField(i,'torsionMeterPowerKw',v)}/>
+        <Field label="Corrected Power" unit="kW" value={e.mainEngineCorrectedPowerKw} locked/>
+        <Field label="% MCR" value={e.mePercentMCR} locked/>
+        <Field label="Energy Produced" unit="kWh" value={e.energyProduced?.difference} locked/>
+        <Field label="SFOC" unit="g/kWh" value={me.meSfoc} locked/>
+      </div>
+    </div>)}
+
+    {/* Aux engines */}
+    {(gen.auxiliaryEngines||[]).length>0&&<div>
+      <p className="text-xs font-semibold text-slate-400 uppercase tracking-wide mb-2">Auxiliary Engines</p>
+      <div className="rounded border border-slate-200 overflow-x-auto">
+        <table className="min-w-full text-xs"><thead className="bg-slate-50"><tr>
+          {['Engine','In Use','RH Prev','RH Current','RH Diff','Load (kW)','Load %','Energy (kWh)'].map(h=>
+            <th key={h} className="px-3 py-2 text-left text-slate-500 font-medium whitespace-nowrap">{h}</th>)}
+        </tr></thead><tbody>
+          {(gen.auxiliaryEngines||[]).map((ae,i)=><tr key={i} className="border-t border-slate-100">
+            <td className="px-3 py-2 text-slate-600">{ae.equipment?.name||`AE ${i+1}`}</td>
+            <td className="px-3 py-2">
+              <input type="checkbox" checked={!!ae.used}
+                onChange={e=>setAeField(i,'used',e.target.checked)}
+                className="rounded border-slate-300 text-blue-600"/>
+            </td>
+            <td className="px-3 py-2 text-slate-400">{ae.runningHours?.prev??'—'}</td>
+            <td className="px-3 py-2">
+              <input type="number" step="0.1" value={ae.runningHours?.current??''} placeholder="—"
+                onChange={e=>setAeRh(i,e.target.value)}
+                className="w-20 rounded border border-slate-300 px-1.5 py-0.5 text-xs focus:ring-1 focus:ring-blue-400 focus:outline-none"/>
+            </td>
+            <td className="px-3 py-2 text-slate-400">{ae.runningHours?.difference??'—'}</td>
+            <td className="px-3 py-2">
+              <input type="number" step="1" value={ae.loadKw??''} placeholder="—"
+                onChange={e=>setAeField(i,'loadKw',e.target.value)}
+                className="w-20 rounded border border-slate-300 px-1.5 py-0.5 text-xs focus:ring-1 focus:ring-blue-400 focus:outline-none"/>
+            </td>
+            <td className="px-3 py-2 text-slate-400">{ae.engineLoadPercentage?.toFixed(1)??'—'}</td>
+            <td className="px-3 py-2 text-slate-400">{ae.energyProduction?.difference??'—'}</td>
+          </tr>)}
+        </tbody></table>
+      </div>
+    </div>}
+
+    {/* Boilers */}
+    {[...(gen.compositeBoilers||[]),...(gen.auxiliaryBoilers||[])].map((b,i)=><div key={i} className="flex items-center gap-4">
+      <label className="flex items-center gap-2 text-xs text-slate-600 cursor-pointer">
+        <input type="checkbox" checked={!!b.used} className="rounded border-slate-300 text-blue-600"
+          onChange={()=>{}}/>
+        {b.equipment?.name||'Boiler'} in use
+      </label>
+      <span className="text-xs text-slate-400">RH: {b.runningHours?.current??'—'}</span>
+    </div>)}
+  </div>;
+}
+
+function CargoEditor({data,onChange}){
+  const set=(k,v)=>onChange({...data,[k]:v});
+  return<div className="grid grid-cols-2 gap-3">
+    <Field label="Total Cargo Weight Onboard" value={data.totalCargoWeightOnboard} type="number" unit="MT"
+      onChange={v=>set('totalCargoWeightOnboard',v)}/>
+    <Field label="Loading Condition" value={data.loadingCondition} type="checkbox" locked/>
+    <Field label="Discharging Condition" value={data.dischargingCondition} type="checkbox" locked/>
+    {data.previousCargoLoaded!==undefined&&
+      <Field label="Prev Cargo Loaded" value={data.previousCargoLoaded} type="number" unit="MT" locked/>}
+    {data.previousCargoDischarged!==undefined&&
+      <Field label="Prev Cargo Discharged" value={data.previousCargoDischarged} type="number" unit="MT" locked/>}
+  </div>;
+}
+
+function CommentsEditor({data,onChange}){
+  return<Field label="Comments" value={data.comments||''} type="textarea"
+    onChange={v=>onChange({...data,comments:v})}/>;
+}
+
+/* ─────────────────────────── report editor ─────────────────────── */
+const SECTION_TABS=[
+  {key:'REPORTING_PERIOD',label:'Period'},
+  {key:'GENERAL',label:'General'},
+  {key:'CONDITION',label:'Condition'},
+  {key:'NAUTICAL_LOG',label:'Nautical Log'},
+  {key:'CONSUMPTION',label:'Consumption'},
+  {key:'ENGINE_AND_POWER',label:'Engine'},
+  {key:'CARGO',label:'Cargo'},
+  {key:'GENERAL_COMMENTS',label:'Comments'},
+];
+
+function ReportEditor({report,onSave,onCancel}){
+  const [edited,setEdited]=useState(()=>deepClone(report));
+  const [tab,setTab]=useState(null);
+
+  // pick default tab based on available sections
+  useEffect(()=>{
+    const available=new Set((edited.sections||[]).map(s=>s.type));
+    const first=SECTION_TABS.find(t=>available.has(t.key));
+    if(first) setTab(first.key);
+  },[]);
+
+  const setSection=(type,newData)=>{
+    setEdited(prev=>({...prev,sections:(prev.sections||[]).map(s=>
+      s.type===type?{...s,data:newData}:s)}));
+  };
+
+  const getSec=(type)=>(edited.sections||[]).find(s=>s.type===type);
+  const available=new Set((edited.sections||[]).map(s=>s.type));
+  const tabs=SECTION_TABS.filter(t=>available.has(t.key));
+
+  return<div className="border-t border-slate-200 bg-white">
+    {/* Tab bar */}
+    <div className="flex items-center gap-0 border-b border-slate-200 px-4 overflow-x-auto">
+      {tabs.map(t=><button key={t.key}
+        className={`px-4 py-3 text-sm whitespace-nowrap transition-colors ${tab===t.key?'tab-active':'tab-inactive'}`}
+        onClick={()=>setTab(t.key)}>{t.label}</button>)}
+    </div>
+
+    {/* Section content */}
+    <div className="p-4 fade-in overflow-y-auto max-h-[560px]">
+      {tab==='REPORTING_PERIOD'&&getSec('REPORTING_PERIOD')&&
+        <ReportingPeriodEditor data={getSec('REPORTING_PERIOD').data}
+          onChange={d=>setSection('REPORTING_PERIOD',d)}/>}
+      {tab==='GENERAL'&&getSec('GENERAL')&&
+        <GeneralEditor data={getSec('GENERAL').data}
+          onChange={d=>setSection('GENERAL',d)}/>}
+      {tab==='CONDITION'&&getSec('CONDITION')&&
+        <ConditionEditor data={getSec('CONDITION').data}
+          onChange={d=>setSection('CONDITION',d)}/>}
+      {tab==='NAUTICAL_LOG'&&getSec('NAUTICAL_LOG')&&
+        <NauticalLogEditor data={getSec('NAUTICAL_LOG').data}
+          onChange={d=>setSection('NAUTICAL_LOG',d)}/>}
+      {tab==='CONSUMPTION'&&getSec('CONSUMPTION')&&
+        <ConsumptionEditor data={getSec('CONSUMPTION').data}
+          onChange={d=>setSection('CONSUMPTION',d)}/>}
+      {tab==='ENGINE_AND_POWER'&&getSec('ENGINE_AND_POWER')&&
+        <EngineEditor data={getSec('ENGINE_AND_POWER').data}
+          onChange={d=>setSection('ENGINE_AND_POWER',d)}/>}
+      {tab==='CARGO'&&getSec('CARGO')&&
+        <CargoEditor data={getSec('CARGO').data}
+          onChange={d=>setSection('CARGO',d)}/>}
+      {tab==='GENERAL_COMMENTS'&&getSec('GENERAL_COMMENTS')&&
+        <CommentsEditor data={getSec('GENERAL_COMMENTS').data}
+          onChange={d=>setSection('GENERAL_COMMENTS',d)}/>}
+    </div>
+
+    {/* Save/Cancel */}
+    <div className="flex justify-end gap-2 px-4 pb-4 border-t border-slate-100 pt-3">
+      <button onClick={onCancel}
+        className="px-4 py-2 text-sm text-slate-600 hover:bg-slate-100 rounded">
+        Discard Changes
+      </button>
+      <button onClick={()=>onSave(edited)}
+        className="px-5 py-2 text-sm bg-blue-600 text-white rounded hover:bg-blue-700 font-medium">
+        Save
+      </button>
+    </div>
+  </div>;
+}
+
+/* ─────────────────────────── email modal ────────────────────────── */
+function EmailModal({count,onClose,onSend}){
+  const [email,setEmail]=useState('');
+  const [busy,setBusy]=useState(false);
+  const [err,setErr]=useState('');
+  async function submit(){
+    if(!email.includes('@')){setErr('Enter a valid email address.');return;}
+    setBusy(true);setErr('');
+    try{await onSend(email);}
+    catch(e){setErr(e.message||'Unknown error');}
+    finally{setBusy(false);}
+  }
+  return<div className="fixed inset-0 bg-black/40 z-40 flex items-center justify-center p-4">
+    <div className="bg-white rounded-xl shadow-2xl w-full max-w-md fade-in">
+      <div className="flex items-center justify-between px-6 py-4 border-b border-slate-100">
+        <h3 className="font-semibold text-slate-800">Send Reports via Email</h3>
+        <button onClick={onClose} className="text-slate-400 hover:text-slate-600">✕</button>
+      </div>
+      <div className="px-6 py-5 space-y-4">
+        <p className="text-sm text-slate-600">
+          <span className="font-semibold text-blue-600">{count}</span> report(s) will be sent as JSON attachments.
+        </p>
+        <div>
+          <label className="block text-xs font-medium text-slate-500 mb-1">Recipient Email Address</label>
+          <input type="email" value={email} onChange={e=>setEmail(e.target.value)}
+            placeholder="user@company.com" onKeyDown={e=>e.key==='Enter'&&submit()}
+            className="w-full rounded border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-blue-400 focus:outline-none"/>
+        </div>
+        {err&&<p className="text-sm text-red-600 bg-red-50 rounded px-3 py-2">{err}</p>}
+        <p className="text-xs text-slate-400">
+          Email is sent via the Flask backend SMTP configuration.
+          If SMTP isn't configured, use "Download ZIP" instead.
+        </p>
+      </div>
+      <div className="flex justify-end gap-2 px-6 py-4 border-t border-slate-100">
+        <button onClick={onClose} className="px-4 py-2 text-sm text-slate-600 hover:bg-slate-100 rounded">Cancel</button>
+        <button onClick={submit} disabled={busy}
+          className="px-5 py-2 text-sm bg-blue-600 text-white rounded hover:bg-blue-700 font-medium flex items-center gap-2 disabled:opacity-50">
+          {busy&&<Spinner/>}{busy?'Sending…':'Send'}
+        </button>
+      </div>
+    </div>
+  </div>;
+}
+
+/* ─────────────────────────── settings modal ─────────────────────── */
+function SettingsModal({settings,onChange,onClose}){
+  const [local,setLocal]=useState({...settings});
+  const set=(k,v)=>setLocal(p=>({...p,[k]:v}));
+  return<div className="fixed inset-0 bg-black/40 z-40 flex items-center justify-center p-4">
+    <div className="bg-white rounded-xl shadow-2xl w-full max-w-lg fade-in">
+      <div className="flex items-center justify-between px-6 py-4 border-b border-slate-100">
+        <h3 className="font-semibold text-slate-800">Submission Settings</h3>
+        <button onClick={onClose} className="text-slate-400 hover:text-slate-600">✕</button>
+      </div>
+      <div className="px-6 py-5 space-y-4">
+        <div className="grid grid-cols-2 gap-3">
+          <Field label="Tenant" value={local.tenant} onChange={v=>set('tenant',v)}/>
+          <Field label="Offline App Version" value={local.offlineVersion} onChange={v=>set('offlineVersion',v)}/>
+        </div>
+        <Field label="Auth Token" value={local.token} onChange={v=>set('token',v)}
+          hint="Copied from an existing offline report JSON"/>
+        <div>
+          <p className="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-3">Bulk Viscosity Config</p>
+          <p className="text-xs text-slate-400 mb-3">
+            Values set here can be applied to all enabled grades in selected reports with the "Apply Viscosity" button.
+          </p>
+          <div className="grid grid-cols-3 gap-2">
+            {['ulsfo','vlsfo','mgo','mdo','hsfo','hsmgo','ulsmgo','lng','hsfoBio','ulsfoBio','mgoBio'].map(g=>
+              <div key={g}>
+                <label className="block text-xs text-slate-500 mb-0.5 uppercase">{g}</label>
+                <input type="number" step="0.001" min="0"
+                  value={local.viscosity?.[g]??''}
+                  placeholder="skip"
+                  onChange={e=>setLocal(p=>({...p,viscosity:{...p.viscosity,[g]:e.target.value===''?null:parseFloat(e.target.value)}}))}
+                  className="w-full rounded border border-slate-300 px-2 py-1 text-xs focus:ring-1 focus:ring-blue-400 focus:outline-none"/>
+              </div>)}
+          </div>
+        </div>
+      </div>
+      <div className="flex justify-end gap-2 px-6 py-4 border-t border-slate-100">
+        <button onClick={onClose} className="px-4 py-2 text-sm text-slate-600 hover:bg-slate-100 rounded">Cancel</button>
+        <button onClick={()=>{onChange(local);onClose();}}
+          className="px-5 py-2 text-sm bg-blue-600 text-white rounded hover:bg-blue-700 font-medium">
+          Save Settings
+        </button>
+      </div>
+    </div>
+  </div>;
+}
+
+/* ─────────────────────────── file upload ────────────────────────── */
+function FileUpload({onLoad}){
+  const [drag,setDrag]=useState(false);
+  const [err,setErr]=useState('');
+  const [loading,setLoading]=useState(false);
+  const ref=useRef();
+  function handleFile(file){
+    if(!file||!file.name.endsWith('.json')){setErr('Please select a .json backup file.');return;}
+    setLoading(true);setErr('');
+    const reader=new FileReader();
+    reader.onload=e=>{
+      try{
+        const data=JSON.parse(e.target.result);
+        if(!data.report||!Array.isArray(data.report)) throw new Error('Not a valid ZeroNorth backup file (missing "report" array).');
+        onLoad(data);
+      }catch(ex){setErr(ex.message);}
+      finally{setLoading(false);}
+    };
+    reader.readAsText(file);
+  }
+  return<div className="min-h-screen flex flex-col items-center justify-center p-8">
+    <div className="w-full max-w-lg">
+      <div className="text-center mb-8">
+        <div className="w-14 h-14 bg-blue-600 rounded-2xl flex items-center justify-center mx-auto mb-4">
+          <svg className="w-8 h-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
+              d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414A1 1 0 0119 9.414V19a2 2 0 01-2 2z"/>
+          </svg>
+        </div>
+        <h1 className="text-2xl font-bold text-slate-800">ZeroNorth Report Editor</h1>
+        <p className="text-slate-500 mt-2 text-sm">Upload your ZeroNorth backup JSON to view, edit and submit reports</p>
+      </div>
+      <div onDrop={e=>{e.preventDefault();setDrag(false);handleFile(e.dataTransfer.files[0]);}}
+        onDragOver={e=>{e.preventDefault();setDrag(true);}}
+        onDragLeave={()=>setDrag(false)}
+        onClick={()=>ref.current.click()}
+        className={`border-2 border-dashed rounded-2xl p-12 text-center cursor-pointer transition-colors
+          ${drag?'border-blue-400 bg-blue-50':'border-slate-300 hover:border-blue-300 hover:bg-blue-50/50'}`}>
+        <input ref={ref} type="file" accept=".json" className="hidden" onChange={e=>handleFile(e.target.files[0])}/>
+        {loading?<div className="flex flex-col items-center gap-3">
+          <div className="w-8 h-8 text-blue-600"><Spinner/></div>
+          <p className="text-slate-500 text-sm">Parsing JSON…</p>
+        </div>:<>
+          <svg className="w-10 h-10 text-slate-300 mx-auto mb-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5}
+              d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
+          </svg>
+          <p className="text-slate-600 font-medium">Drop your backup JSON here</p>
+          <p className="text-slate-400 text-sm mt-1">or click to browse</p>
+        </>}
+      </div>
+      {err&&<div className="mt-4 p-3 bg-red-50 border border-red-200 rounded-lg text-sm text-red-700">{err}</div>}
+      <p className="text-center text-xs text-slate-400 mt-6">
+        File is processed entirely in your browser — never uploaded anywhere.
+      </p>
+    </div>
+  </div>;
+}
+
+/* ─────────────────────────── main table row ─────────────────────── */
+function ReportRow({report,editedReport,selected,expanded,onToggleSelect,onToggleExpand,onSave}){
+  const r=editedReport||report;
+  const isEdited=!!editedReport;
+  const enabledGrades=getEnabledGrades(r);
+  return<>
+    <tr className={`border-b border-slate-100 hover:bg-slate-50/60 transition-colors
+      ${expanded?'bg-blue-50/30':''} ${selected?'bg-blue-50/20':''}`}>
+      <td className="px-4 py-3">
+        <input type="checkbox" checked={selected} onChange={onToggleSelect}
+          className="rounded border-slate-300 text-blue-600 focus:ring-blue-400"/>
+      </td>
+      <td className="px-3 py-3"><Badge label={r.type} type={r.type}/></td>
+      <td className="px-3 py-3 text-sm text-slate-700 whitespace-nowrap font-mono text-xs">
+        {fmtUtc(r.finishDateUTC)}
+      </td>
+      <td className="px-3 py-3 text-xs text-slate-400 truncate-cell" title={r.referenceId}>
+        {r.referenceId||<span className="text-slate-300">—</span>}
+      </td>
+      <td className="px-3 py-3">
+        {enabledGrades.length>0
+          ?<div className="flex flex-wrap gap-1">
+            {enabledGrades.map(g=><span key={g.grade} className="inline-flex items-center gap-1 bg-slate-100 rounded px-1.5 py-0.5 text-xs text-slate-600 font-medium">
+              <span className="uppercase">{g.grade}</span>
+              {g.viscosity15Degrees!=null&&<span className="text-blue-600">{g.viscosity15Degrees} cSt</span>}
+            </span>)}
+          </div>
+          :<span className="text-xs text-slate-300">no enabled grades</span>}
+      </td>
+      <td className="px-3 py-3">
+        {isEdited?<Pill color="green">edited</Pill>:<Pill color="slate">original</Pill>}
+      </td>
+      <td className="px-3 py-3">
+        <button onClick={onToggleExpand}
+          className={`px-3 py-1.5 text-xs rounded font-medium transition-colors
+            ${expanded?'bg-slate-200 text-slate-700 hover:bg-slate-300'
+                      :'bg-blue-50 text-blue-700 hover:bg-blue-100'}`}>
+          {expanded?'Close':'Edit'}
+        </button>
+      </td>
+    </tr>
+    {expanded&&<tr><td colSpan={7} className="p-0">
+      <ReportEditor report={r} onSave={onSave} onCancel={()=>onToggleExpand()}/>
+    </td></tr>}
+  </>;
+}
+
+/* ─────────────────────────── main app ───────────────────────────── */
+function App(){
+  const [backupData,setBackupData]=useState(null);
+  const [editedMap,setEditedMap]=useState({});        // reportId -> report
+  const [selectedIds,setSelectedIds]=useState(new Set());
+  const [expandedId,setExpandedId]=useState(null);
+  const [showEmail,setShowEmail]=useState(false);
+  const [showSettings,setShowSettings]=useState(false);
+  const [toast,setToast]=useState(null);
+  const [filters,setFilters]=useState({
+    dateFrom:'',dateTo:'',
+    types:new Set(['PORT','SEA','ARRIVAL','DEPARTURE']),
+    showDeleted:false,
+  });
+  const [settings,setSettings]=useState({
+    tenant:'vitol',
+    token:'141774868d3033b41dd1293fcdeef1cd298fc26677787e21cb770ed9238d5364',
+    offlineVersion:'6.2.1',
+    viscosity:{ulsfo:null,vlsfo:null,mgo:null,mdo:null,hsfo:null,hsmgo:null,ulsmgo:null},
+  });
+
+  function notify(msg,kind='info'){setToast({msg,kind});}
+
+  /* filter logic */
+  const filteredReports=useMemo(()=>{
+    if(!backupData) return [];
+    return backupData.report.filter(r=>{
+      if(!filters.showDeleted&&r.deleted) return false;
+      if(filters.types.size>0&&!filters.types.has(r.type)) return false;
+      const fin=r.finishDateUTC;
+      if(filters.dateFrom&&fin<filters.dateFrom) return false;
+      if(filters.dateTo&&fin>filters.dateTo) return false;
+      return true;
+    });
+  },[backupData,filters]);
+
+  /* selection helpers */
+  const allSelected=filteredReports.length>0&&filteredReports.every(r=>selectedIds.has(r.reportId));
+  function toggleAll(){
+    if(allSelected) setSelectedIds(new Set());
+    else setSelectedIds(new Set(filteredReports.map(r=>r.reportId)));
+  }
+  function toggleOne(id){
+    setSelectedIds(prev=>{const s=new Set(prev);s.has(id)?s.delete(id):s.add(id);return s;});
+  }
+
+  /* apply bulk viscosity */
+  function applyViscosity(){
+    const vm=settings.viscosity||{};
+    const active=Object.entries(vm).filter(([,v])=>v!=null);
+    if(!active.length){notify('No viscosity values configured in Settings.','info');return;}
+    let changed=0;
+    const newMap={...editedMap};
+    filteredReports.filter(r=>selectedIds.has(r.reportId)).forEach(orig=>{
+      const r=deepClone(newMap[orig.reportId]||orig);
+      (r.sections||[]).forEach(s=>{
+        if(s.type!=='CONSUMPTION') return;
+        const bg=s.data.bunkerGrades;
+        if(!Array.isArray(bg)) return;
+        bg.forEach(g=>{
+          const v=vm[g.grade];
+          if(v!=null&&g.enabled){g.viscosity15Degrees=v;changed++;}
+        });
+      });
+      newMap[orig.reportId]=r;
+    });
+    setEditedMap(newMap);
+    notify(`Applied viscosity to ${changed} grade(s) across ${selectedIds.size} report(s).`,'success');
+  }
+
+  /* generate output JSONs */
+  function buildOutputs(){
+    const sub=new Date();
+    return filteredReports
+      .filter(r=>selectedIds.has(r.reportId))
+      .map((orig,idx)=>{
+        const r=editedMap[orig.reportId]||orig;
+        const content=buildSubmission(r,settings,idx,sub,settings.offlineVersion);
+        const filename=makeFilename(r.imo,r.referenceId,r.type,r.finishDateUTC);
+        return{filename,content};
+      });
+  }
+
+  /* download as ZIP */
+  async function downloadZip(){
+    const outputs=buildOutputs();
+    if(!outputs.length){notify('No reports selected.','info');return;}
+    const zip=new JSZip();
+    outputs.forEach(o=>zip.file(o.filename,JSON.stringify(o.content,null,2)));
+    const blob=await zip.generateAsync({type:'blob'});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a');a.href=url;
+    a.download=`ZN-reports-${new Date().toISOString().slice(0,10)}.zip`;
+    document.body.appendChild(a);a.click();
+    document.body.removeChild(a);URL.revokeObjectURL(url);
+    notify(`Downloaded ${outputs.length} report(s) as ZIP.`,'success');
+  }
+
+  /* send via email */
+  async function sendEmail(email){
+    const outputs=buildOutputs();
+    const res=await fetch('/api/send-email',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({email,reports:outputs}),
+    });
+    const json=await res.json();
+    if(!res.ok||json.error) throw new Error(json.error||'Unknown error');
+    setShowEmail(false);
+    notify(`${outputs.length} report(s) sent to ${email}.`,'success');
+  }
+
+  if(!backupData) return<FileUpload onLoad={d=>{setBackupData(d);setEditedMap({});setSelectedIds(new Set());}}/>;
+
+  const allTypes=[...new Set(backupData.report.map(r=>r.type))].sort();
+  const selCount=selectedIds.size;
+
+  return<div className="min-h-screen flex flex-col">
+    {/* Header */}
+    <header className="bg-white border-b border-slate-200 px-6 py-3 flex items-center justify-between sticky top-0 z-30">
+      <div className="flex items-center gap-3">
+        <div className="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center">
+          <svg className="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
+              d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414A1 1 0 0119 9.414V19a2 2 0 01-2 2z"/>
+          </svg>
+        </div>
+        <div>
+          <h1 className="font-bold text-slate-800 leading-tight">ZeroNorth Report Editor</h1>
+          <p className="text-xs text-slate-400">{backupData.report.length} total reports · IMO {backupData.report[0]?.imo}</p>
+        </div>
+      </div>
+      <div className="flex items-center gap-2">
+        <button onClick={()=>{setBackupData(null);setEditedMap({});setSelectedIds(new Set());setExpandedId(null);}}
+          className="px-3 py-1.5 text-xs text-slate-600 hover:bg-slate-100 rounded border border-slate-200">
+          ← Load New File
+        </button>
+        <button onClick={()=>setShowSettings(true)}
+          className="px-3 py-1.5 text-xs text-slate-600 hover:bg-slate-100 rounded border border-slate-200 flex items-center gap-1">
+          <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
+              d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+          </svg>
+          Settings
+        </button>
+      </div>
+    </header>
+
+    {/* Filter bar */}
+    <div className="bg-white border-b border-slate-100 px-6 py-3">
+      <div className="flex flex-wrap items-center gap-4">
+        <div className="flex items-center gap-2">
+          <label className="text-xs font-medium text-slate-500">From</label>
+          <input type="date" value={filters.dateFrom}
+            onChange={e=>setFilters(p=>({...p,dateFrom:e.target.value}))}
+            className="rounded border border-slate-300 px-2 py-1 text-xs focus:ring-1 focus:ring-blue-400 focus:outline-none"/>
+        </div>
+        <div className="flex items-center gap-2">
+          <label className="text-xs font-medium text-slate-500">To</label>
+          <input type="date" value={filters.dateTo}
+            onChange={e=>setFilters(p=>({...p,dateTo:e.target.value}))}
+            className="rounded border border-slate-300 px-2 py-1 text-xs focus:ring-1 focus:ring-blue-400 focus:outline-none"/>
+        </div>
+        <div className="flex flex-wrap gap-1.5">
+          {allTypes.map(t=>{
+            const on=filters.types.has(t);
+            return<button key={t} onClick={()=>setFilters(p=>{
+              const s=new Set(p.types);on?s.delete(t):s.add(t);return{...p,types:s};})}
+              className={`px-2 py-0.5 rounded text-xs font-medium transition-colors
+                ${on?`${TYPE_COLOR[t]||'bg-slate-200 text-slate-700'} ring-1 ring-inset ring-black/10`
+                     :'bg-slate-100 text-slate-400'}`}>
+              {t}
+            </button>;})}
+        </div>
+        <label className="flex items-center gap-1.5 text-xs text-slate-500 cursor-pointer">
+          <input type="checkbox" checked={filters.showDeleted}
+            onChange={e=>setFilters(p=>({...p,showDeleted:e.target.checked}))}
+            className="rounded border-slate-300 text-blue-600"/>
+          Show deleted
+        </label>
+        <span className="ml-auto text-xs text-slate-400">{filteredReports.length} report(s) shown</span>
+      </div>
+    </div>
+
+    {/* Action bar */}
+    {selCount>0&&<div className="bg-blue-600 text-white px-6 py-2.5 flex items-center gap-3 sticky top-[57px] z-20">
+      <span className="text-sm font-medium">{selCount} report(s) selected</span>
+      <div className="flex items-center gap-2 ml-auto">
+        <button onClick={applyViscosity}
+          className="px-3 py-1.5 bg-white/15 hover:bg-white/25 rounded text-xs font-medium transition-colors">
+          Apply Viscosity Config
+        </button>
+        <button onClick={downloadZip}
+          className="px-3 py-1.5 bg-white/15 hover:bg-white/25 rounded text-xs font-medium transition-colors flex items-center gap-1.5">
+          <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+          </svg>
+          Download ZIP
+        </button>
+        <button onClick={()=>setShowEmail(true)}
+          className="px-4 py-1.5 bg-white text-blue-700 hover:bg-blue-50 rounded text-xs font-semibold transition-colors flex items-center gap-1.5">
+          <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+          </svg>
+          Send via Email
+        </button>
+      </div>
+    </div>}
+
+    {/* Report table */}
+    <div className="flex-1 overflow-x-auto">
+      <table className="min-w-full">
+        <thead className="bg-white border-b border-slate-200 sticky top-[57px] z-10">
+          <tr>
+            <th className="px-4 py-3 text-left">
+              <input type="checkbox" checked={allSelected} onChange={toggleAll}
+                className="rounded border-slate-300 text-blue-600"/>
+            </th>
+            {['Type','Finish Date (UTC)','Reference ID','Enabled Grades & Viscosity','Status',''].map(h=>
+              <th key={h} className="px-3 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wide whitespace-nowrap">{h}</th>)}
+          </tr>
+        </thead>
+        <tbody>
+          {filteredReports.length===0
+            ?<tr><td colSpan={7} className="px-6 py-16 text-center text-slate-400">
+                <p className="text-base">No reports match the current filters.</p>
+                <p className="text-sm mt-1">Try adjusting the date range or report type selection.</p>
+              </td></tr>
+            :filteredReports.map(r=><ReportRow
+                key={r.reportId}
+                report={r}
+                editedReport={editedMap[r.reportId]||null}
+                selected={selectedIds.has(r.reportId)}
+                expanded={expandedId===r.reportId}
+                onToggleSelect={()=>toggleOne(r.reportId)}
+                onToggleExpand={()=>setExpandedId(prev=>prev===r.reportId?null:r.reportId)}
+                onSave={edited=>{
+                  setEditedMap(m=>({...m,[r.reportId]:edited}));
+                  setExpandedId(null);
+                  notify('Report saved.','success');
+                }}/>)}
+        </tbody>
+      </table>
+    </div>
+
+    {/* Modals */}
+    {showEmail&&<EmailModal count={selCount} onClose={()=>setShowEmail(false)} onSend={sendEmail}/>}
+    {showSettings&&<SettingsModal settings={settings} onChange={setSettings} onClose={()=>setShowSettings(false)}/>}
+    {toast&&<Toast msg={toast.msg} kind={toast.kind} onDismiss={()=>setToast(null)}/>}
+  </div>;
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script>
+</body>
+</html>

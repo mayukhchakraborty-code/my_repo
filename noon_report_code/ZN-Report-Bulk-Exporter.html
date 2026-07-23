@@ -1,0 +1,1276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZN · Report Bulk Exporter</title>
+  <style>
+    :root {
+      --ground:      #EDF4F8;
+      --paper:       #FFFFFF;
+      --paper-tint:  #F4F9FB;
+      --sel-row:     #D4E9F2;
+      --border:      #C2D8E3;
+      --border-hi:   #8FB8CC;
+      --text:        #0B2437;
+      --text-2:      #2E6D99;
+      --text-3:      #6A9BB5;
+      --accent:      #C0392B;
+      --accent-bg:   #FDECEA;
+      --blue:        #2E6D99;
+      --blue-bg:     #EAF2F8;
+      --ok:          #1A7A4A;
+      --ok-bg:       #E6F4EC;
+      --warn:        #B45309;
+      --warn-bg:     #FEF3C7;
+      --deep:        #0B2437;
+      --deep-2:      #122E42;
+      --deep-border: #1E4460;
+      --r:           3px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 14px; -webkit-font-smoothing: antialiased; }
+    body {
+      background: var(--ground);
+      color: var(--text);
+      font-family: -apple-system, 'Segoe UI', system-ui, sans-serif;
+      min-height: 100vh;
+      padding-bottom: 80px;
+      line-height: 1.5;
+    }
+    [hidden] { display: none !important; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    /* ── HEADER ── */
+    .hd {
+      background: var(--paper); border-bottom: 2px solid var(--border);
+      padding: 0 28px; height: 58px; display: flex; align-items: center;
+      justify-content: space-between; position: sticky; top: 0; z-index: 50;
+      border-left: 5px solid var(--accent);
+    }
+    .hd-brand { display: flex; align-items: center; gap: 14px; }
+    .hd-monogram {
+      font-family: 'Courier New', monospace; font-size: 15px; font-weight: 900;
+      color: var(--text); letter-spacing: -1px; border: 2px solid var(--text);
+      padding: 3px 7px; line-height: 1;
+    }
+    .hd-title { font-size: 13px; font-weight: 700; letter-spacing: .15px; color: var(--text); }
+    .hd-sub { font-family: 'Courier New', monospace; font-size: 10px; color: var(--text-3); letter-spacing: 1px; text-transform: uppercase; }
+    .hd-sep { width: 1px; height: 28px; background: var(--border); }
+    .hd-vessel { font-family: 'Courier New', monospace; font-size: 12px; color: var(--text-2); }
+    .hd-vessel strong { color: var(--text); }
+    .hd-right { display: flex; align-items: center; gap: 14px; }
+    .hd-stamp {
+      font-family: 'Courier New', monospace; font-size: 9px; font-weight: 700;
+      letter-spacing: 2px; text-transform: uppercase; color: var(--text-3);
+      border: 1.5px solid var(--border-hi); padding: 3px 8px; border-radius: var(--r);
+    }
+
+    /* ── WRAP ── */
+    .wrap { max-width: 1280px; margin: 0 auto; padding: 40px 28px; }
+
+    /* ── UPLOAD PHASE ── */
+    .up-phase { display: flex; flex-direction: column; align-items: center; padding-top: 52px; }
+    .up-eyebrow { font-family: 'Courier New', monospace; font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: var(--text-3); margin-bottom: 14px; }
+    .up-title { font-size: 32px; font-weight: 800; color: var(--text); letter-spacing: -.8px; margin-bottom: 10px; text-align: center; }
+    .up-title em { font-style: normal; color: var(--accent); border-bottom: 3px solid var(--accent); }
+    .up-desc { font-size: 14px; color: var(--text-2); max-width: 420px; text-align: center; line-height: 1.65; margin-bottom: 44px; }
+    .drop-zone {
+      width: 100%; max-width: 580px; background: var(--paper);
+      border: 2px dashed var(--border-hi); border-radius: var(--r);
+      padding: 52px 48px 44px; text-align: center; cursor: pointer;
+      transition: border-color .18s, background .18s; position: relative;
+    }
+    .drop-zone:hover, .drop-zone.over { border-color: var(--accent); background: var(--accent-bg); border-style: solid; }
+    .drop-zone canvas { display: block; margin: 0 auto 20px; }
+    .drop-h { font-size: 17px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+    .drop-fmt { font-family: 'Courier New', monospace; font-size: 11px; color: var(--text-3); margin-bottom: 26px; letter-spacing: .5px; }
+    .drop-note { margin-top: 20px; font-size: 11px; color: var(--text-3); border-top: 1px solid var(--border); padding-top: 14px; }
+    .drop-note code { font-family: 'Courier New', monospace; background: var(--ground); padding: 1px 5px; border-radius: 2px; font-size: 10px; }
+
+    /* ── BUTTONS ── */
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 18px;
+      border-radius: var(--r); font-size: 13px; font-weight: 600; border: none; cursor: pointer;
+      transition: all .14s; white-space: nowrap; font-family: inherit; letter-spacing: .2px;
+    }
+    .btn:disabled { opacity: .35; cursor: not-allowed; }
+    .btn-primary { background: var(--accent); color: #fff; font-weight: 700; }
+    .btn-primary:not(:disabled):hover { background: #A93226; }
+    .btn-outline { background: transparent; color: var(--text); border: 1.5px solid var(--border-hi); }
+    .btn-outline:not(:disabled):hover { background: var(--ground); border-color: var(--text-2); }
+    .btn-lg { height: 44px; padding: 0 26px; font-size: 14px; }
+    .btn-sm { height: 28px; padding: 0 10px; font-size: 11px; }
+
+    /* ── CARD ── */
+    .card { background: var(--paper); border: 1.5px solid var(--border); border-radius: var(--r); overflow: hidden; box-shadow: 0 1px 4px rgba(11,36,55,.06); }
+
+    /* ── VESSEL STRIP ── */
+    .vs { display: flex; align-items: stretch; background: var(--paper-tint); border-bottom: 1.5px solid var(--border); flex-wrap: wrap; }
+    .vs-item { display: flex; flex-direction: column; gap: 3px; padding: 12px 20px; border-right: 1px solid var(--border); }
+    .vs-item:last-child { border-right: none; margin-left: auto; }
+    .vs-label { font-family: 'Courier New', monospace; font-size: 8px; letter-spacing: 2px; text-transform: uppercase; color: var(--text-3); }
+    .vs-value { font-family: 'Courier New', monospace; font-size: 13px; font-weight: 700; color: var(--text); }
+    .vs-value.muted { color: var(--text-2); font-weight: 400; font-size: 12px; }
+
+    /* ── AUTH PANEL ── */
+    .auth-panel { border-bottom: 1px solid var(--border); background: var(--paper); }
+    .auth-hd {
+      display: flex; align-items: center; gap: 12px; padding: 10px 16px;
+      cursor: pointer; user-select: none;
+    }
+    .auth-hd:hover { background: var(--ground); }
+    .auth-title { font-family: 'Courier New', monospace; font-size: 9px; font-weight: 900; letter-spacing: 2px; text-transform: uppercase; color: var(--text-3); }
+    .auth-summary { font-family: 'Courier New', monospace; font-size: 11px; color: var(--text-2); flex: 1; }
+    .auth-summary strong { color: var(--text); }
+    .auth-summary .tok-ok { color: var(--ok); }
+    .auth-summary .tok-no { color: var(--warn); }
+    .auth-chev { font-size: 10px; color: var(--text-3); transition: transform .15s; }
+    .auth-chev.open { transform: rotate(90deg); }
+    .auth-body {
+      padding: 14px 16px 16px; border-top: 1px solid var(--border);
+      background: var(--paper-tint); display: flex; gap: 24px; flex-wrap: wrap;
+    }
+    .auth-field { display: flex; flex-direction: column; gap: 5px; min-width: 200px; }
+    .auth-field label { font-family: 'Courier New', monospace; font-size: 9px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-3); }
+    .auth-field .detected { font-family: 'Courier New', monospace; font-size: 12px; color: var(--text-2); }
+    .auth-field .detected strong { color: var(--text); }
+    .auth-input {
+      height: 32px; padding: 0 10px; background: var(--paper);
+      border: 1px solid var(--border-hi); border-radius: var(--r);
+      color: var(--text); font-family: 'Courier New', monospace; font-size: 12px;
+      outline: none; width: 220px; transition: border-color .14s;
+    }
+    .auth-input:focus { border-color: var(--blue); }
+    .auth-input::placeholder { color: var(--text-3); }
+    .auth-note {
+      flex: 1 1 100%; padding: 10px 14px;
+      background: var(--blue-bg); border: 1px solid var(--border);
+      border-radius: var(--r); font-size: 12px; color: var(--text-2); line-height: 1.6;
+    }
+    .auth-note strong { color: var(--text); }
+    .auth-note code { font-family: 'Courier New', monospace; font-size: 10px; background: var(--paper); padding: 1px 5px; border-radius: 2px; color: var(--text); }
+
+    /* ── TOOLBAR ── */
+    .toolbar { display: flex; align-items: center; gap: 10px; padding: 10px 16px; border-bottom: 1px solid var(--border); background: var(--paper); flex-wrap: wrap; }
+    .tl-l { display: flex; align-items: center; gap: 10px; flex: 1; flex-wrap: wrap; }
+    .tl-r { display: flex; align-items: center; gap: 12px; }
+    .search-w { position: relative; }
+    .search-w svg { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); pointer-events: none; }
+    .search-inp {
+      width: 260px; height: 33px; padding: 0 10px 0 32px;
+      background: var(--ground); border: 1px solid var(--border-hi); border-radius: var(--r);
+      color: var(--text); font-size: 12px; font-family: inherit; outline: none; transition: border-color .14s;
+    }
+    .search-inp::placeholder { color: var(--text-3); }
+    .search-inp:focus { border-color: var(--blue); background: var(--paper); }
+    .flt {
+      height: 33px; padding: 0 28px 0 10px;
+      background: var(--ground) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%236A9BB5' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 9px center;
+      border: 1px solid var(--border-hi); border-radius: var(--r);
+      color: var(--text); font-size: 12px; font-family: inherit; cursor: pointer;
+      appearance: none; outline: none;
+    }
+    .flt:focus { border-color: var(--blue); }
+    .tog { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-2); cursor: pointer; user-select: none; }
+    .tog input { accent-color: var(--blue); cursor: pointer; }
+
+    /* ── STATS BAR ── */
+    .sb { display: flex; align-items: center; gap: 6px; padding: 8px 16px; border-bottom: 1px solid var(--border); flex-wrap: wrap; min-height: 38px; background: var(--paper-tint); }
+    .sb-label { font-family: 'Courier New', monospace; font-size: 9px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-3); margin-right: 2px; }
+    .pill { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border: 1px solid var(--border); border-radius: 20px; font-size: 11px; color: var(--text-2); font-family: 'Courier New', monospace; background: var(--paper); }
+    .pill .dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+    .pill strong { color: var(--text); }
+    .sb-right { margin-left: auto; font-family: 'Courier New', monospace; font-size: 11px; color: var(--text-3); }
+
+    /* ── TABLE ── */
+    .tbl-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; }
+    thead th {
+      padding: 9px 14px; text-align: left;
+      font-family: 'Courier New', monospace; font-size: 9px; text-transform: uppercase;
+      letter-spacing: 1.5px; color: var(--text-3); background: var(--ground);
+      border-bottom: 1.5px solid var(--border); white-space: nowrap;
+      position: sticky; top: 58px;
+    }
+    thead th:first-child { width: 42px; padding-left: 16px; }
+    thead th:last-child { text-align: center; }
+    tbody tr { border-bottom: 1px solid var(--border); transition: background .08s; }
+    tbody tr:last-child { border-bottom: none; }
+    tbody tr:nth-child(even) { background: var(--paper-tint); }
+    tbody tr:hover { background: var(--blue-bg); }
+    tbody tr.sel { background: var(--sel-row); }
+    tbody tr.faded { opacity: .5; }
+    tbody tr.edited { box-shadow: inset 3px 0 0 var(--blue); }
+    td { padding: 10px 14px; vertical-align: middle; font-size: 13px; }
+    td:first-child { padding-left: 16px; width: 42px; }
+    td.mono { font-family: 'Courier New', monospace; font-size: 11px; color: var(--text-2); }
+    td.mono.dim { color: var(--text-3); }
+    td.acts { width: 80px; text-align: center; padding: 6px 8px; }
+    input[type="checkbox"] { width: 15px; height: 15px; accent-color: var(--blue); cursor: pointer; }
+
+    /* ── TYPE BADGES ── */
+    .badge {
+      display: inline-flex; align-items: center; padding: 2px 7px; border-radius: 2px;
+      font-family: 'Courier New', monospace; font-size: 9px; font-weight: 900;
+      letter-spacing: 1.5px; text-transform: uppercase; white-space: nowrap;
+      border: 1.5px solid currentColor;
+    }
+    .b-SEA       { color: #1565C0; background: #E3F2FD; }
+    .b-ARRIVAL   { color: var(--ok); background: var(--ok-bg); }
+    .b-PORT      { color: #7B5E00; background: #FFF8E1; }
+    .b-DEPARTURE { color: #5E35B1; background: #EDE7F6; }
+    .b-FUEL      { color: var(--warn); background: var(--warn-bg); }
+    .b-CARGO     { color: #AD1457; background: #FCE4EC; }
+    .b-ENGINE    { color: #4527A0; background: #EDE7F6; }
+    .b-OTHER     { color: var(--text-3); background: var(--ground); }
+
+    /* ── STATUS / VERSION TEXT ── */
+    .st { font-family: 'Courier New', monospace; font-size: 11px; font-weight: 700; }
+    .st-sent    { color: var(--ok); }
+    .st-pending { color: var(--warn); }
+    .st-deleted { color: var(--accent); }
+    .st-sup     { color: var(--text-3); font-weight: 400; }
+    .st-edited  { color: var(--blue); }
+
+    /* ── ROW ACTION BUTTONS ── */
+    .row-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 28px; height: 28px; border-radius: var(--r);
+      background: transparent; border: 1px solid var(--border);
+      color: var(--text-3); cursor: pointer; font-size: 13px;
+      transition: all .12s; font-family: inherit;
+    }
+    .row-btn:hover { background: var(--ground); border-color: var(--border-hi); color: var(--text); }
+    .row-btn.edit:hover { color: var(--blue); border-color: var(--blue); background: var(--blue-bg); }
+    .row-btn.dl:hover   { color: var(--ok);   border-color: var(--ok);   background: var(--ok-bg); }
+
+    /* ── PAGINATION ── */
+    .pager { display: flex; align-items: center; justify-content: space-between; padding: 10px 16px; border-top: 1px solid var(--border); background: var(--paper-tint); }
+    .pager-info { font-family: 'Courier New', monospace; font-size: 11px; color: var(--text-3); }
+    .pager-btns { display: flex; gap: 4px; }
+    .pg { height: 28px; min-width: 28px; padding: 0 6px; border: 1px solid var(--border-hi); border-radius: var(--r); background: var(--paper); color: var(--text-2); font-family: 'Courier New', monospace; font-size: 12px; cursor: pointer; transition: all .1s; }
+    .pg:hover:not(:disabled):not(.cur) { background: var(--ground); color: var(--text); }
+    .pg.cur { background: var(--text); color: var(--paper); border-color: var(--text); font-weight: 700; }
+    .pg:disabled { opacity: .3; cursor: not-allowed; }
+
+    /* ── FIXED ACTION BAR ── */
+    .ab {
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: var(--deep); border-top: 1px solid var(--deep-border);
+      padding: 13px 28px; display: flex; align-items: center; gap: 16px;
+      flex-wrap: wrap; z-index: 40; box-shadow: 0 -4px 24px rgba(11,36,55,.25);
+    }
+    .ab-l { display: flex; align-items: center; gap: 10px; flex: 1; }
+    .ab-count { font-family: 'Courier New', monospace; font-size: 13px; font-weight: 700; color: #fff; min-width: 120px; }
+    .ab-count.zero { color: #4A7090; }
+    .btn-ghost-inv {
+      display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px;
+      border-radius: var(--r); font-size: 11px; font-weight: 500; background: transparent;
+      color: #6A95B0; border: 1px solid #1E4460; cursor: pointer; transition: all .14s; font-family: inherit;
+    }
+    .btn-ghost-inv:hover { background: var(--deep-2); color: #fff; border-color: #2E6080; }
+    .tok-wrap { display: flex; align-items: center; gap: 8px; }
+    .tok-label { font-family: 'Courier New', monospace; font-size: 9px; letter-spacing: 1.5px; text-transform: uppercase; color: #4A7090; white-space: nowrap; }
+    .tok-inp { width: 230px; height: 34px; padding: 0 10px; background: var(--deep-2); border: 1px solid var(--deep-border); border-radius: var(--r); color: #8BBBD4; font-family: 'Courier New', monospace; font-size: 11px; outline: none; transition: border-color .14s; }
+    .tok-inp:focus { border-color: #4A7090; color: #fff; }
+    .tok-inp::placeholder { color: #2E5070; }
+
+    /* ── EMPTY ── */
+    .empty { padding: 56px; text-align: center; }
+    .empty-ico { font-family: 'Courier New', monospace; font-size: 28px; color: var(--border-hi); margin-bottom: 12px; }
+    .empty-txt { font-size: 13px; color: var(--text-3); }
+
+    /* ── PROGRESS OVERLAY ── */
+    .overlay { position: fixed; inset: 0; background: rgba(11,36,55,.55); display: grid; place-items: center; z-index: 200; }
+    .ov-card { background: var(--paper); border: 1.5px solid var(--border); border-radius: var(--r); padding: 36px 52px; text-align: center; min-width: 320px; box-shadow: 0 16px 48px rgba(11,36,55,.2); }
+    .ov-title { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 4px; letter-spacing: -.2px; }
+    .ov-sub { font-family: 'Courier New', monospace; font-size: 11px; color: var(--text-3); margin-bottom: 20px; letter-spacing: .5px; }
+    .prog-track { height: 3px; background: var(--ground); border-radius: 2px; overflow: hidden; }
+    .prog-fill { height: 100%; background: var(--accent); border-radius: 2px; transition: width .2s ease; }
+
+    /* ── EDIT MODAL ── */
+    .ed-overlay {
+      position: fixed; inset: 0; background: rgba(11,36,55,.65);
+      display: flex; align-items: center; justify-content: center;
+      z-index: 150; padding: 16px;
+    }
+    .ed-card {
+      background: var(--paper); border: 1.5px solid var(--border);
+      border-radius: var(--r);
+      width: min(1400px, 96vw);
+      height: 92vh;
+      display: flex; flex-direction: column;
+      box-shadow: 0 32px 80px rgba(11,36,55,.35);
+    }
+    .ed-hd {
+      display: flex; align-items: center; gap: 14px; padding: 12px 18px;
+      border-bottom: 1.5px solid var(--border); flex-shrink: 0;
+      background: var(--paper-tint);
+    }
+    .ed-hd-l { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0; }
+    .ed-title { font-size: 14px; font-weight: 700; color: var(--text); white-space: nowrap; }
+    .ed-rid {
+      font-family: 'Courier New', monospace; font-size: 10px; color: var(--text-3);
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .ed-hint {
+      font-family: 'Courier New', monospace; font-size: 10px; color: var(--text-3);
+      white-space: nowrap; flex-shrink: 0;
+    }
+    .ed-close {
+      width: 32px; height: 32px; border-radius: var(--r); border: 1px solid var(--border);
+      background: transparent; color: var(--text-3); cursor: pointer; font-size: 14px;
+      display: flex; align-items: center; justify-content: center; transition: all .12s;
+      flex-shrink: 0;
+    }
+    .ed-close:hover { background: var(--accent-bg); color: var(--accent); border-color: var(--accent); }
+
+    /* Split layout — edit left, preview right */
+    .ed-split {
+      flex: 1; display: grid; grid-template-columns: 1fr 1fr;
+      min-height: 0; overflow: hidden;
+    }
+    .ed-panel {
+      display: flex; flex-direction: column; min-height: 0; overflow: hidden;
+    }
+    .ed-panel + .ed-panel { border-left: 2px solid var(--border); }
+    .ed-panel-hd {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 7px 14px; border-bottom: 1px solid var(--border);
+      background: var(--ground); flex-shrink: 0;
+    }
+    .ed-panel-label {
+      font-family: 'Courier New', monospace; font-size: 9px; font-weight: 900;
+      letter-spacing: 2px; text-transform: uppercase; color: var(--text-3);
+    }
+    .ed-ta {
+      flex: 1; resize: none; padding: 14px 16px;
+      background: var(--paper); border: none; outline: none;
+      font-family: 'Courier New', monospace; font-size: 12.5px;
+      color: var(--text); line-height: 1.65; tab-size: 2;
+      overflow-y: auto; min-height: 0;
+    }
+    .ed-ta:read-only {
+      background: var(--paper-tint); color: var(--text-2);
+      cursor: default;
+    }
+
+    /* JSON validation badge — lives in the left panel header */
+    .json-badge {
+      font-family: 'Courier New', monospace; font-size: 10px; font-weight: 700;
+      padding: 2px 8px; border-radius: 2px; border: 1px solid currentColor;
+    }
+    .json-ok  { color: var(--ok);    background: var(--ok-bg); }
+    .json-err { color: var(--accent); background: var(--accent-bg); }
+    .json-neu { color: var(--text-3); background: var(--paper-tint); border-color: var(--border); }
+
+    /* Preview status line */
+    .prev-note {
+      font-family: 'Courier New', monospace; font-size: 10px; color: var(--text-3);
+    }
+
+    .ed-foot {
+      display: flex; align-items: center; gap: 8px; padding: 11px 16px;
+      border-top: 1.5px solid var(--border); flex-shrink: 0;
+      background: var(--paper-tint); flex-wrap: wrap;
+    }
+
+    /* ── TOAST ── */
+    .toast { position: fixed; bottom: 84px; right: 28px; padding: 11px 18px; border-radius: var(--r); font-size: 13px; font-weight: 600; z-index: 300; max-width: 380px; box-shadow: 0 4px 20px rgba(11,36,55,.18); transition: opacity .25s, transform .25s; font-family: inherit; border-left: 4px solid currentColor; }
+    .t-ok  { background: var(--ok-bg);    color: var(--ok);    border-color: var(--ok); }
+    .t-err { background: var(--accent-bg); color: var(--accent); border-color: var(--accent); }
+    .t-inf { background: var(--blue-bg);  color: var(--blue);  border-color: var(--blue); }
+    .toast.out { opacity: 0; transform: translateY(6px); }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="hd">
+  <div class="hd-brand">
+    <div class="hd-monogram">ZN</div>
+    <div>
+      <div class="hd-title">Report Bulk Exporter</div>
+      <div class="hd-sub">email-ingest-plain · v6.3.0+</div>
+    </div>
+  </div>
+  <div class="hd-right">
+    <span class="hd-vessel" id="hd-vessel" hidden></span>
+    <span class="hd-sep" id="hd-sep" hidden></span>
+    <span class="hd-stamp">OFFLINE TOOL</span>
+  </div>
+</header>
+
+<!-- UPLOAD PHASE -->
+<div class="wrap" id="ph-upload">
+  <div class="up-phase">
+    <div class="up-eyebrow">Vessel Backup Import</div>
+    <h1 class="up-title">Select reports.<br><em>Download payloads.</em></h1>
+    <p class="up-desc">
+      Open a backup from the ZeroNorth offline vessel app,
+      pick the reports you need, and download them as a ZIP
+      of ready-to-ingest JSON files.
+    </p>
+    <input type="file" id="file-inp" accept=".json" style="display:none">
+    <div class="drop-zone" id="drop-zone" role="button" tabindex="0"
+         aria-label="Open backup file — drop here or press Enter to browse">
+      <canvas id="up-icon" width="52" height="48"></canvas>
+      <div class="drop-h">Open a vessel backup file</div>
+      <div class="drop-fmt">ZN-{imo}-backup-offline-*.json</div>
+      <button class="btn btn-primary btn-lg"
+              onclick="document.getElementById('file-inp').click()"
+              type="button">Choose file</button>
+      <div class="drop-note">
+        Export a backup in the vessel app under
+        <code>Settings → Export local database</code>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- REPORT PHASE -->
+<div class="wrap" id="ph-reports" hidden>
+  <div class="card">
+
+    <!-- Vessel strip -->
+    <div class="vs" id="vs"></div>
+
+    <!-- Auth Configuration Panel -->
+    <div class="auth-panel" id="auth-panel">
+      <div class="auth-hd" onclick="toggleAuthPanel()" role="button" tabindex="0"
+           aria-expanded="false" aria-controls="auth-body">
+        <span class="auth-title">Auth Config</span>
+        <span class="auth-summary" id="auth-summary"></span>
+        <span class="auth-chev" id="auth-chev">▸</span>
+      </div>
+      <div class="auth-body" id="auth-body" hidden>
+        <div class="auth-field">
+          <label for="tenant-override">Tenant</label>
+          <span class="detected" id="detected-tenant"></span>
+          <input class="auth-input" id="tenant-override" type="text"
+                 placeholder="leave blank to use backup value"
+                 oninput="syncAuthSummary()"
+                 aria-label="Optional tenant override">
+        </div>
+        <div class="auth-field">
+          <label for="imo-override">IMO</label>
+          <span class="detected" id="detected-imo"></span>
+          <input class="auth-input" id="imo-override" type="text"
+                 placeholder="leave blank to use backup value"
+                 oninput="syncAuthSummary()"
+                 aria-label="Optional IMO override">
+        </div>
+        <div class="auth-note" style="flex:1 1 100%">
+          <strong>Tenant + IMO are read automatically from each backup.</strong>
+          Load a different vessel's backup and they update automatically — no manual entry needed.<br>
+          Override fields above are only for edge cases where the backup is missing this data.<br><br>
+          <strong>Token</strong> is the only value that requires manual entry. It is not stored in
+          the backup — it is embedded in the vessel's HTML file at deploy time. To find it:<br>
+          Open the vessel HTML in a browser → DevTools Console (F12) →
+          type <code>window.ZnConfig.token</code> or <code>window.ZnConfig.auth &amp;&amp; window.ZnConfig.auth.token</code>.<br>
+          Each vessel deployment has its own token. Enter it in the action bar at the bottom before downloading.
+        </div>
+      </div>
+    </div>
+
+    <!-- Toolbar -->
+    <div class="toolbar">
+      <div class="tl-l">
+        <div class="search-w">
+          <svg width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden="true">
+            <circle cx="5.5" cy="5.5" r="4.5" stroke="#6A9BB5" stroke-width="1.5"/>
+            <path d="M9.5 9.5L12 12" stroke="#6A9BB5" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <input class="search-inp" id="q-inp" type="search"
+                 placeholder="Search type, reference ID, report ID…"
+                 aria-label="Search reports">
+        </div>
+        <select class="flt" id="type-flt" aria-label="Filter by report type">
+          <option value="">All types</option>
+        </select>
+        <select class="flt" id="stat-flt" aria-label="Filter by status">
+          <option value="">All statuses</option>
+          <option value="sent">Sent</option>
+          <option value="pending">Pending</option>
+          <option value="deleted">Deleted</option>
+        </select>
+      </div>
+      <div class="tl-r">
+        <label class="tog">
+          <input type="checkbox" id="latest-tog" checked>
+          Latest versions only
+        </label>
+      </div>
+    </div>
+
+    <!-- Stats bar -->
+    <div class="sb" id="sb"></div>
+
+    <!-- Table -->
+    <div class="tbl-wrap">
+      <table role="grid" aria-label="Reports">
+        <thead>
+          <tr>
+            <th><input type="checkbox" id="chk-all" aria-label="Select or deselect all visible reports"></th>
+            <th>Type</th>
+            <th>Finish Date</th>
+            <th>Reference</th>
+            <th>Report ID</th>
+            <th>Version</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+      <div id="empty-state" class="empty" hidden>
+        <div class="empty-ico">— — —</div>
+        <div class="empty-txt">No reports match the current filters.</div>
+      </div>
+    </div>
+
+    <!-- Pagination -->
+    <div class="pager" id="pager"></div>
+
+  </div>
+</div>
+
+<!-- FIXED ACTION BAR -->
+<div class="ab" id="ab" hidden>
+  <div class="ab-l">
+    <span class="ab-count zero" id="ab-count">0 selected</span>
+    <button class="btn-ghost-inv" onclick="clearSel()" type="button">Clear</button>
+    <button class="btn-ghost-inv" onclick="selectAllFiltered()" type="button">Select all filtered</button>
+  </div>
+  <div class="tok-wrap">
+    <span class="tok-label">Auth Token&nbsp;<span style="opacity:.45;font-weight:400">(optional)</span></span>
+    <input class="tok-inp" id="tok-inp" type="password"
+           placeholder="Paste vessel auth token…"
+           oninput="syncAuthSummary()"
+           aria-label="Vessel auth token">
+  </div>
+  <button class="btn btn-primary btn-lg" id="dl-btn"
+          onclick="doDownload()" type="button" disabled>
+    Download ZIP — 0
+  </button>
+</div>
+
+<!-- PROGRESS OVERLAY -->
+<div class="overlay" id="overlay" hidden aria-live="polite" aria-modal="true">
+  <div class="ov-card">
+    <div class="ov-title">Building ZIP archive</div>
+    <div class="ov-sub" id="ov-sub">Preparing…</div>
+    <div class="prog-track"><div class="prog-fill" id="prog-fill" style="width:0%"></div></div>
+  </div>
+</div>
+
+<!-- EDIT MODAL -->
+<div class="ed-overlay" id="edit-modal" hidden role="dialog" aria-modal="true" aria-labelledby="edit-modal-title">
+  <div class="ed-card">
+    <div class="ed-hd">
+      <div class="ed-hd-l">
+        <span id="em-badge"></span>
+        <div>
+          <div class="ed-title" id="edit-modal-title">Edit Report Body</div>
+          <div class="ed-rid" id="em-rid"></div>
+        </div>
+      </div>
+      <span class="ed-foot-note" id="em-hint">Ctrl+S to save · Esc to close</span>
+      <button class="ed-close" onclick="closeModal()" aria-label="Close edit modal">✕</button>
+    </div>
+
+    <div class="tab-strip" role="tablist">
+      <button class="tab active" id="tab-edit" role="tab" aria-selected="true"
+              onclick="showTab('edit')">Edit Body</button>
+      <button class="tab" id="tab-prev" role="tab" aria-selected="false"
+              onclick="showTab('prev')">Preview Payload</button>
+    </div>
+
+    <div id="pane-edit" class="ed-pane">
+      <textarea id="edit-ta" class="ed-ta" spellcheck="false" autocomplete="off"
+                aria-label="Edit report JSON body"
+                oninput="validateJson()"></textarea>
+      <div class="json-status json-neu" id="json-status">Waiting for input…</div>
+    </div>
+
+    <div id="pane-prev" class="ed-pane" hidden>
+      <textarea id="prev-ta" class="ed-ta" readonly
+                aria-label="Preview of the output payload"></textarea>
+      <div class="json-status json-neu">Read-only — shows the exact payload that will be downloaded. Token + tenant from action bar / overrides above.</div>
+    </div>
+
+    <div class="ed-foot">
+      <button class="btn btn-outline btn-sm" id="btn-revert" onclick="revertEdit()">↺ Revert to original</button>
+      <div style="flex:1"></div>
+      <button class="btn btn-outline btn-sm" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-outline btn-sm" id="btn-dl-single" onclick="downloadFromModal()">↓ Download this report</button>
+      <button class="btn btn-primary btn-sm" onclick="saveEdit()">Save changes</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast" hidden role="status" aria-live="polite"></div>
+
+<script>
+'use strict';
+
+// ── UPLOAD ICON ───────────────────────────────────────────────
+(function() {
+  const c = document.getElementById('up-icon');
+  if (!c) return;
+  const ctx = c.getContext('2d');
+  ctx.strokeStyle = '#6A9BB5'; ctx.lineWidth = 2; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ctx.strokeRect(10, 6, 28, 36);
+  ctx.beginPath(); ctx.moveTo(28,6); ctx.lineTo(38,16); ctx.lineTo(28,16); ctx.closePath(); ctx.stroke();
+  [22, 27, 32].forEach(y => { ctx.beginPath(); ctx.moveTo(15,y); ctx.lineTo(33,y); ctx.stroke(); });
+  ctx.strokeStyle = '#C0392B'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(41,42); ctx.lineTo(41,30); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(36,35); ctx.lineTo(41,30); ctx.lineTo(46,35); ctx.stroke();
+})();
+
+// ── CRC32 ─────────────────────────────────────────────────────
+const CRC = (() => {
+  const t = new Uint32Array(256);
+  for (let i = 0; i < 256; i++) {
+    let c = i;
+    for (let j = 0; j < 8; j++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1;
+    t[i] = c;
+  }
+  return t;
+})();
+function crc32(bytes) {
+  let c = 0xFFFFFFFF;
+  for (let i = 0; i < bytes.length; i++) c = (c >>> 8) ^ CRC[(c ^ bytes[i]) & 0xFF];
+  return (c ^ 0xFFFFFFFF) >>> 0;
+}
+
+// ── ZIP BUILDER ───────────────────────────────────────────────
+function buildZip(files) {
+  const enc = new TextEncoder();
+  const local = [], cdir = [], offs = [];
+  let off = 0;
+  for (const f of files) {
+    const nb = enc.encode(f.name), db = enc.encode(f.content);
+    const cr = crc32(db), sz = db.length;
+    const lh = new Uint8Array(30 + nb.length); const lv = new DataView(lh.buffer);
+    lv.setUint32(0, 0x04034b50, true); lv.setUint16(4, 20, true); lv.setUint16(8, 0, true);
+    lv.setUint32(14, cr, true); lv.setUint32(18, sz, true); lv.setUint32(22, sz, true); lv.setUint16(26, nb.length, true);
+    lh.set(nb, 30); offs.push(off); local.push(lh, db); off += lh.length + sz;
+    const cd = new Uint8Array(46 + nb.length); const cv = new DataView(cd.buffer);
+    cv.setUint32(0, 0x02014b50, true); cv.setUint16(4, 20, true); cv.setUint16(6, 20, true);
+    cv.setUint32(16, cr, true); cv.setUint32(20, sz, true); cv.setUint32(24, sz, true);
+    cv.setUint16(28, nb.length, true); cv.setUint32(42, offs[offs.length - 1], true);
+    cd.set(nb, 46); cdir.push(cd);
+  }
+  const cdStart = off, cdSize = cdir.reduce((s, p) => s + p.length, 0);
+  const eocd = new Uint8Array(22); const ev = new DataView(eocd.buffer);
+  ev.setUint32(0, 0x06054b50, true); ev.setUint16(8, files.length, true); ev.setUint16(10, files.length, true);
+  ev.setUint32(12, cdSize, true); ev.setUint32(16, cdStart, true);
+  return new Blob([...local, ...cdir, eocd], { type: 'application/zip' });
+}
+
+// ── STATE ─────────────────────────────────────────────────────
+let backup   = null;
+let allReps  = [];
+let filtered = [];
+let selected = new Set();
+let curPage  = 1;
+const PER_PAGE = 30;
+
+const editedMap = new Map();  // reportId → modified body object (local field stripped)
+let   modalRid  = null;
+
+// ── FILE UPLOAD ───────────────────────────────────────────────
+const dropZone = document.getElementById('drop-zone');
+const fileInp  = document.getElementById('file-inp');
+
+dropZone.addEventListener('dragover',  e => { e.preventDefault(); dropZone.classList.add('over'); });
+dropZone.addEventListener('dragleave', () => dropZone.classList.remove('over'));
+dropZone.addEventListener('drop', e => {
+  e.preventDefault(); dropZone.classList.remove('over');
+  const f = e.dataTransfer.files[0]; if (f) loadFile(f);
+});
+dropZone.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') fileInp.click(); });
+fileInp.addEventListener('change', e => { if (e.target.files[0]) loadFile(e.target.files[0]); });
+
+function loadFile(f) {
+  if (!f.name.toLowerCase().endsWith('.json')) {
+    showToast('Choose a .json backup file from the vessel app.', 'err'); return;
+  }
+  const reader = new FileReader();
+  reader.onload = ev => {
+    try {
+      const data = JSON.parse(ev.target.result);
+      if (!Array.isArray(data.report))       throw new Error('No "report" array — is this a ZN backup file?');
+      if (!Array.isArray(data.draftChangeSet)) throw new Error('No "draftChangeSet" array — is this a ZN backup file?');
+      backup  = data;
+      allReps = data.report;
+      editedMap.clear();
+      selected.clear();
+      curPage = 1;
+      initReportPhase();
+      showToast(`${allReps.length} reports loaded from backup.`, 'ok');
+    } catch(err) { showToast(err.message || 'Could not read backup file.', 'err'); }
+  };
+  reader.onerror = () => showToast('Failed to read file.', 'err');
+  reader.readAsText(f);
+}
+
+// ── INIT REPORT PHASE ─────────────────────────────────────────
+function initReportPhase() {
+  document.getElementById('ph-upload').hidden  = true;
+  document.getElementById('ph-reports').hidden = false;
+  document.getElementById('ab').hidden         = false;
+
+  // Reset type filter options
+  const sel = document.getElementById('type-flt');
+  while (sel.options.length > 1) sel.remove(1);
+
+  renderVesselStrip();
+  syncAuthSummary();
+  buildTypeFilter();
+  applyFilters();
+
+  document.getElementById('q-inp').addEventListener('input',      () => { curPage = 1; applyFilters(); });
+  document.getElementById('type-flt').addEventListener('change',  () => { curPage = 1; applyFilters(); });
+  document.getElementById('stat-flt').addEventListener('change',  () => { curPage = 1; applyFilters(); });
+  document.getElementById('latest-tog').addEventListener('change',() => { curPage = 1; applyFilters(); });
+  document.getElementById('chk-all').addEventListener('change',   e  => selectPage(e.target.checked));
+}
+
+function renderVesselStrip() {
+  const rc     = backup.reportsConfiguration || {};
+  const vessel = rc.vessel || {};
+  const imo    = rc.imo || vessel.imo  || (allReps[0] && allReps[0].imo) || '—';
+  const name   = vessel.name || rc.vesselName || '—';
+  const tenant = (backup.settings && backup.settings.tenant) || vessel.tenant || '—';
+  const tpl    = rc.template && rc.template.name ? rc.template.name : '—';
+  const src    = backup.source || 'unknown';
+  const sent   = allReps.filter(r => !r.deleted && r.meta && r.meta.submittedDate).length;
+
+  document.getElementById('hd-vessel').hidden = false;
+  document.getElementById('hd-sep').hidden    = false;
+  document.getElementById('hd-vessel').innerHTML = `<strong>${esc(name)}</strong> &middot; IMO&nbsp;${esc(String(imo))}`;
+
+  document.getElementById('detected-tenant').innerHTML = `Detected from backup: <strong>${esc(tenant)}</strong>`;
+  document.getElementById('detected-imo').innerHTML    = `Detected from backup: <strong>${esc(String(imo))}</strong>`;
+
+  document.getElementById('vs').innerHTML = `
+    <div class="vs-item"><span class="vs-label">Vessel</span><span class="vs-value">${esc(name)}</span></div>
+    <div class="vs-item"><span class="vs-label">IMO</span><span class="vs-value">${esc(String(imo))}</span></div>
+    <div class="vs-item"><span class="vs-label">Tenant</span><span class="vs-value">${esc(tenant)}</span></div>
+    <div class="vs-item"><span class="vs-label">Template</span><span class="vs-value muted">${esc(tpl)}</span></div>
+    <div class="vs-item"><span class="vs-label">Backup source</span><span class="vs-value muted">${esc(src)}</span></div>
+    <div class="vs-item" style="margin-left:auto;border-right:none">
+      <span class="vs-label">Reports in backup</span>
+      <span class="vs-value">${allReps.length}
+        <span style="font-size:11px;color:var(--ok);font-weight:400;font-family:'Courier New',monospace"> &nbsp;(${sent} sent)</span>
+      </span>
+    </div>`;
+}
+
+// ── AUTH PANEL ────────────────────────────────────────────────
+function toggleAuthPanel() {
+  const body = document.getElementById('auth-body');
+  const chev = document.getElementById('auth-chev');
+  const hd   = document.querySelector('.auth-hd');
+  const open = !body.hidden;
+  body.hidden = open;
+  chev.classList.toggle('open', !open);
+  hd.setAttribute('aria-expanded', String(!open));
+}
+
+function syncAuthSummary() {
+  const token  = document.getElementById('tok-inp').value.trim();
+  const tenOv  = document.getElementById('tenant-override') && document.getElementById('tenant-override').value.trim();
+  const rc     = backup && (backup.reportsConfiguration || {});
+  const vessel = rc && (rc.vessel || {});
+  const tenant = tenOv || (backup && backup.settings && backup.settings.tenant) || (vessel && vessel.tenant) || '—';
+  const imo    = (document.getElementById('imo-override') && document.getElementById('imo-override').value.trim())
+               || (rc && rc.imo) || (vessel && vessel.imo) || (allReps[0] && allReps[0].imo) || '—';
+  const tokHtml = token
+    ? `<span class="tok-ok">Token: set ✓</span>`
+    : `<span class="tok-no">Token: not set</span>`;
+  document.getElementById('auth-summary').innerHTML =
+    `Tenant: <strong>${esc(String(tenant))}</strong> &nbsp;·&nbsp; IMO: <strong>${esc(String(imo))}</strong> &nbsp;·&nbsp; ${tokHtml}`;
+}
+
+// ── AUTH GETTERS ──────────────────────────────────────────────
+function getToken() {
+  return document.getElementById('tok-inp').value.trim();
+}
+function getTenant() {
+  const ov = document.getElementById('tenant-override');
+  if (ov && ov.value.trim()) return ov.value.trim();
+  const rc = backup && (backup.reportsConfiguration || {});
+  const v  = rc && (rc.vessel || {});
+  return (backup && backup.settings && backup.settings.tenant) || (v && v.tenant) || '';
+}
+function getImo(report) {
+  const ov = document.getElementById('imo-override');
+  if (ov && ov.value.trim()) return Number(ov.value.trim()) || report.imo;
+  const rc = backup && (backup.reportsConfiguration || {});
+  return (rc && rc.imo) || report.imo || 0;
+}
+
+// ── TYPE FILTER ───────────────────────────────────────────────
+function buildTypeFilter() {
+  const types = [...new Set(allReps.map(r => r.type).filter(Boolean))].sort();
+  const sel   = document.getElementById('type-flt');
+  types.forEach(t => { const o = document.createElement('option'); o.value = t; o.textContent = t; sel.appendChild(o); });
+}
+
+// ── FILTERS ───────────────────────────────────────────────────
+function applyFilters() {
+  const q      = document.getElementById('q-inp').value.trim().toLowerCase();
+  const typeF  = document.getElementById('type-flt').value;
+  const statF  = document.getElementById('stat-flt').value;
+  const latest = document.getElementById('latest-tog').checked;
+
+  filtered = allReps.filter(r => {
+    if (latest) {
+      if (r.local && r.local.editedOrDeleted === 1) return false;
+      if (r.deleted) return false;
+    }
+    if (typeF && r.type !== typeF) return false;
+    const st = rStatus(r);
+    if (statF && st !== statF) return false;
+    if (q) {
+      const hay = [r.type, r.referenceId, r.reportId, r.finishDate].filter(Boolean).join(' ').toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  renderStatsBar(); renderTable(); renderPager(); syncActionBar();
+}
+
+function rStatus(r) {
+  if (r.deleted) return 'deleted';
+  return (r.meta && r.meta.submittedDate) ? 'sent' : 'pending';
+}
+
+// ── STATS BAR ─────────────────────────────────────────────────
+function renderStatsBar() {
+  const TYPE_COLORS = {
+    SEA:'#1565C0', ARRIVAL:'#1A7A4A', PORT:'#7B5E00', DEPARTURE:'#5E35B1',
+    FUEL_OIL_BUNKER:'#B45309', LUBE_OIL_BUNKER:'#B45309', DEBUNKER:'#B45309',
+    BULK_CARGO_LOADING:'#AD1457', BULK_CARGO_DISCHARGING:'#AD1457', CARGO_OPERATIONS_EVENT:'#AD1457',
+  };
+  const counts = {};
+  allReps.forEach(r => {
+    if (r.deleted || (r.local && r.local.editedOrDeleted === 1)) return;
+    counts[r.type] = (counts[r.type] || 0) + 1;
+  });
+  const sent    = allReps.filter(r => !r.deleted && r.meta && r.meta.submittedDate && !(r.local && r.local.editedOrDeleted === 1)).length;
+  const pending = allReps.filter(r => !r.deleted && !(r.meta && r.meta.submittedDate) && !(r.local && r.local.editedOrDeleted === 1)).length;
+  const edited  = editedMap.size;
+
+  let html = `<span class="sb-label">Breakdown</span>`;
+  Object.entries(counts).sort(([,a],[,b]) => b - a).slice(0, 6).forEach(([t, c]) => {
+    const col = TYPE_COLORS[t] || '#6A9BB5';
+    html += `<span class="pill"><span class="dot" style="background:${col}"></span>${esc(t.replace(/_/g,' '))} <strong>${c}</strong></span>`;
+  });
+  html += `<span style="width:1px;height:16px;background:var(--border);margin:0 2px;flex-shrink:0"></span>`;
+  html += `<span class="pill"><span class="dot" style="background:var(--ok)"></span>Sent <strong>${sent}</strong></span>`;
+  html += `<span class="pill"><span class="dot" style="background:var(--warn)"></span>Pending <strong>${pending}</strong></span>`;
+  if (edited > 0) html += `<span class="pill"><span class="dot" style="background:var(--blue)"></span>Edited <strong>${edited}</strong></span>`;
+  html += `<span class="sb-right">${filtered.length} matching</span>`;
+  document.getElementById('sb').innerHTML = html;
+}
+
+// ── TABLE ─────────────────────────────────────────────────────
+function renderTable() {
+  const start = (curPage - 1) * PER_PAGE;
+  const rows  = filtered.slice(start, start + PER_PAGE);
+  const tbody = document.getElementById('tbody');
+  const empty = document.getElementById('empty-state');
+
+  if (rows.length === 0) { tbody.innerHTML = ''; empty.hidden = false; syncSelectAll([]); return; }
+  empty.hidden = true;
+
+  tbody.innerHTML = rows.map((r, i) => {
+    const isSel   = selected.has(r.reportId);
+    const isSup   = r.local && r.local.editedOrDeleted === 1;
+    const isDel   = r.deleted === true;
+    const isEdit  = editedMap.has(r.reportId);
+    const stat    = rStatus(r);
+    const ref     = r.referenceId ? r.referenceId.split('-')[0] : '—';
+    const rid     = r.reportId    ? r.reportId.split('-').slice(0,2).join('-') : '—';
+    const date    = fmtDate(r.finishDate);
+    const badge   = typeBadge(r.type);
+    const rowIdx  = start + i;
+
+    const verHtml = isEdit
+      ? `<span class="st st-edited">✎ EDITED</span>`
+      : isSup ? `<span class="st st-sup">SUPERSEDED</span>`
+      : isDel ? `<span class="st st-deleted">DELETED</span>`
+      :         `<span class="st" style="color:var(--text-3);font-weight:400">LATEST</span>`;
+
+    const statHtml =
+      stat === 'sent'    ? `<span class="st st-sent">&#x25CF; SENT</span>`       :
+      stat === 'pending' ? `<span class="st st-pending">&#x25CB; PENDING</span>` :
+                           `<span class="st st-deleted">&#x2715; DELETED</span>`;
+
+    const rowCls = [isSel?'sel':'', (isSup||isDel)?'faded':'', isEdit?'edited':''].filter(Boolean).join(' ');
+
+    return `<tr data-rid="${esc(r.reportId)}" class="${rowCls}">
+      <td><input type="checkbox" ${isSel?'checked':''} onchange="toggleRow(this)" aria-label="Select ${esc(r.type||'report')}"></td>
+      <td><span class="badge ${badge}">${esc(r.type||'?')}</span></td>
+      <td class="mono">${date}</td>
+      <td class="mono dim" title="${esc(r.referenceId||'')}">${esc(ref)}&hellip;</td>
+      <td class="mono dim" title="${esc(r.reportId||'')}">${esc(rid)}&hellip;</td>
+      <td>${verHtml}</td>
+      <td>${statHtml}</td>
+      <td class="acts">
+        <button class="row-btn edit" title="Edit report JSON"
+                onclick="openEditModal(this.closest('tr').dataset.rid)"
+                aria-label="Edit ${esc(r.type||'report')}">✎</button>
+        <button class="row-btn dl" title="Download this report as JSON"
+                onclick="downloadSingle(this.closest('tr').dataset.rid)"
+                aria-label="Download ${esc(r.type||'report')}">↓</button>
+      </td>
+    </tr>`;
+  }).join('');
+
+  syncSelectAll(rows);
+}
+
+function typeBadge(t) {
+  if (!t) return 'b-OTHER';
+  if (t === 'SEA')        return 'b-SEA';
+  if (t === 'ARRIVAL')    return 'b-ARRIVAL';
+  if (t === 'PORT')       return 'b-PORT';
+  if (t === 'DEPARTURE')  return 'b-DEPARTURE';
+  if (t.includes('FUEL') || t.includes('BUNKER') || t === 'DEBUNKER') return 'b-FUEL';
+  if (t.includes('CARGO')) return 'b-CARGO';
+  if (t.includes('ENGINE') || t.includes('CYLINDER') || t.includes('LUBE') || t.includes('TORSION')) return 'b-ENGINE';
+  return 'b-OTHER';
+}
+
+function fmtDate(d) {
+  if (!d) return '—';
+  try {
+    const dt = new Date(d);
+    const dd = String(dt.getUTCDate()).padStart(2,'0');
+    const mo = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][dt.getUTCMonth()];
+    const hh = String(dt.getUTCHours()).padStart(2,'0');
+    const mm = String(dt.getUTCMinutes()).padStart(2,'0');
+    return `${dd} ${mo} ${dt.getUTCFullYear()}  ${hh}:${mm}Z`;
+  } catch { return d; }
+}
+
+// ── PAGINATION ────────────────────────────────────────────────
+function renderPager() {
+  const total = filtered.length, pages = Math.ceil(total / PER_PAGE);
+  const pager = document.getElementById('pager');
+  if (total === 0) { pager.innerHTML = ''; return; }
+  const s = (curPage - 1) * PER_PAGE + 1, e = Math.min(curPage * PER_PAGE, total);
+  const range = buildPageRange(curPage, pages);
+  const btns = range.map(p =>
+    p === '…'
+      ? `<span style="padding:0 4px;color:var(--text-3);font-family:'Courier New',monospace;font-size:12px">…</span>`
+      : `<button class="pg${p===curPage?' cur':''}" onclick="goPage(${p})">${p}</button>`
+  ).join('');
+  pager.innerHTML = `
+    <span class="pager-info">${s}–${e} of ${total} reports</span>
+    <div class="pager-btns">
+      <button class="pg" onclick="goPage(${curPage-1})" ${curPage<=1?'disabled':''} aria-label="Previous">&#8249;</button>
+      ${btns}
+      <button class="pg" onclick="goPage(${curPage+1})" ${curPage>=pages?'disabled':''} aria-label="Next">&#8250;</button>
+    </div>`;
+}
+function buildPageRange(cur, total) {
+  if (total <= 7) return Array.from({length: total}, (_, i) => i + 1);
+  if (cur <= 4)         return [1,2,3,4,5,'…',total];
+  if (cur >= total - 3) return [1,'…',total-4,total-3,total-2,total-1,total];
+  return [1,'…',cur-1,cur,cur+1,'…',total];
+}
+function goPage(p) {
+  const pages = Math.ceil(filtered.length / PER_PAGE);
+  if (p < 1 || p > pages) return;
+  curPage = p; renderTable(); renderPager();
+}
+
+// ── SELECTION ─────────────────────────────────────────────────
+function toggleRow(chk) {
+  const id = chk.closest('tr').dataset.rid;
+  chk.checked ? selected.add(id) : selected.delete(id);
+  chk.closest('tr').classList.toggle('sel', chk.checked);
+  const start = (curPage - 1) * PER_PAGE;
+  syncSelectAll(filtered.slice(start, start + PER_PAGE));
+  syncActionBar();
+}
+function selectPage(checked) {
+  const start = (curPage - 1) * PER_PAGE;
+  filtered.slice(start, start + PER_PAGE).forEach(r => checked ? selected.add(r.reportId) : selected.delete(r.reportId));
+  renderTable(); syncActionBar();
+}
+function selectAllFiltered() { filtered.forEach(r => selected.add(r.reportId)); renderTable(); syncActionBar(); }
+function clearSel()          { selected.clear(); renderTable(); syncActionBar(); }
+function syncSelectAll(pageRows) {
+  const chk = document.getElementById('chk-all');
+  if (pageRows.length === 0) { chk.checked = false; chk.indeterminate = false; return; }
+  const all  = pageRows.every(r => selected.has(r.reportId));
+  const some = pageRows.some(r  => selected.has(r.reportId));
+  chk.checked = all; chk.indeterminate = !all && some;
+}
+function syncActionBar() {
+  const n = selected.size;
+  const count = document.getElementById('ab-count'), dlBtn = document.getElementById('dl-btn');
+  count.textContent = n === 0 ? '0 selected' : `${n} report${n!==1?'s':''} selected`;
+  count.className = 'ab-count' + (n === 0 ? ' zero' : '');
+  dlBtn.disabled = n === 0;
+  dlBtn.textContent = `Download ZIP — ${n}`;
+}
+
+// ── EDIT SYSTEM ───────────────────────────────────────────────
+function getEffectiveBody(reportId) {
+  if (editedMap.has(reportId)) return editedMap.get(reportId);
+  const orig = allReps.find(r => r.reportId === reportId);
+  if (!orig) return null;
+  const { local, ...body } = orig;
+  return body;
+}
+
+function openEditModal(reportId) {
+  const orig = allReps.find(r => r.reportId === reportId);
+  if (!orig) return;
+  modalRid = reportId;
+
+  const body = getEffectiveBody(reportId);
+  document.getElementById('edit-ta').value = JSON.stringify(body, null, 2);
+
+  document.getElementById('em-badge').innerHTML = `<span class="badge ${typeBadge(orig.type)}">${esc(orig.type||'?')}</span>`;
+  document.getElementById('edit-modal-title').textContent = editedMap.has(reportId) ? 'Edit Report Body (modified)' : 'Edit Report Body';
+  document.getElementById('em-rid').textContent = (orig.reportId || '').substring(0, 36) + '  ·  ' + fmtDate(orig.finishDate);
+  document.getElementById('btn-revert').disabled = !editedMap.has(reportId);
+
+  showTab('edit');
+  validateJson();
+  document.getElementById('edit-modal').hidden = false;
+  document.getElementById('edit-ta').focus();
+}
+
+function closeModal() {
+  document.getElementById('edit-modal').hidden = true;
+  modalRid = null;
+}
+
+function showTab(which) {
+  const isEdit = which === 'edit';
+  document.getElementById('pane-edit').hidden = !isEdit;
+  document.getElementById('pane-prev').hidden = isEdit;
+  document.getElementById('tab-edit').classList.toggle('active', isEdit);
+  document.getElementById('tab-prev').classList.toggle('active', !isEdit);
+  document.getElementById('tab-edit').setAttribute('aria-selected', String(isEdit));
+  document.getElementById('tab-prev').setAttribute('aria-selected', String(!isEdit));
+  if (!isEdit) refreshPreview();
+}
+
+function refreshPreview() {
+  const ta = document.getElementById('edit-ta');
+  try {
+    const body    = JSON.parse(ta.value);
+    const token   = getToken();
+    const tenant  = getTenant();
+    const payload = {
+      item: { body, type: 'report' },
+      auth: { tenant, imo: body.imo || getImo(body), token },
+      type: 'email-ingest-plain'
+    };
+    document.getElementById('prev-ta').value = JSON.stringify(payload, null, 2);
+  } catch {
+    document.getElementById('prev-ta').value = '// Fix JSON errors in the Edit Body tab first.';
+  }
+}
+
+function validateJson() {
+  const ta  = document.getElementById('edit-ta');
+  const st  = document.getElementById('json-status');
+  try {
+    JSON.parse(ta.value);
+    st.className = 'json-status json-ok';
+    st.textContent = '✓ Valid JSON';
+    return true;
+  } catch(e) {
+    st.className = 'json-status json-err';
+    st.textContent = '✗ ' + e.message.split('\n')[0];
+    return false;
+  }
+}
+
+function saveEdit() {
+  if (!validateJson()) { showToast('Fix JSON errors before saving.', 'err'); return; }
+  try {
+    const body = JSON.parse(document.getElementById('edit-ta').value);
+    editedMap.set(modalRid, body);
+    closeModal();
+    renderTable();
+    renderStatsBar();
+    showToast('Edit saved. Row marked ✎ EDITED.', 'ok');
+  } catch(e) { showToast('Could not save: ' + e.message, 'err'); }
+}
+
+function revertEdit() {
+  if (!modalRid) return;
+  editedMap.delete(modalRid);
+  const orig = allReps.find(r => r.reportId === modalRid);
+  if (orig) {
+    const { local, ...body } = orig;
+    document.getElementById('edit-ta').value = JSON.stringify(body, null, 2);
+  }
+  document.getElementById('btn-revert').disabled = true;
+  document.getElementById('edit-modal-title').textContent = 'Edit Report Body';
+  validateJson();
+  renderTable();
+  renderStatsBar();
+  showToast('Reverted to original.', 'inf');
+}
+
+function downloadFromModal() {
+  if (!modalRid) return;
+  if (!validateJson()) { showToast('Fix JSON errors before downloading.', 'err'); return; }
+  try {
+    const body    = JSON.parse(document.getElementById('edit-ta').value);
+    const token   = getToken();
+    const tenant  = getTenant();
+    const payload = {
+      item: { body, type: 'report' },
+      auth: { tenant, imo: body.imo || getImo(body), token },
+      type: 'email-ingest-plain'
+    };
+    const orig  = allReps.find(r => r.reportId === modalRid) || { type: 'REPORT', reportId: modalRid };
+    const fname = reportFilename(orig, 0).replace('reports/', '').replace(/\//g, '_');
+    triggerDownload(new Blob([JSON.stringify(payload, null, 2)], {type:'application/json'}), fname);
+    showToast('Downloaded: ' + fname, 'ok');
+  } catch(e) { showToast('Download failed: ' + e.message, 'err'); }
+}
+
+// ── KEYBOARD SHORTCUTS IN MODAL ───────────────────────────────
+document.addEventListener('keydown', e => {
+  if (document.getElementById('edit-modal').hidden) return;
+  if ((e.ctrlKey || e.metaKey) && e.key === 's') { e.preventDefault(); saveEdit(); }
+  if (e.key === 'Escape') closeModal();
+});
+
+// Tab key in textarea inserts 2 spaces
+document.getElementById('edit-ta').addEventListener('keydown', e => {
+  if (e.key !== 'Tab') return;
+  e.preventDefault();
+  const ta = e.target, s = ta.selectionStart, end = ta.selectionEnd;
+  ta.value = ta.value.substring(0, s) + '  ' + ta.value.substring(end);
+  ta.selectionStart = ta.selectionEnd = s + 2;
+  validateJson();
+});
+
+// ── PAYLOAD BUILDER ───────────────────────────────────────────
+function buildPayload(report, token, tenant) {
+  let body;
+  if (editedMap.has(report.reportId)) {
+    body = editedMap.get(report.reportId);  // already has local stripped
+  } else {
+    const { local, ...b } = report;
+    body = b;
+  }
+  return {
+    item: { body, type: 'report' },
+    auth: { tenant: tenant || '', imo: body.imo || report.imo || 0, token: token || '' },
+    type: 'email-ingest-plain'
+  };
+}
+
+function reportFilename(r, index) {
+  const type = (r.type || 'UNKNOWN').replace(/[^A-Z0-9_]/gi, '_');
+  const rid  = r.reportId ? r.reportId.split('-').slice(0,2).join('_') : `report_${index}`;
+  return `reports/${type}/${rid}.json`;
+}
+
+// ── SINGLE ROW DOWNLOAD ───────────────────────────────────────
+function downloadSingle(reportId) {
+  const orig = allReps.find(r => r.reportId === reportId);
+  if (!orig) return;
+  const token   = getToken();
+  const tenant  = getTenant();
+  const payload = buildPayload(orig, token, tenant);
+  const fname   = reportFilename(orig, 0).replace('reports/', '').replace(/\//g, '_');
+  triggerDownload(new Blob([JSON.stringify(payload, null, 2)], {type:'application/json'}), fname);
+  showToast('Downloaded: ' + fname + (editedMap.has(reportId) ? ' (edited)' : ''), 'ok');
+}
+
+function triggerDownload(blob, fname) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = fname;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  URL.revokeObjectURL(a.href);
+}
+
+// ── BULK ZIP DOWNLOAD ─────────────────────────────────────────
+async function doDownload() {
+  if (selected.size === 0) return;
+  const token     = getToken();
+  const tenant    = getTenant();
+  const rc        = backup.reportsConfiguration || {};
+  const imo       = (document.getElementById('imo-override').value.trim()) || rc.imo || (allReps[0] && allReps[0].imo) || 0;
+  const toExport  = allReps.filter(r => selected.has(r.reportId));
+
+  showOverlay(true); setProgress(0, 'Preparing…'); await tick();
+
+  const files = [], nameSeen = {};
+  for (let i = 0; i < toExport.length; i++) {
+    const r       = toExport[i];
+    const payload = buildPayload(r, token, tenant);
+    let   name    = reportFilename(r, i);
+    const base    = name.replace('.json', '');
+    nameSeen[base] = (nameSeen[base] || 0) + 1;
+    if (nameSeen[base] > 1) name = `${base}_${nameSeen[base]}.json`;
+    files.push({ name, content: JSON.stringify(payload, null, 2) });
+    setProgress((i + 1) / toExport.length, `Serialising ${i+1} of ${toExport.length}`);
+  }
+
+  setProgress(1, 'Compressing…'); await tick();
+  try {
+    const blob = buildZip(files);
+    const now  = new Date();
+    const ts   = `${now.getUTCFullYear()}${String(now.getUTCMonth()+1).padStart(2,'0')}${String(now.getUTCDate()).padStart(2,'0')}`;
+    triggerDownload(blob, `ZN-bulk-export-${imo}-${ts}.zip`);
+    showOverlay(false);
+    const editedInBatch = toExport.filter(r => editedMap.has(r.reportId)).length;
+    showToast(`${toExport.length} reports exported${editedInBatch ? ` (${editedInBatch} edited)` : ''}.`, 'ok');
+  } catch(err) { showOverlay(false); showToast('Could not build ZIP: ' + err.message, 'err'); }
+}
+
+const tick = () => new Promise(r => setTimeout(r, 40));
+function showOverlay(show) { document.getElementById('overlay').hidden = !show; }
+function setProgress(frac, label) {
+  document.getElementById('prog-fill').style.width = (frac * 100).toFixed(1) + '%';
+  if (label) document.getElementById('ov-sub').textContent = label;
+}
+
+// ── TOAST ─────────────────────────────────────────────────────
+let _tt;
+function showToast(msg, type = 'inf') {
+  const el = document.getElementById('toast');
+  el.className = `toast t-${type}`; el.textContent = msg; el.hidden = false;
+  el.classList.remove('out'); clearTimeout(_tt);
+  _tt = setTimeout(() => {
+    el.classList.add('out');
+    setTimeout(() => { el.hidden = true; el.classList.remove('out'); }, 280);
+  }, 4000);
+}
+
+// ── UTIL ──────────────────────────────────────────────────────
+function esc(s) {
+  if (s == null) return '';
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+version: 2
+
+sources:
+  - name: raw_maritime
+    description: "Raw maritime noon reports from AWS pipeline"
+    database: dev_playground
+    schema: hapag_lloyd_test
+    tables:
+      - name: stg_vessel_reports_hapag
+        description: "Staging table with vessel noon reports (CSV/JSON/Excel normalized by AWS)"
+
+        # Column tests
+        columns:
+          - name: report_id
+            description: "Unique report identifier"
+            tests:
+              - unique
+              - not_null
+
+          - name: vessel_imo
+            description: "Vessel IMO number"
+            tests:
+              - not_null
+
+          - name: report_type
+            description: "Type of report (DEPARTURE, SEA, ARRIVAL, PORT, etc.)"
+            tests:
+              - not_null
+              - accepted_values:
+                  values: ['DEPARTURE', 'SEA', 'ARRIVAL', 'PORT', 'INITIAL_ONHIRE']
+
+          - name: start_date_time_utc
+            description: "Report start time (UTC)"
+            tests:
+              - not_null
+
+          - name: finish_date_time_utc
+            description: "Report finish time (UTC)"
+            tests:
+              - not_null
+
+          - name: duration_hours
+            description: "Reporting period duration in hours"
+            tests:
+              - not_null
+
+          - name: draught_fore
+            description: "Forward draft in meters"
+
+          - name: draught_aft
+            description: "Aft draft in meters"
+
+          - name: observed_speed
+            description: "Observed speed over ground (knots)"
+
+          - name: logged_speed
+            description: "Logged speed through water (knots)"
+
+          - name: course_overground
+            description: "Course over ground (0-359 degrees)"
+
+          - name: beaufort_scale
+            description: "Beaufort scale reading (0-12)"
+
+          - name: me_running_hours
+            description: "Main engine running hours"
+
+          - name: me_estimated_power
+            description: "Main engine estimated power (kW)"
+
+          - name: rpm
+            description: "Main engine RPM"
+
+          - name: ae_running_hours
+            description: "Auxiliary engine total running hours"
+
+          - name: me_consumption_total
+            description: "Main engine total fuel consumption (MT)"
+
+          - name: ae_consumption
+            description: "Auxiliary engine total fuel consumption (MT)"
+
+          - name: boiler_consumption
+            description: "Boiler fuel consumption (MT)"
+
+          - name: hsfo_rob
+            description: "HSFO Remaining on Board (MT)"
+
+          - name: vlsfo_rob
+            description: "VLSFO Remaining on Board (MT)"
+
+          - name: voyage_number
+            description: "Voyage identification number"
+
+          - name: origin_port
+            description: "Origin/departure port UNLOCODE"
+
+          - name: destination_port
+            description: "Destination port UNLOCODE"
+
+          - name: cargo_weight
+            description: "Cargo weight on board (MT)"
+
+          - name: vessel_condition
+            description: "Vessel loading condition (LOADED, BALLAST, PARTLY_LOADED)"
+
+          - name: loaded_at
+            description: "Timestamp when record was loaded to Snowflake"
+            tests:
+              - not_null

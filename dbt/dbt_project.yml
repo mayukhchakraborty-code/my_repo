@@ -1,0 +1,111 @@
+
+# Name your project! Project names should be <=11 characters.
+name: 'maritime_validator'
+version: '1.0.0'
+config-version: 2
+
+# This sets the `execute` config option in dbt to the specified value.
+# Configs in `dbt_project.yml` can now be overridden in profiles.yml
+execute:
+  set_test_types: true
+
+profile: 'maritime_validator'
+
+model-paths: ["models"]
+analysis-paths: ["analysis"]
+test-paths: ["tests"]
+data-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+target-path: "target"
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+# Configuring models
+# Full documentation: https://docs.getdbt.com/docs/configuring-models
+
+models:
+  maritime_validator:
+    # Staging models: ephemeral views or tables
+    staging:
+      +materialized: view
+      +schema: analytics_staging
+      tags: ["tier1", "staging"]
+
+    # Intermediate models: for Tier 1 & 2 validation
+    intermediate:
+      +materialized: view
+      +schema: analytics_staging
+      tags: ["tier1", "tier2"]
+
+    # Marts: final validation results
+    marts:
+      +materialized: table
+      +schema: analytics
+      tags: ["marts"]
+
+# Seed configuration
+seeds:
+  maritime_validator:
+    +schema: seeds
+    validation_rules:
+      +column_types:
+        validation_id: varchar
+        rule_type: varchar
+        alert_type: varchar
+        applies_to_report_types: varchar
+    vessel_metadata:
+      +column_types:
+        vessel_imo: varchar
+        max_draught: number
+
+# Test configuration
+tests:
+  maritime_validator:
+    +store_failures: true
+    +schema: test_results
+
+# Variables
+vars:
+  # Vessel limits
+  max_draught_default: 28              # meters (fallback)
+  max_speed: 30                         # knots
+  max_beaufort: 12
+  min_beaufort: 0
+
+  # Fuel specifications
+  min_fuel_lcv: 38000                  # kJ/kg
+  max_fuel_lcv: 55000
+
+  # Column mapping (update with your actual column names)
+  # Maps customer column names to standardized validation fields
+  column_mappings:
+    report_id: "REPORT_ID"
+    vessel_imo: "VESSEL_IMO"
+    report_type: "REPORT_TYPE"
+    start_date_time_utc: "START_DATE_TIME_UTC"
+    finish_date_time_utc: "FINISH_DATE_TIME_UTC"
+    duration_hours: "DURATION_HOURS"
+    draught_fore: "DRAUGHT_FORE"
+    draught_aft: "DRAUGHT_AFT"
+    observed_speed: "OBSERVED_SPEED"
+    logged_speed: "LOGGED_SPEED"
+    course_overground: "COURSE_OVERGROUND"
+    beaufort_scale: "BEAUFORT_SCALE"
+    me_running_hours: "ME_RUNNING_HOURS"
+    me_estimated_power: "ME_ESTIMATED_POWER"
+    rpm: "RPM"
+    ae_running_hours_sum: "AE_RUNNING_HOURS"
+    me_consumption_total: "ME_CONSUMPTION_TOTAL"
+    ae_consumption_sum: "AE_CONSUMPTION"
+    boiler_consumption: "BOILER_CONSUMPTION"
+    hsfo_rob: "HSFO_ROB"
+    vlsfo_rob: "VLSFO_ROB"
+    voyage_number: "VOYAGE_NUMBER"
+    origin_port: "ORIGIN_PORT"
+    destination_port: "DESTINATION_PORT"
+    cargo_weight: "CARGO_WEIGHT"
+    vessel_condition: "VESSEL_CONDITION"
+    row_number: "ROW_NUMBER"
+    loaded_at: "LOADED_AT"

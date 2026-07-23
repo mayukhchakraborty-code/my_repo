@@ -1,0 +1,54 @@
+================================================================================
+VESLINK OUTBOUND - REPLAY PAYLOAD OUTPUT
+================================================================================
+
+[1] Tenant: cmbtech
+    IMOs          : 1019474, 9721487, 9968839
+    Reference IDs : 1747mz4-r8v, 1747go0-qqv, 1747mz4-r8v
+    Ref ID Count  : 3
+    Payload       : {"event": "{\"reports-replay\": true, \"tenant\": \"cmbtech\", \"reference-ids\": [\"40e2e6ee-f72b-451e-a367-09dd1d583738\", \"013e08b0-f1bb-466c-a39c-73c23f17a46d\", \"7a196ee4-0daa-439d-8c5d-3f5559aa2a30\"], \"external-message-flag\": true}"}
+--------------------------------------------------------------------------------
+[2] Tenant: equinor
+    IMOs          : 9892987, 9959383
+    Reference IDs : 17478gw-r8v, 1747f3y-1zo
+    Ref ID Count  : 2
+    Payload       : {"event": "{\"reports-replay\": true, \"tenant\": \"equinor\", \"reference-ids\": [\"5311c6db-c18f-42e1-8536-c4ce9a626cca\", \"d89d6ddd-4398-4bd2-a91d-cca18f40086b\"], \"external-message-flag\": true}"}
+--------------------------------------------------------------------------------
+[3] Tenant: iino
+    IMOs          : 9370707
+    Reference IDs : 1747n1w-r8v
+    Ref ID Count  : 1
+    Payload       : {"event": "{\"reports-replay\": true, \"tenant\": \"iino\", \"reference-ids\": [\"fe6c2bda-de17-4d09-a04b-d870a6a93936\"], \"external-message-flag\": true}"}
+--------------------------------------------------------------------------------
+[4] Tenant: iino-marine
+    IMOs          : 9958688
+    Reference IDs : 1747mz4-r8v
+    Ref ID Count  : 1
+    Payload       : {"event": "{\"reports-replay\": true, \"tenant\": \"iino-marine\", \"reference-ids\": [\"8653a102-896c-4c5b-9c81-05a61ce12855\"], \"external-message-flag\": true}"}
+--------------------------------------------------------------------------------
+[5] Tenant: mercuria
+    IMOs          : 1026520, 1045992, 9447017, 9447017, 9494668, 9494668, 9495404, 9683661, 9721504, 9727479, 9845180, 9907457, 9920681, 9938482
+    Reference IDs : 1747n7g-r8v, 1747mz4-r8v, 1747mz4-r8v, 1747f9c-r8v, 1747n1w-rk1, 1747fc4-rk1, 1747mwc-r8v, 1747n4o-r8v, 1747mwc-r8v, 1746s40-r8v, 1747fyc-r8v, 173osnu-rk1, 1746sko-rk1, 1747fq0-r8v
+    Ref ID Count  : 14
+    Payload       : {"event": "{\"reports-replay\": true, \"tenant\": \"mercuria\", \"reference-ids\": [\"9daf5518-4bc8-4d84-b4ee-2c5402dd1879\", \"5dfd943c-8423-4d79-b91c-d9b8098b39ad\", \"af4aa092-f1e9-4e80-abc4-c46e10ca5591\", \"16fd2ef5-06b4-49de-abc4-39ed414df0d1\", \"fd8059a8-cab5-46fb-a401-dcef4dd155fd\", \"e651fb00-a483-4a63-954a-a465b0e5a3d4\", \"2d75f3d0-a0fb-42a1-b25b-36f771848f76\", \"7143d6fa-c2f1-43e1-b5f0-00264bb71f52\", \"e2e9d846-0eea-4c81-837f-89f0cc98e575\", \"61fef31d-170b-4107-b971-3976f1211f21\", \"c963397a-53b7-4ae8-a6d8-082c2a215ce1\", \"5d0112f7-71ae-4225-8370-7e3b9f7493eb\", \"e3a85270-d771-4756-bffa-3a5e52e17af7\", \"4cedaab7-4fd4-47cd-bd0a-4c91e68dc9f2\"], \"external-message-flag\": true}"}
+--------------------------------------------------------------------------------
+[6] Tenant: mt
+    IMOs          : 9399349, 9447732, 9636632, 9786140
+    Reference IDs : 1747fu4-rk1, 1747mwc-rk1, 1747fq0-rk1, 1747mz4-rk1
+    Ref ID Count  : 4
+    Payload       : {"event": "{\"reports-replay\": true, \"tenant\": \"mt\", \"reference-ids\": [\"9c6b2a8f-9d1d-4276-8264-dad6ddb7cd30\", \"30ce93f1-c083-4344-a444-fe70751afc9c\", \"1ccdb3f2-3393-420d-acef-25d6b178ee2c\", \"06f83c81-b71c-4b59-a167-fb716c98908f\"], \"external-message-flag\": true}"}
+--------------------------------------------------------------------------------
+[7] Tenant: teekay
+    IMOs          : 9404833, 9404845, 9422005
+    Reference IDs : 1747fq0-r8v, 1747mz4-rk1, 1747mz4-rk1
+    Ref ID Count  : 3
+    Payload       : {"event": "{\"reports-replay\": true, \"tenant\": \"teekay\", \"reference-ids\": [\"4caa86f2-89b0-4ce8-82e3-245d7d3c398d\", \"25f20903-af6c-4c93-853d-ae79b09c9611\", \"21f5df4a-1cc0-4c4e-9688-fb430df3b03c\"], \"external-message-flag\": true}"}
+--------------------------------------------------------------------------------
+[8] Tenant: trafigura
+    IMOs          : 1055480, 9561368, 9765603
+    Reference IDs : 1747g9g-rk1, 17477xg-rk1, 1747gc8-rk1
+    Ref ID Count  : 3
+    Payload       : {"event": "{\"reports-replay\": true, \"tenant\": \"trafigura\", \"reference-ids\": [\"a90b619f-52f8-4adc-a683-00a8cf574611\", \"5089d4f6-d83b-4194-bb7f-1586b34f5234\", \"0dde69fb-c5a4-4a86-bb64-dbdeec9d09f3\"], \"external-message-flag\": true}"}
+--------------------------------------------------------------------------------
+
+Total Tenants Processed: 8

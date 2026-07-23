@@ -1,0 +1,27 @@
+maritime_validator:
+  outputs:
+    dev:
+      type: snowflake
+      account: YOUR_SNOWFLAKE_ACCOUNT_ID
+      user: YOUR_USERNAME
+      password: YOUR_PASSWORD
+      role: TRANSFORMER
+      database: dev_playground
+      schema: hapag_lloyd_test
+      threads: 4
+      client_session_keep_alive: False
+      warehouse: COMPUTE_WH
+
+    prod:
+      type: snowflake
+      account: YOUR_SNOWFLAKE_ACCOUNT_ID
+      user: YOUR_USERNAME
+      password: YOUR_PASSWORD
+      role: TRANSFORMER
+      database: prod_database
+      schema: maritime_analytics
+      threads: 8
+      client_session_keep_alive: False
+      warehouse: PROD_WH
+
+  target: dev

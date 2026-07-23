@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DNV Error Dashboard — ZeroNorth</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+  :root {
+    --bg: #0d1117; --surface: #161b22; --surface2: #1e2530; --border: #2d3748;
+    --text: #e2e8f0; --text-muted: #8b9ab3; --accent: #00b4d8; --accent2: #0077b6;
+    --green: #22c55e; --red: #ef4444; --yellow: #f59e0b; --purple: #a78bfa; --teal: #2dd4bf;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: 'Segoe UI', system-ui, sans-serif; font-size: 14px; }
+
+  .header { background: var(--surface); border-bottom: 1px solid var(--border); padding: 14px 28px; display: flex; align-items: center; justify-content: space-between; }
+  .header-left { display: flex; align-items: center; gap: 14px; }
+  .logo { width: 36px; height: 36px; background: linear-gradient(135deg, var(--accent2), var(--accent)); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 16px; color: #fff; }
+  .header h1 { font-size: 18px; font-weight: 700; }
+  .header p { font-size: 12px; color: var(--text-muted); font-family: monospace; }
+  .header-right { display: flex; align-items: center; gap: 12px; }
+  .badge { background: var(--surface2); border: 1px solid var(--border); border-radius: 6px; padding: 5px 12px; font-size: 12px; color: var(--text-muted); }
+  .badge span { color: var(--accent); font-weight: 600; }
+  .refresh-btn { background: var(--accent2); color: #fff; border: none; border-radius: 6px; padding: 7px 16px; font-size: 12px; cursor: pointer; font-weight: 600; transition: background .2s; display: flex; align-items: center; gap: 6px; }
+  .refresh-btn:hover { background: var(--accent); }
+  .refresh-btn.loading { opacity: .6; pointer-events: none; }
+  .logout-btn { background: transparent; color: var(--text-muted); border: 1px solid var(--border); border-radius: 6px; padding: 6px 13px; font-size: 12px; cursor: pointer; transition: all .2s; }
+  .logout-btn:hover { border-color: var(--red); color: var(--red); }
+  .user-badge { background: var(--surface2); border: 1px solid var(--border); border-radius: 6px; padding: 5px 12px; font-size: 12px; color: var(--text-muted); display: flex; align-items: center; gap: 6px; }
+  .user-badge .dot { width: 7px; height: 7px; background: var(--green); border-radius: 50%; }
+
+  /* LOADING OVERLAY */
+  #loadingOverlay { position: fixed; inset: 0; background: rgba(13,17,23,.85); z-index: 999; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; }
+  #loadingOverlay.hidden { display: none; }
+  .spinner { width: 40px; height: 40px; border: 3px solid var(--border); border-top-color: var(--accent); border-radius: 50%; animation: spin 0.8s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .loading-text { color: var(--text-muted); font-size: 14px; }
+
+  /* ERROR BANNER */
+  #errorBanner { background: rgba(239,68,68,.12); border: 1px solid rgba(239,68,68,.3); border-radius: 8px; padding: 12px 18px; margin: 16px 28px; display: none; align-items: center; gap: 10px; }
+  #errorBanner.show { display: flex; }
+  #errorBanner span { color: var(--red); font-size: 13px; }
+  #errorBanner button { margin-left: auto; background: transparent; border: 1px solid rgba(239,68,68,.4); color: var(--red); padding: 4px 12px; border-radius: 5px; cursor: pointer; font-size: 12px; }
+
+  .tabs { display: flex; border-bottom: 1px solid var(--border); padding: 0 28px; background: var(--surface); }
+  .tab { padding: 12px 20px; cursor: pointer; font-size: 13px; font-weight: 500; color: var(--text-muted); border-bottom: 2px solid transparent; transition: all .2s; display: flex; align-items: center; gap: 7px; }
+  .tab:hover { color: var(--text); }
+  .tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+  .tab-badge { background: var(--red); color: #fff; border-radius: 10px; padding: 1px 7px; font-size: 11px; }
+
+  .content { padding: 24px 28px; }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* KPI */
+  .kpi-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin-bottom: 24px; }
+  .kpi-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 18px 20px; position: relative; overflow: hidden; }
+  .kpi-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; }
+  .kpi-card.blue::before { background: var(--accent); }
+  .kpi-card.red::before { background: var(--red); }
+  .kpi-card.green::before { background: var(--green); }
+  .kpi-card.purple::before { background: var(--purple); }
+  .kpi-card.teal::before { background: var(--teal); }
+  .kpi-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .8px; color: var(--text-muted); margin-bottom: 8px; }
+  .kpi-value { font-size: 32px; font-weight: 800; line-height: 1; }
+  .kpi-card.blue .kpi-value { color: var(--accent); }
+  .kpi-card.red .kpi-value { color: var(--red); }
+  .kpi-card.green .kpi-value { color: var(--green); }
+  .kpi-card.purple .kpi-value { color: var(--purple); }
+  .kpi-card.teal .kpi-value { color: var(--teal); }
+  .kpi-sub { font-size: 11px; color: var(--text-muted); margin-top: 6px; }
+
+  .chart-row { display: grid; gap: 16px; margin-bottom: 16px; }
+  .chart-row.cols-2 { grid-template-columns: 1fr 1fr; }
+  .chart-row.cols-21 { grid-template-columns: 2fr 1fr; }
+  .chart-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 18px 20px; }
+  .chart-title { font-size: 13px; font-weight: 600; margin-bottom: 3px; }
+  .chart-sub { font-size: 11px; color: var(--text-muted); margin-bottom: 14px; }
+
+  /* SEARCH */
+  .search-panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 20px 24px; margin-bottom: 20px; }
+  .search-panel h3 { font-size: 14px; font-weight: 600; margin-bottom: 16px; }
+  .filter-grid { display: grid; grid-template-columns: repeat(4, 1fr) auto; gap: 12px; align-items: end; }
+  .filter-group label { display: block; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .7px; color: var(--text-muted); margin-bottom: 6px; }
+  .filter-group select, .filter-group input { width: 100%; background: var(--surface2); border: 1px solid var(--border); border-radius: 6px; padding: 8px 12px; color: var(--text); font-size: 13px; outline: none; }
+  .filter-group select:focus, .filter-group input:focus { border-color: var(--accent); }
+  .filter-group select option { background: var(--surface2); }
+  .btn-row { display: flex; gap: 8px; }
+  .search-btn { background: var(--accent); color: #fff; border: none; border-radius: 6px; padding: 9px 20px; font-size: 13px; font-weight: 600; cursor: pointer; }
+  .search-btn:hover { background: var(--accent2); }
+  .reset-btn { background: transparent; color: var(--text-muted); border: 1px solid var(--border); border-radius: 6px; padding: 9px 14px; font-size: 13px; cursor: pointer; }
+  .reset-btn:hover { border-color: var(--accent); color: var(--text); }
+  .filter-row2 { margin-top: 12px; max-width: 400px; }
+
+  .results-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+  .results-count { font-size: 13px; color: var(--text-muted); }
+  .results-count strong { color: var(--text); }
+
+  .table-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+  table { width: 100%; border-collapse: collapse; }
+  thead th { background: var(--surface2); padding: 10px 14px; text-align: left; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .7px; color: var(--text-muted); border-bottom: 1px solid var(--border); white-space: nowrap; cursor: pointer; }
+  thead th:hover { color: var(--text); }
+  tbody tr { border-bottom: 1px solid var(--border); cursor: pointer; transition: background .1s; }
+  tbody tr:last-child { border-bottom: none; }
+  tbody tr:hover { background: var(--surface2); }
+  tbody tr.expanded { background: var(--surface2); }
+  tbody td { padding: 10px 14px; font-size: 13px; vertical-align: middle; }
+  .status-badge { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 20px; font-size: 11px; font-weight: 700; }
+  .status-badge.done { background: rgba(34,197,94,.15); color: var(--green); border: 1px solid rgba(34,197,94,.3); }
+  .status-badge.todo { background: rgba(239,68,68,.15); color: var(--red); border: 1px solid rgba(239,68,68,.3); }
+  .status-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+  .vessel-name { font-weight: 600; }
+  .imo-text { font-family: monospace; font-size: 12px; color: var(--text-muted); }
+  .check-name { font-size: 12px; color: var(--text-muted); max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .customer-badge { background: var(--surface); border: 1px solid var(--border); border-radius: 4px; padding: 2px 8px; font-size: 11px; text-transform: uppercase; font-weight: 700; letter-spacing: .5px; }
+  .customer-badge.vitol { color: #60a5fa; border-color: rgba(96,165,250,.3); }
+  .customer-badge.teekay { color: var(--purple); border-color: rgba(167,139,250,.3); }
+  .customer-badge.cmbtech { color: var(--teal); border-color: rgba(45,212,191,.3); }
+  .customer-badge.hafnia { color: var(--yellow); border-color: rgba(245,158,11,.3); }
+
+  .detail-row td { padding: 0 !important; }
+  .detail-panel { padding: 16px 20px; background: rgba(0,0,0,.3); border-top: 1px solid var(--border); display: none; }
+  .detail-panel.open { display: block; }
+  .detail-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px 24px; margin-bottom: 12px; }
+  .detail-field label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .7px; color: var(--text-muted); display: block; margin-bottom: 3px; }
+  .detail-field span { font-size: 12px; color: var(--text); font-family: monospace; }
+  .detail-section { margin-top: 10px; }
+  .detail-section label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .7px; color: var(--text-muted); display: block; margin-bottom: 6px; }
+  .detail-text { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 10px 14px; font-size: 12px; color: var(--text); line-height: 1.6; font-family: monospace; white-space: pre-wrap; word-break: break-word; }
+  .rec-text { background: rgba(0,180,216,.07); border: 1px solid rgba(0,180,216,.2); border-radius: 6px; padding: 10px 14px; font-size: 12px; color: var(--accent); line-height: 1.6; }
+
+  .empty-state { padding: 60px; text-align: center; color: var(--text-muted); }
+  .empty-state .icon { font-size: 40px; margin-bottom: 12px; }
+
+  .pagination { display: flex; align-items: center; justify-content: flex-end; gap: 8px; padding: 14px 18px; border-top: 1px solid var(--border); background: var(--surface2); }
+  .page-btn { background: transparent; border: 1px solid var(--border); color: var(--text-muted); padding: 5px 12px; border-radius: 5px; font-size: 12px; cursor: pointer; }
+  .page-btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+  .page-btn:disabled { opacity: .3; cursor: default; }
+  .page-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .page-info { font-size: 12px; color: var(--text-muted); }
+
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<!-- Loading overlay -->
+<div id="loadingOverlay">
+  <div class="spinner"></div>
+  <div class="loading-text" id="loadingText">Connecting to Snowflake…</div>
+</div>
+
+<div class="header">
+  <div class="header-left">
+    <div class="logo">ZN</div>
+    <div>
+      <h1>DNV Error Dashboard</h1>
+    </div>
+  </div>
+  <div class="header-right">
+    <div class="user-badge"><span class="dot"></span><span id="sfUser">{{ sf_user }}</span></div>
+    <div class="badge">Records: <span id="totalRecords">—</span></div>
+    <div class="badge">Last sync: <span id="lastSync">—</span></div>
+    <button class="refresh-btn" id="refreshBtn" onclick="loadData()">↻ Refresh</button>
+    <button class="logout-btn" onclick="handleLogout()">Sign out</button>
+  </div>
+</div>
+
+<div id="errorBanner">
+  <span id="errorText">⚠ Could not connect to Snowflake. Check your .env credentials.</span>
+  <button onclick="document.getElementById('errorBanner').classList.remove('show')">✕</button>
+</div>
+
+<div class="tabs">
+  <div class="tab active" onclick="switchTab('overview')" id="tab-overview">📊 Overview</div>
+  <div class="tab" onclick="switchTab('fixer')" id="tab-fixer">
+    🔧 Error Fixing <span class="tab-badge" id="todoCount">0</span>
+  </div>
+</div>
+
+<div class="content">
+  <div class="tab-panel active" id="panel-overview">
+    <div class="kpi-row">
+      <div class="kpi-card blue"><div class="kpi-label">Total Errors</div><div class="kpi-value" id="kpi-total">—</div><div class="kpi-sub">across all customers</div></div>
+      <div class="kpi-card red"><div class="kpi-label">Open (TODO)</div><div class="kpi-value" id="kpi-todo">—</div><div class="kpi-sub" id="kpi-todo-pct">—</div></div>
+      <div class="kpi-card green"><div class="kpi-label">Resolved (DONE)</div><div class="kpi-value" id="kpi-done">—</div><div class="kpi-sub" id="kpi-done-pct">—</div></div>
+      <div class="kpi-card purple"><div class="kpi-label">Vessels Affected</div><div class="kpi-value" id="kpi-vessels">—</div><div class="kpi-sub">unique vessels</div></div>
+      <div class="kpi-card teal"><div class="kpi-label">Customers</div><div class="kpi-value" id="kpi-customers">—</div><div class="kpi-sub">active accounts</div></div>
+    </div>
+    <div class="chart-row cols-2">
+      <div class="chart-card">
+        <div class="chart-title">Error Status Distribution</div><div class="chart-sub">TODO vs DONE</div>
+        <div style="height:220px;display:flex;align-items:center;justify-content:center;"><canvas id="chartStatus" style="max-height:220px;"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-title">Errors by Customer</div><div class="chart-sub">Total error count per account</div>
+        <div style="height:220px;"><canvas id="chartCustomer"></canvas></div>
+      </div>
+    </div>
+    <div class="chart-row cols-2">
+      <div class="chart-card">
+        <div class="chart-title">Top Error Types</div><div class="chart-sub">By CHECK_NAME frequency</div>
+        <div style="height:280px;"><canvas id="chartCheckNames"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-title">Check Group Breakdown</div><div class="chart-sub">CII / ETS / FuelEU classification</div>
+        <div style="height:280px;"><canvas id="chartCheckGroups"></canvas></div>
+      </div>
+    </div>
+    <div class="chart-row cols-21">
+      <div class="chart-card">
+        <div class="chart-title">Ingestion Trend</div><div class="chart-sub">Monthly error ingestion volume</div>
+        <div style="height:200px;"><canvas id="chartTrend"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-title">Dataset Source</div><div class="chart-sub">Errors by source dataset</div>
+        <div style="height:200px;display:flex;align-items:center;justify-content:center;"><canvas id="chartDataset" style="max-height:200px;"></canvas></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tab-panel" id="panel-fixer">
+    <div class="search-panel">
+      <h3>🔍 Search Errors</h3>
+      <div class="filter-grid">
+        <div class="filter-group"><label>Company</label><select id="filterCustomer"><option value="">All Customers</option></select></div>
+        <div class="filter-group"><label>Vessel Name</label><select id="filterVessel"><option value="">All Vessels</option></select></div>
+        <div class="filter-group"><label>IMO Number</label><input type="text" id="filterIMO" placeholder="e.g. 9484077"></div>
+        <div class="filter-group"><label>Status</label><select id="filterStatus"><option value="">All</option><option value="TODO">TODO (Open)</option><option value="DONE">DONE (Resolved)</option></select></div>
+        <div class="btn-row"><button class="search-btn" onclick="applyFilters()">Search</button><button class="reset-btn" onclick="resetFilters()">Reset</button></div>
+      </div>
+      <div class="filter-row2"><div class="filter-group"><label>Check Name / Error Type</label><select id="filterCheckName"><option value="">All Error Types</option></select></div></div>
+    </div>
+
+    <div class="results-header">
+      <div class="results-count">Showing <strong id="resultCount">0</strong> errors</div>
+      <div style="font-size:12px;color:var(--text-muted);" id="pageInfo"></div>
+    </div>
+    <div class="table-wrap">
+      <table id="errorsTable">
+        <thead>
+          <tr>
+            <th onclick="sortTable('VESSEL_NAME')">Vessel ↕</th>
+            <th onclick="sortTable('IMO')">IMO ↕</th>
+            <th onclick="sortTable('CUSTOMER_NAME')">Customer ↕</th>
+            <th onclick="sortTable('CHECK_NAME')">Error Type ↕</th>
+            <th onclick="sortTable('CHECK_GROUP')">Check Group ↕</th>
+            <th onclick="sortTable('LAST_UPDATED')">Last Updated ↕</th>
+            <th onclick="sortTable('DNV_STATUS')">Status ↕</th>
+            <th>Details</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+      <div class="pagination" id="pagination"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+let RAW_DATA = [];
+let filteredData = [];
+let currentPage = 1;
+const PAGE_SIZE = 15;
+let sortState = { key: 'LAST_UPDATED', dir: -1 };
+const PALETTE = ['#00b4d8','#a78bfa','#2dd4bf','#f59e0b','#f472b6','#60a5fa','#22c55e','#ef4444','#fb923c','#34d399'];
+const CUST_COLORS = { vitol:'#60a5fa', teekay:'#a78bfa', cmbtech:'#2dd4bf', hafnia:'#f59e0b' };
+let charts = {};
+Chart.defaults.color = '#8b9ab3';
+Chart.defaults.borderColor = '#2d3748';
+Chart.defaults.font.family = "'Segoe UI', system-ui, sans-serif";
+
+function switchTab(name) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('tab-'+name).classList.add('active');
+  document.getElementById('panel-'+name).classList.add('active');
+}
+
+async function loadData() {
+  const overlay = document.getElementById('loadingOverlay');
+  const btn = document.getElementById('refreshBtn');
+  overlay.classList.remove('hidden');
+  btn.classList.add('loading');
+  document.getElementById('loadingText').textContent = 'Fetching from Snowflake…';
+  document.getElementById('errorBanner').classList.remove('show');
+
+  try {
+    const resp = await fetch('/api/errors');
+
+    // Session expired or not authenticated
+    if (resp.status === 401) {
+      const json = await resp.json().catch(() => ({}));
+      if (json.expired || json.redirect) {
+        window.location.href = '/login';
+        return;
+      }
+    }
+
+    const json = await resp.json();
+    if (!json.success) throw new Error(json.error || 'Unknown error');
+    RAW_DATA = json.data;
+    filteredData = [...RAW_DATA];
+    document.getElementById('totalRecords').textContent = json.count.toLocaleString();
+    document.getElementById('lastSync').textContent = new Date(json.fetched_at).toLocaleTimeString();
+    updateKPIs();
+    buildCharts();
+    populateFilters();
+    renderTable();
+  } catch (e) {
+    document.getElementById('errorText').textContent = '⚠ ' + e.message;
+    document.getElementById('errorBanner').classList.add('show');
+  } finally {
+    overlay.classList.add('hidden');
+    btn.classList.remove('loading');
+  }
+}
+
+async function handleLogout() {
+  await fetch('/api/logout', { method: 'POST' });
+  window.location.href = '/login';
+}
+
+function counter(arr, key) {
+  const c = {};
+  arr.forEach(r => { const v = r[key] || 'Unknown'; c[v] = (c[v]||0)+1; });
+  return c;
+}
+
+function updateKPIs() {
+  const total = RAW_DATA.length;
+  const todo = RAW_DATA.filter(r => r.DNV_STATUS === 'TODO').length;
+  const done = RAW_DATA.filter(r => r.DNV_STATUS === 'DONE').length;
+  document.getElementById('kpi-total').textContent = total.toLocaleString();
+  document.getElementById('kpi-todo').textContent = todo.toLocaleString();
+  document.getElementById('kpi-todo-pct').textContent = Math.round(todo/total*100) + '% of total';
+  document.getElementById('kpi-done').textContent = done.toLocaleString();
+  document.getElementById('kpi-done-pct').textContent = Math.round(done/total*100) + '% resolution rate';
+  document.getElementById('kpi-vessels').textContent = new Set(RAW_DATA.map(r=>r.VESSEL_NAME)).size;
+  document.getElementById('kpi-customers').textContent = new Set(RAW_DATA.map(r=>r.CUSTOMER_NAME)).size;
+  document.getElementById('todoCount').textContent = todo;
+}
+
+function dc(id) { if(charts[id]) { charts[id].destroy(); delete charts[id]; } }
+
+function buildCharts() {
+  dc('chartStatus');
+  const sc = counter(RAW_DATA,'DNV_STATUS');
+  charts.chartStatus = new Chart(document.getElementById('chartStatus'),{type:'doughnut',data:{labels:Object.keys(sc),datasets:[{data:Object.values(sc),backgroundColor:['#22c55e','#ef4444'],borderWidth:2,borderColor:'#161b22'}]},options:{responsive:true,maintainAspectRatio:false,cutout:'65%',plugins:{legend:{position:'right',labels:{font:{size:12},padding:16}},tooltip:{callbacks:{label:ctx=>` ${ctx.label}: ${ctx.raw} (${Math.round(ctx.raw/RAW_DATA.length*100)}%)`}}}}});
+
+  dc('chartCustomer');
+  const cc = counter(RAW_DATA,'CUSTOMER_NAME');
+  const ck = Object.keys(cc).sort((a,b)=>cc[b]-cc[a]);
+  charts.chartCustomer = new Chart(document.getElementById('chartCustomer'),{type:'bar',data:{labels:ck.map(k=>k.toUpperCase()),datasets:[{data:ck.map(k=>cc[k]),backgroundColor:ck.map(k=>CUST_COLORS[k]||PALETTE[0]),borderRadius:5,borderSkipped:false}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{grid:{color:'#2d3748'}},x:{grid:{display:false}}}}});
+
+  dc('chartCheckNames');
+  const cnc = counter(RAW_DATA,'CHECK_NAME');
+  const top10 = Object.entries(cnc).sort((a,b)=>b[1]-a[1]).slice(0,10);
+  charts.chartCheckNames = new Chart(document.getElementById('chartCheckNames'),{type:'bar',data:{labels:top10.map(([k])=>k.length>32?k.slice(0,32)+'…':k),datasets:[{data:top10.map(([,v])=>v),backgroundColor:PALETTE,borderRadius:4,borderSkipped:false}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{title:ctx=>top10[ctx[0].dataIndex][0]}}},scales:{x:{grid:{color:'#2d3748'}},y:{grid:{display:false},ticks:{font:{size:11}}}}}});
+
+  dc('chartCheckGroups');
+  const gc = counter(RAW_DATA,'CHECK_GROUP');
+  const gk = Object.keys(gc).filter(k=>k).sort((a,b)=>gc[b]-gc[a]);
+  charts.chartCheckGroups = new Chart(document.getElementById('chartCheckGroups'),{type:'bar',data:{labels:gk,datasets:[{data:gk.map(k=>gc[k]),backgroundColor:PALETTE.slice(2),borderRadius:4,borderSkipped:false}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{grid:{color:'#2d3748'}},x:{grid:{display:false},ticks:{font:{size:11}}}}}});
+
+  dc('chartTrend');
+  const monthly={};
+  RAW_DATA.forEach(r=>{if(r.INGESTION_TIME){const ym=r.INGESTION_TIME.slice(0,7);monthly[ym]=(monthly[ym]||0)+1;}});
+  const sm=Object.keys(monthly).sort();
+  charts.chartTrend = new Chart(document.getElementById('chartTrend'),{type:'line',data:{labels:sm,datasets:[{data:sm.map(m=>monthly[m]),borderColor:'#00b4d8',backgroundColor:'rgba(0,180,216,.1)',fill:true,tension:0.4,pointRadius:4,pointBackgroundColor:'#00b4d8'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{grid:{color:'#2d3748'}},x:{grid:{color:'#2d3748'},ticks:{font:{size:10}}}}}});
+
+  dc('chartDataset');
+  const dsc=counter(RAW_DATA,'DATASET');
+  const dsk=Object.keys(dsc);
+  charts.chartDataset = new Chart(document.getElementById('chartDataset'),{type:'doughnut',data:{labels:dsk.map(k=>k.replace('Data Quality ','DQ ').replace(' V1','').replace('Emissions Connect ','EC ')),datasets:[{data:dsk.map(k=>dsc[k]),backgroundColor:PALETTE.slice(0,4),borderWidth:2,borderColor:'#161b22'}]},options:{responsive:true,maintainAspectRatio:false,cutout:'55%',plugins:{legend:{position:'right',labels:{font:{size:11},padding:10}},tooltip:{callbacks:{title:ctx=>dsk[ctx[0].dataIndex]}}}}});
+}
+
+function populateFilters() {
+  const customers=[...new Set(RAW_DATA.map(r=>r.CUSTOMER_NAME).filter(Boolean))].sort();
+  const vessels=[...new Set(RAW_DATA.map(r=>r.VESSEL_NAME).filter(Boolean))].sort();
+  const checks=[...new Set(RAW_DATA.map(r=>r.CHECK_NAME).filter(Boolean))].sort();
+  const cSel=document.getElementById('filterCustomer'); while(cSel.options.length>1)cSel.remove(1);
+  customers.forEach(c=>{const o=document.createElement('option');o.value=c;o.textContent=c.toUpperCase();cSel.appendChild(o);});
+  const vSel=document.getElementById('filterVessel'); while(vSel.options.length>1)vSel.remove(1);
+  vessels.forEach(v=>{const o=document.createElement('option');o.value=v;o.textContent=v;vSel.appendChild(o);});
+  const chSel=document.getElementById('filterCheckName'); while(chSel.options.length>1)chSel.remove(1);
+  checks.forEach(c=>{const o=document.createElement('option');o.value=c;o.textContent=c;chSel.appendChild(o);});
+  cSel.onchange=()=>{
+    const cur=cSel.value;
+    while(vSel.options.length>1)vSel.remove(1);
+    (cur?vessels.filter(v=>RAW_DATA.some(r=>r.CUSTOMER_NAME===cur&&r.VESSEL_NAME===v)):vessels)
+      .forEach(v=>{const o=document.createElement('option');o.value=v;o.textContent=v;vSel.appendChild(o);});
+  };
+}
+
+function applyFilters() {
+  const cust=document.getElementById('filterCustomer').value;
+  const vessel=document.getElementById('filterVessel').value;
+  const imo=document.getElementById('filterIMO').value.trim();
+  const status=document.getElementById('filterStatus').value;
+  const check=document.getElementById('filterCheckName').value;
+  filteredData=RAW_DATA.filter(r=>{
+    if(cust&&r.CUSTOMER_NAME!==cust)return false;
+    if(vessel&&r.VESSEL_NAME!==vessel)return false;
+    if(imo&&!(r.IMO||'').includes(imo))return false;
+    if(status&&r.DNV_STATUS!==status)return false;
+    if(check&&r.CHECK_NAME!==check)return false;
+    return true;
+  });
+  currentPage=1; renderTable();
+}
+
+function resetFilters() {
+  ['filterCustomer','filterVessel','filterIMO','filterStatus','filterCheckName'].forEach(id=>{
+    const el=document.getElementById(id); el.value='';
+  });
+  filteredData=[...RAW_DATA]; currentPage=1; renderTable();
+}
+
+function sortTable(key) {
+  if(sortState.key===key)sortState.dir*=-1; else{sortState.key=key;sortState.dir=1;}
+  filteredData.sort((a,b)=>{const av=a[key]||'',bv=b[key]||'';return av<bv?-sortState.dir:av>bv?sortState.dir:0;});
+  renderTable();
+}
+
+function escHtml(s){return(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+function renderTable() {
+  const tbody=document.getElementById('tableBody');
+  const total=filteredData.length;
+  document.getElementById('resultCount').textContent=total;
+  if(total===0){tbody.innerHTML='<tr><td colspan="8"><div class="empty-state"><div class="icon">🔍</div><p>No errors match your criteria.</p></div></td></tr>';document.getElementById('pagination').innerHTML='';return;}
+  const start=(currentPage-1)*PAGE_SIZE, end=Math.min(start+PAGE_SIZE,total);
+  tbody.innerHTML='';
+  filteredData.slice(start,end).forEach((row,idx)=>{
+    const rowId=start+idx;
+    const cc=(row.CUSTOMER_NAME||'').toLowerCase();
+    const tr=document.createElement('tr');
+    tr.innerHTML=`<td><span class="vessel-name">${row.VESSEL_NAME||'—'}</span></td><td><span class="imo-text">${row.IMO||'—'}</span></td><td><span class="customer-badge ${cc}">${(row.CUSTOMER_NAME||'').toUpperCase()}</span></td><td><span class="check-name" title="${escHtml(row.CHECK_NAME)}">${escHtml(row.CHECK_NAME)||'—'}</span></td><td style="font-size:11px;color:var(--text-muted);">${row.CHECK_GROUP||'—'}</td><td style="font-size:12px;color:var(--text-muted);">${row.LAST_UPDATED||'—'}</td><td><span class="status-badge ${row.DNV_STATUS==='TODO'?'todo':'done'}"><span class="status-dot"></span>${row.DNV_STATUS||'—'}</span></td><td style="font-size:11px;color:var(--accent);" id="eb-${rowId}">▶ View</td>`;
+    tr.onclick=()=>toggleDetail(rowId,row,tr);
+    tbody.appendChild(tr);
+    const dtr=document.createElement('tr');
+    dtr.className='detail-row';
+    dtr.innerHTML=`<td colspan="8"><div class="detail-panel" id="detail-${rowId}"><div class="detail-grid"><div class="detail-field"><label>Error ID</label><span>${(row.ERROR_ID||'').slice(0,16)}…</span></div><div class="detail-field"><label>IMO</label><span>${row.IMO||'—'}</span></div><div class="detail-field"><label>Year</label><span>${row.YEAR||'—'}</span></div><div class="detail-field"><label>Dataset</label><span>${row.DATASET||'—'}</span></div><div class="detail-field"><label>Leg Mode</label><span>${row.LEG_MODE||'—'}</span></div><div class="detail-field"><label>Port From</label><span>${row.PORT_FROM_CODE||'—'}</span></div><div class="detail-field"><label>Port To</label><span>${row.PORT_TO_CODE||'—'}</span></div><div class="detail-field"><label>Check #</label><span>${row.CHECK_NUMBER||'—'}</span></div><div class="detail-field"><label>Leg Start</label><span>${row.LEG_START_DATETIME||'—'}</span></div><div class="detail-field"><label>Leg End</label><span>${row.LEG_END_DATETIME||'—'}</span></div><div class="detail-field"><label>Event</label><span>${row.EVENT_NAME||'—'}</span></div><div class="detail-field"><label>Voyage Nr</label><span>${row.VOYAGE_NR||'—'}</span></div></div>${row.DETAILS?`<div class="detail-section"><label>Error Details</label><div class="detail-text">${escHtml(row.DETAILS)}</div></div>`:''} ${row.RECOMMENDATION?`<div class="detail-section" style="margin-top:8px"><label>Recommendation</label><div class="rec-text">${escHtml(row.RECOMMENDATION)}</div></div>`:''}</div></td>`;
+    tbody.appendChild(dtr);
+  });
+  renderPagination(total,start,end);
+}
+
+function toggleDetail(rowId,row,tr){
+  const panel=document.getElementById('detail-'+rowId);
+  const btn=document.getElementById('eb-'+rowId);
+  if(panel.classList.contains('open')){panel.classList.remove('open');btn.textContent='▶ View';tr.classList.remove('expanded');}
+  else{document.querySelectorAll('.detail-panel.open').forEach(p=>p.classList.remove('open'));document.querySelectorAll('tbody tr.expanded').forEach(t=>t.classList.remove('expanded'));document.querySelectorAll('[id^="eb-"]').forEach(b=>b.textContent='▶ View');panel.classList.add('open');btn.textContent='▼ Hide';tr.classList.add('expanded');}
+}
+
+function renderPagination(total,start,end){
+  const totalPages=Math.ceil(total/PAGE_SIZE);
+  const pag=document.getElementById('pagination');
+  if(totalPages<=1){pag.innerHTML='';return;}
+  let html=`<span class="page-info">Showing ${start+1}–${end} of ${total}</span>`;
+  html+=`<button class="page-btn" onclick="goPage(${currentPage-1})" ${currentPage===1?'disabled':''}>‹ Prev</button>`;
+  for(let i=1;i<=totalPages;i++){
+    if(i===1||i===totalPages||Math.abs(i-currentPage)<=1)html+=`<button class="page-btn ${i===currentPage?'active':''}" onclick="goPage(${i})">${i}</button>`;
+    else if(Math.abs(i-currentPage)===2)html+=`<span style="color:var(--text-muted);padding:0 4px">…</span>`;
+  }
+  html+=`<button class="page-btn" onclick="goPage(${currentPage+1})" ${currentPage===totalPages?'disabled':''}>Next ›</button>`;
+  pag.innerHTML=html;
+}
+
+function goPage(p){const tp=Math.ceil(filteredData.length/PAGE_SIZE);if(p<1||p>tp)return;currentPage=p;renderTable();}
+
+window.onload=loadData;
+</script>
+</body>
+</html>

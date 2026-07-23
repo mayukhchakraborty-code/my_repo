@@ -1,0 +1,123 @@
+version: 2
+
+models:
+  - name: stg_noon_reports
+    description: "Normalized noon reports - all customer columns mapped to standard validation fields"
+    columns:
+      - name: report_id
+        description: "Unique report identifier"
+        tests:
+          - unique
+          - not_null
+
+      - name: vessel_imo
+        description: "Vessel IMO number"
+        tests:
+          - not_null
+
+      - name: report_type
+        description: "Type of report (DEPARTURE, SEA, ARRIVAL, PORT, INITIAL_ONHIRE)"
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['DEPARTURE', 'SEA', 'ARRIVAL', 'PORT', 'INITIAL_ONHIRE']
+              config:
+                severity: error
+
+      - name: start_date_time_utc
+        description: "Report start time (UTC) - RE-1 must match previous finish"
+        tests:
+          - not_null
+
+      - name: finish_date_time_utc
+        description: "Report finish time (UTC) - RE-3 must be > start_date"
+        tests:
+          - not_null
+
+      - name: duration_hours
+        description: "Reporting period duration in hours - RE-4 cannot be zero/null"
+        tests:
+          - not_null
+
+      - name: draught_fore
+        description: "Forward draft in meters - NA-1, NA-2 validation"
+
+      - name: draught_aft
+        description: "Aft draft in meters - NA-3, NA-4 validation"
+
+      - name: observed_speed
+        description: "Observed speed over ground (knots) - NA-19, NA-20 validation"
+
+      - name: logged_speed
+        description: "Logged speed through water (knots) - NA-22, NA-23 validation"
+
+      - name: course_overground
+        description: "Course over ground (0-359 degrees) - NA-13, NA-14 validation"
+
+      - name: beaufort_scale
+        description: "Beaufort scale reading (0-12) - NA-11, NA-12 validation"
+
+      - name: me_running_hours
+        description: "Main engine running hours - EN-19, EN-20, EN-21, EN-23 validation"
+
+      - name: me_estimated_power
+        description: "Main engine estimated power (kW) - EN-14, EN-15, EN-16, EN-17, EN-18 validation"
+
+      - name: rpm
+        description: "Main engine RPM - EN-27, EN-28, EN-29, EN-30, EN-31, EN-32 validation"
+
+      - name: ae_running_hours_sum
+        description: "Auxiliary engine total running hours - EN-1, EN-2, EN-3, EN-4 validation"
+
+      - name: me_consumption_total
+        description: "Main engine total fuel consumption (MT) - CO-16, CO-23, CO-24, CO-27, CO-28, CO-29 validation"
+
+      - name: ae_consumption_sum
+        description: "Auxiliary engine total fuel consumption (MT) - CO-10 validation"
+
+      - name: boiler_consumption
+        description: "Boiler fuel consumption (MT) - EN-6, EN-7, EN-8, EN-9, CO-12, CO-13, CO-14 validation"
+
+      - name: hsfo_rob
+        description: "HSFO Remaining on Board (MT) - CO-18, CO-19 validation"
+
+      - name: vlsfo_rob
+        description: "VLSFO Remaining on Board (MT) - CO-18, CO-19 validation"
+
+      - name: voyage_number
+        description: "Voyage identification number - GE-9, GE-10, GE-11, GE-12, GE-21 validation"
+
+      - name: origin_port
+        description: "Origin/departure port UNLOCODE - GE-2, GE-3, GE-13, GE-14, GE-15, GE-16 validation"
+
+      - name: destination_port
+        description: "Destination port UNLOCODE - GE-8, GE-26 validation"
+
+      - name: cargo_weight
+        description: "Cargo weight on board (MT) - CA-2 validation"
+
+      - name: vessel_condition
+        description: "Vessel loading condition (LOADED, BALLAST, PARTLY_LOADED) - CA-1, CA-3, CA-4, CA-5 validation"
+
+      - name: loaded_at
+        description: "Timestamp when record was loaded to Snowflake"
+        tests:
+          - not_null
+
+      - name: row_number
+        description: "Batch row sequence number for processing"
+
+      - name: processed_at
+        description: "Timestamp when row was processed by dbt"
+
+      - name: prev_finish_date_time_utc
+        description: "Previous report's finish time for continuity checks (RE-1, RE-6, RE-7)"
+
+      - name: prev_draught_fore
+        description: "Previous report's draft fore for change detection (NA-32, NA-33)"
+
+      - name: prev_me_consumption
+        description: "Previous report's ME consumption for anomaly detection"
+
+      - name: prev_report_type
+        description: "Previous report's type for sequence validation (GE-1)"
