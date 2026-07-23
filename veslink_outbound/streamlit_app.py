@@ -13,7 +13,7 @@ Two modules:
 """
 
 import json
-from datetime import datetime
+from datetime import datetime, time
 
 import pandas as pd
 import streamlit as st
@@ -33,16 +33,31 @@ EXTERNAL_ID_QUERY = """
 """
 
 SEARCH_QUERY = """
-    select vessel_name, imo, tenant, end_time_gmt, reference_id
+    select vessel_name, imo, customer_name as tenant, end_time_gmt, reference_id
     from prod_access.mda_reports.reports
-    where tenant = ?
+    where data_source = 'vessel_reporting'
+      and customer_name = ?
       and imo = ?
       and vessel_name = ?
       and end_time_gmt between ? and ?
     order by end_time_gmt desc
 """
 
-DATETIME_FORMAT = "%Y-%m-%d %H:%M:%S"
+DISTINCT_TENANTS_QUERY = """
+    select distinct customer_name
+    from prod_access.mda_reports.reports
+    where data_source = 'vessel_reporting'
+    order by customer_name
+"""
+
+VESSEL_IMO_PAIRS_QUERY = """
+    select distinct vessel_name, imo
+    from prod_access.mda_reports.reports
+    where data_source = 'vessel_reporting'
+      and customer_name = ?
+    order by vessel_name
+"""
+
 REQUIRED_COLS = ["tenant", "imo", "reference_id"]
 MANUAL_COLS = ["Tenant", "IMO", "Reference ID"]
 SEARCH_RESULT_COLS = ["tenant", "vessel_name", "imo", "end_time_gmt", "reference_id"]
@@ -76,21 +91,26 @@ def parse_imo(value):
         return value
 
 
-def parse_datetime(label, value):
-    value = value.strip()
-    try:
-        return datetime.strptime(value, DATETIME_FORMAT)
-    except ValueError:
-        st.error(f"Invalid {label}: '{value}'. Expected format: {DATETIME_FORMAT} (e.g. 2026-02-10 00:00:00)")
-        return None
-
-
 @st.cache_data(show_spinner=False)
 def query_external_id(tenant, reference_id, imo):
     rows = session.sql(EXTERNAL_ID_QUERY, params=[tenant, reference_id, imo]).collect()
     if rows and rows[0]["EXTERNAL_MESSAGE_ID"] is not None:
         return str(rows[0]["EXTERNAL_MESSAGE_ID"])
     return None
+
+
+@st.cache_data(show_spinner=False)
+def get_distinct_tenants():
+    rows = session.sql(DISTINCT_TENANTS_QUERY).collect()
+    return sorted(r["CUSTOMER_NAME"] for r in rows if r["CUSTOMER_NAME"])
+
+
+@st.cache_data(show_spinner=False)
+def get_vessel_imo_pairs(tenant):
+    rows = session.sql(VESSEL_IMO_PAIRS_QUERY, params=[tenant]).collect()
+    return pd.DataFrame(
+        [{"vessel_name": r["VESSEL_NAME"], "imo": str(r["IMO"])} for r in rows if r["VESSEL_NAME"] and r["IMO"] is not None]
+    )
 
 
 def build_payloads(df):
@@ -278,39 +298,85 @@ def render_search_replay_module():
     if "search_results" not in st.session_state:
         st.session_state.search_results = empty_results
 
-    with st.form("search_form"):
-        c1, c2, c3 = st.columns(3)
-        tenant_in = c1.text_input("Tenant")
-        vessel_in = c2.text_input("Vessel Name")
-        imo_in = c3.text_input("IMO")
+    def on_tenant_change():
+        st.session_state.pop("search_vessel", None)
+        st.session_state.pop("search_imo", None)
 
-        c4, c5 = st.columns(2)
-        start_in = c4.text_input("Start end_time_gmt", placeholder="YYYY-MM-DD HH:MM:SS")
-        end_in = c5.text_input("End end_time_gmt", placeholder="YYYY-MM-DD HH:MM:SS")
+    def on_vessel_change():
+        vessel = st.session_state.get("search_vessel")
+        if vessel in vessel_to_imo:
+            st.session_state["search_imo"] = vessel_to_imo[vessel]
 
-        submitted = st.form_submit_button("Search")
+    def on_imo_change():
+        imo = st.session_state.get("search_imo")
+        if imo in imo_to_vessel:
+            st.session_state["search_vessel"] = imo_to_vessel[imo]
+
+    tenants = get_distinct_tenants()
+
+    c1, c2, c3 = st.columns(3)
+    tenant_in = c1.selectbox(
+        "Tenant",
+        options=tenants,
+        index=None,
+        placeholder="Select tenant...",
+        key="search_tenant",
+        on_change=on_tenant_change,
+    )
+
+    pairs_df = get_vessel_imo_pairs(tenant_in) if tenant_in else pd.DataFrame(columns=["vessel_name", "imo"])
+    vessel_options = sorted(pairs_df["vessel_name"].unique().tolist())
+    imo_options = sorted(pairs_df["imo"].unique().tolist())
+    vessel_to_imo = dict(zip(pairs_df["vessel_name"], pairs_df["imo"]))
+    imo_to_vessel = dict(zip(pairs_df["imo"], pairs_df["vessel_name"]))
+
+    vessel_in = c2.selectbox(
+        "Vessel Name",
+        options=vessel_options,
+        index=None,
+        placeholder="Select vessel...",
+        key="search_vessel",
+        on_change=on_vessel_change,
+        disabled=not tenant_in,
+    )
+    imo_in = c3.selectbox(
+        "IMO",
+        options=imo_options,
+        index=None,
+        placeholder="Select IMO...",
+        key="search_imo",
+        on_change=on_imo_change,
+        disabled=not tenant_in,
+    )
+
+    c4, c5 = st.columns(2)
+    start_date = c4.date_input("Start end_time_gmt", value=None, key="search_start")
+    end_date = c5.date_input("End end_time_gmt", value=None, key="search_end")
+
+    submitted = st.button("Search", key="search_submit_button")
 
     if submitted:
-        if not (tenant_in.strip() and vessel_in.strip() and imo_in.strip() and start_in.strip() and end_in.strip()):
+        if not (tenant_in and vessel_in and imo_in and start_date and end_date):
             st.error("Tenant, Vessel Name, IMO, Start, and End are all required.")
+        elif start_date > end_date:
+            st.error("Start date must be on or before End date.")
         else:
-            start_dt = parse_datetime("Start end_time_gmt", start_in)
-            end_dt = parse_datetime("End end_time_gmt", end_in)
-            if start_dt and end_dt:
-                with st.spinner("Searching reports..."):
-                    found = session.sql(
-                        SEARCH_QUERY,
-                        params=[tenant_in.strip(), parse_imo(imo_in), vessel_in.strip(), start_dt, end_dt],
-                    ).to_pandas()
-                found.columns = [c.lower() for c in found.columns]
-                if found.empty:
-                    st.warning("No matching reports found for this vessel/imo/tenant/time window.")
-                else:
-                    found["Include"] = True
-                    st.session_state.search_results = pd.concat(
-                        [st.session_state.search_results, found], ignore_index=True
-                    )
-                    st.success(f"Found {len(found)} matching report(s).")
+            start_dt = datetime.combine(start_date, time.min)
+            end_dt = datetime.combine(end_date, time.max)
+            with st.spinner("Searching reports..."):
+                found = session.sql(
+                    SEARCH_QUERY,
+                    params=[tenant_in, parse_imo(imo_in), vessel_in, start_dt, end_dt],
+                ).to_pandas()
+            found.columns = [c.lower() for c in found.columns]
+            if found.empty:
+                st.warning("No matching reports found for this vessel/imo/tenant/time window.")
+            else:
+                found["Include"] = True
+                st.session_state.search_results = pd.concat(
+                    [st.session_state.search_results, found], ignore_index=True
+                )
+                st.success(f"Found {len(found)} matching report(s).")
 
     if not st.session_state.search_results.empty:
         st.divider()
