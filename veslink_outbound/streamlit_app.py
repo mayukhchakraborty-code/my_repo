@@ -33,14 +33,14 @@ EXTERNAL_ID_QUERY = """
 """
 
 SEARCH_QUERY = """
-    select vessel_name, imo, customer_name as tenant, end_time_gmt, reference_id
+    select vessel_name, imo, customer_name as tenant, period_end_gmt as end_time_gmt, source_id as reference_id
     from prod_access.mda_reports.reports
     where data_source = 'vessel_reporting'
       and customer_name = ?
       and imo = ?
       and vessel_name = ?
-      and end_time_gmt between ? and ?
-    order by end_time_gmt desc
+      and period_end_gmt between ? and ?
+    order by period_end_gmt desc
 """
 
 DISTINCT_TENANTS_QUERY = """
