@@ -19,7 +19,25 @@ import pandas as pd
 import streamlit as st
 from snowflake.snowpark.context import get_active_session
 
-st.set_page_config(page_title="Veslink Outbound Replay Tool", layout="wide")
+st.set_page_config(page_title="Veslink Outbound Replay Tool", page_icon="🚢", layout="wide")
+
+st.markdown(
+    """
+    <style>
+        .block-container { padding-top: 2rem; }
+        h1 { font-weight: 700; }
+        div[data-testid="stMetric"] {
+            background-color: rgba(38, 139, 210, 0.08);
+            border: 1px solid rgba(38, 139, 210, 0.25);
+            border-radius: 0.6rem;
+            padding: 0.75rem 1rem;
+        }
+        .stTabs [data-baseweb="tab"] { font-weight: 600; }
+        div[data-testid="stExpander"] { border-radius: 0.5rem; }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
 
 session = get_active_session()
 
@@ -61,6 +79,10 @@ VESSEL_IMO_PAIRS_QUERY = """
 REQUIRED_COLS = ["tenant", "imo", "reference_id"]
 MANUAL_COLS = ["Tenant", "IMO", "Reference ID"]
 SEARCH_RESULT_COLS = ["tenant", "vessel_name", "imo", "end_time_gmt", "reference_id"]
+
+# Tenants whose display name in the outbound tag payload differs from the
+# tenant name used for lookups in Snowflake.
+PAYLOAD_TENANT_OVERRIDES = {"cmbtech": "cmbtech-zn"}
 
 
 # ---------------------------------------------------------------------------
@@ -133,9 +155,10 @@ def build_payloads(df):
             else:
                 misses.append(f"{ref_id} / {imo}")
 
+        payload_tenant = PAYLOAD_TENANT_OVERRIDES.get(str(tenant).strip().lower(), tenant)
         inner_event = {
             "reports-replay": True,
-            "tenant": tenant,
+            "tenant": payload_tenant,
             "reference-ids": external_ids,
             "external-message-flag": True,
         }
@@ -172,12 +195,20 @@ def render_text_output(results):
 
 def render_results_section(results, key_prefix):
     st.divider()
-    st.subheader(f"Results - {len(results)} tenant(s) processed")
+    st.subheader(f"📦 Results — {len(results)} tenant(s) processed")
+
+    total_refs = sum(len(r["reference_ids"]) for r in results)
+    total_matched = sum(len(r["external_ids"]) for r in results)
+    m1, m2, m3 = st.columns(3)
+    m1.metric("Tenants", len(results))
+    m2.metric("Reference IDs", total_refs)
+    m3.metric("Matched", total_matched, delta=f"-{total_refs - total_matched} unmatched" if total_refs > total_matched else None)
 
     for r in results:
         matched = len(r["external_ids"])
         total = len(r["reference_ids"])
-        with st.expander(f"{r['tenant']}  —  {matched}/{total} matched", expanded=False):
+        status_icon = "✅" if total and matched == total else ("⚠️" if matched else "❌")
+        with st.expander(f"{status_icon} {r['tenant']}  —  {matched}/{total} matched", expanded=False):
             st.write(f"**IMOs:** {', '.join(r['imos'])}")
             st.write(f"**Reference IDs:** {', '.join(r['reference_ids'])}")
             if r["misses"]:
@@ -201,19 +232,21 @@ def render_results_section(results, key_prefix):
     col1, col2 = st.columns(2)
     with col1:
         st.download_button(
-            "Download as .txt (table_output.txt format)",
+            "⬇️ Download as .txt (table_output.txt format)",
             data=text_output,
             file_name="table_output.txt",
             mime="text/plain",
             key=f"{key_prefix}_download_txt",
+            use_container_width=True,
         )
     with col2:
         st.download_button(
-            "Download as .csv",
+            "⬇️ Download as .csv",
             data=csv_out.to_csv(index=False),
             file_name="table_output.csv",
             mime="text/csv",
             key=f"{key_prefix}_download_csv",
+            use_container_width=True,
         )
 
 
@@ -222,12 +255,12 @@ def render_results_section(results, key_prefix):
 # ---------------------------------------------------------------------------
 
 def render_bulk_upload_module():
-    st.caption("Bulk upload a CSV or add entries manually, then generate the replay payload grouped by tenant.")
+    st.caption("📤 Bulk upload a CSV or add entries manually, then generate the replay payload grouped by tenant.")
 
     if "manual_df" not in st.session_state:
         st.session_state.manual_df = pd.DataFrame(columns=MANUAL_COLS)
 
-    tab_csv, tab_manual = st.tabs(["CSV Upload", "Manual Entry"])
+    tab_csv, tab_manual = st.tabs(["📄 CSV Upload", "✍️ Manual Entry"])
 
     bulk_df = pd.DataFrame(columns=REQUIRED_COLS)
     with tab_csv:
@@ -240,7 +273,7 @@ def render_bulk_upload_module():
                 st.error(f"Could not map required column(s): {missing}. Found headers: {list(raw_df.columns)}")
             else:
                 bulk_df = raw_df[REQUIRED_COLS].dropna(how="all")
-                st.success(f"Loaded {len(bulk_df)} row(s) from CSV.")
+                st.success(f"✅ Loaded {len(bulk_df)} row(s) from CSV.")
                 st.dataframe(bulk_df, use_container_width=True, hide_index=True)
 
     with tab_manual:
@@ -268,12 +301,12 @@ def render_bulk_upload_module():
     combined_df = combined_df.dropna(how="all")
 
     st.divider()
-    st.subheader(f"Combined input: {len(combined_df)} row(s)")
+    st.subheader(f"🧾 Combined input: {len(combined_df)} row(s)")
     if not combined_df.empty:
         st.dataframe(combined_df, use_container_width=True, hide_index=True)
 
     run = st.button(
-        "Run Replay Lookup", type="primary", disabled=combined_df.empty, key="bulk_run_button"
+        "▶️ Run Replay Lookup", type="primary", disabled=combined_df.empty, key="bulk_run_button", use_container_width=True
     )
 
     if run:
@@ -290,7 +323,7 @@ def render_bulk_upload_module():
 
 def render_search_replay_module():
     st.caption(
-        "Search reports already ingested by vessel/tenant/time window to find their reference_id(s), "
+        "🔍 Search reports already ingested by vessel/tenant/time window to find their reference_id(s), "
         "pick which rows to proceed with, then generate the replay payload."
     )
 
@@ -353,7 +386,7 @@ def render_search_replay_module():
     start_date = c4.date_input("Start end_time_gmt", value=None, key="search_start")
     end_date = c5.date_input("End end_time_gmt", value=None, key="search_end")
 
-    submitted = st.button("Search", key="search_submit_button")
+    submitted = st.button("🔍 Search", type="primary", key="search_submit_button")
 
     if submitted:
         if not (tenant_in and vessel_in and imo_in and start_date and end_date):
@@ -376,25 +409,25 @@ def render_search_replay_module():
                 st.session_state.search_results = pd.concat(
                     [st.session_state.search_results, found], ignore_index=True
                 )
-                st.success(f"Found {len(found)} matching report(s).")
+                st.success(f"✅ Found {len(found)} matching report(s).")
 
     if not st.session_state.search_results.empty:
         st.divider()
-        st.subheader(f"Search results: {len(st.session_state.search_results)} row(s)")
+        st.subheader(f"📋 Search results: {len(st.session_state.search_results)} row(s)")
 
         bcol1, bcol2, bcol3 = st.columns([1, 1, 4])
         with bcol1:
-            if st.button("Select All", key="search_select_all"):
+            if st.button("☑️ Select All", key="search_select_all"):
                 st.session_state.search_results["Include"] = True
                 st.session_state.pop("search_results_editor", None)
                 st.rerun()
         with bcol2:
-            if st.button("Clear All", key="search_clear_all"):
+            if st.button("⬜ Clear All", key="search_clear_all"):
                 st.session_state.search_results["Include"] = False
                 st.session_state.pop("search_results_editor", None)
                 st.rerun()
         with bcol3:
-            if st.button("Clear Results", key="search_clear_results"):
+            if st.button("🗑️ Clear Results", key="search_clear_results"):
                 st.session_state.search_results = empty_results
                 st.session_state.pop("search_results_editor", None)
                 st.rerun()
@@ -410,10 +443,11 @@ def render_search_replay_module():
 
         selected = edited_results[edited_results["Include"] == True]  # noqa: E712
         proceed = st.button(
-            f"Proceed with Selected ({len(selected)})",
+            f"▶️ Proceed with Selected ({len(selected)})",
             type="primary",
             disabled=selected.empty,
             key="search_proceed_button",
+            use_container_width=True,
         )
 
         if proceed:
@@ -429,9 +463,10 @@ def render_search_replay_module():
 # App entry point
 # ---------------------------------------------------------------------------
 
-st.title("Veslink Outbound - Replay Payload Generator")
+st.title("🚢 Veslink Outbound — Replay Payload Generator")
+st.caption("Generate and replay outbound tag payloads for vessel reporting data, grouped by tenant.")
 
-module_bulk, module_search = st.tabs(["Bulk Upload", "Search & Replay"])
+module_bulk, module_search = st.tabs(["📤 Bulk Upload", "🔍 Search & Replay"])
 
 with module_bulk:
     render_bulk_upload_module()

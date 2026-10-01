@@ -1,0 +1,1524 @@
+{
+  "ACTIVITY_LOG": [
+    {
+      "name": "CUSTOMER_NAME",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "DATA_SOURCE",
+      "type": "VARCHAR(30)"
+    },
+    {
+      "name": "REPORT_ID",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "EXTERNAL_ID",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "UPDATED_AT",
+      "type": "TIMESTAMP_TZ(9)"
+    },
+    {
+      "name": "ACTIVITY_TYPE",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "ACTIVITY_NAME",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "ACTIVITY_START_TIME",
+      "type": "TIMESTAMP_TZ(9)"
+    },
+    {
+      "name": "ACTIVITY_END_TIME",
+      "type": "TIMESTAMP_TZ(9)"
+    },
+    {
+      "name": "REMARK",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "REASON",
+      "type": "VARCHAR(16777216)"
+    }
+  ],
+  "ATTACHMENTS": [
+    {
+      "name": "CUSTOMER_NAME",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "DATA_SOURCE",
+      "type": "VARCHAR(30)"
+    },
+    {
+      "name": "REPORT_ID",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "EXTERNAL_ID",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "UPDATED_AT",
+      "type": "TIMESTAMP_NTZ(9)"
+    },
+    {
+      "name": "REFERENCE_ID",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "ATTACHMENT_TYPE",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "ATTACHMENT_NAME",
+      "type": "VARCHAR(16777216)"
+    }
+  ],
+  "BUNKER": [
+    {
+      "name": "CUSTOMER_NAME",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "DATA_SOURCE",
+      "type": "VARCHAR(30)"
+    },
+    {
+      "name": "REPORT_ID",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "EXTERNAL_ID",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "UPDATED_AT",
+      "type": "TIMESTAMP_NTZ(9)"
+    },
+    {
+      "name": "BUNKER_TYPE",
+      "type": "VARCHAR(100)"
+    },
+    {
+      "name": "AMOUNT",
+      "type": "FLOAT"
+    },
+    {
+      "name": "DENSITY",
+      "type": "FLOAT"
+    },
+    {
+      "name": "FUEL_TEMPERATURE",
+      "type": "FLOAT"
+    },
+    {
+      "name": "LCV",
+      "type": "FLOAT"
+    },
+    {
+      "name": "ROB_AFTER_BUNKERING",
+      "type": "FLOAT"
+    },
+    {
+      "name": "ROB_BEFORE_BUNKERING",
+      "type": "FLOAT"
+    },
+    {
+      "name": "SULPHUR",
+      "type": "FLOAT"
+    },
+    {
+      "name": "VISCOCITY",
+      "type": "FLOAT"
+    },
+    {
+      "name": "CO2CONVERSIONFACTOR",
+      "type": "FLOAT"
+    },
+    {
+      "name": "PERCENTAGEOFBIO",
+      "type": "FLOAT"
+    },
+    {
+      "name": "FUEL_LOSS_AMOUNT",
+      "type": "FLOAT"
+    },
+    {
+      "name": "FUEL_LOSS_REASON",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "SLUDGE_AMOUNT",
+      "type": "FLOAT"
+    },
+    {
+      "name": "SLUDGE_LOSS_AMOUNT",
+      "type": "FLOAT"
+    },
+    {
+      "name": "SLUDGE_LOSS_REASON",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "IS_SOUNDING",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "WELL_TO_TANK_EMISSIONS",
+      "type": "FLOAT"
+    },
+    {
+      "name": "BATCH_ID",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "TANK",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "SUSTAINABILITY_CERTIFICATE_RECEIVED",
+      "type": "BOOLEAN"
+    },
+    {
+      "name": "FUEL_GRADE",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "BATCH_NAME",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "PARENT_BATCH_ID",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "ENGINE_TYPE",
+      "type": "VARCHAR(16777216)"
+    }
+  ],
+  "CARGO": [
+    {
+      "name": "CUSTOMER_NAME",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "DATA_SOURCE",
+      "type": "VARCHAR(30)"
+    },
+    {
+      "name": "REPORT_ID",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "EXTERNAL_ID",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "UPDATED_AT",
+      "type": "TIMESTAMP_TZ(9)"
+    },
+    {
+      "name": "TOTAL_NUMBER_OF_REEFERS",
+      "type": "NUMBER(38,0)"
+    },
+    {
+      "name": "TIME_SPENT_LOADING",
+      "type": "FLOAT"
+    },
+    {
+      "name": "TIME_SPENT_UNLOADING",
+      "type": "FLOAT"
+    },
+    {
+      "name": "NUMBER_OF_CHILLED_20FT_REEFERS",
+      "type": "NUMBER(38,0)"
+    },
+    {
+      "name": "NUMBER_OF_CHILLED_40FT_REEFERS",
+      "type": "NUMBER(38,0)"
+    },
+    {
+      "name": "NUMBER_OF_FROZEN_20FT_REEFERS",
+      "type": "NUMBER(38,0)"
+    },
+    {
+      "name": "NUMBER_OF_FROZEN_40FT_REEFERS",
+      "type": "NUMBER(38,0)"
+    },
+    {
+      "name": "DEADWEIGHT_CARRIED",
+      "type": "FLOAT"
+    },
+    {
+      "name": "VOLUME_OF_CARGO",
+      "type": "FLOAT"
+    },
+    {
+      "name": "NUMBER_OF_TEUS",
+      "type": "NUMBER(38,0)"
+    },
+    {
+      "name": "CARGO_HEIGHT",
+      "type": "FLOAT"
+    },
+    {
+      "name": "CHARTERER_OWN_CARGO_QUANTITY",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "TOTAL_QUANTITY_ON_BOARD",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "BILL_OF_LADING_DATE",
+      "type": "DATE"
+    },
+    {
+      "name": "CARGO_DESCRIPTION",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "DENSITY",
+      "type": "FLOAT"
+    }
+  ],
+  "CARGO_OPERATIONS": [
+    {
+      "name": "CUSTOMER_NAME",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "DATA_SOURCE",
+      "type": "VARCHAR(30)"
+    },
+    {
+      "name": "REPORT_ID",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "EXTERNAL_ID",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "UPDATED_AT",
+      "type": "TIMESTAMP_TZ(9)"
+    },
+    {
+      "name": "CARGO_ACTIVITY",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "NUMBER_OF_CARGO_GRADES",
+      "type": "NUMBER(38,0)"
+    },
+    {
+      "name": "BILL_OF_LADING_DATE",
+      "type": "TIMESTAMP_TZ(9)"
+    },
+    {
+      "name": "CARGO_GRADE",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "CARGO_TEMPERATURE",
+      "type": "FLOAT"
+    },
+    {
+      "name": "VESSEL_EXPERIENCE_FACTOR",
+      "type": "FLOAT"
+    },
+    {
+      "name": "GRADE_DENSITY",
+      "type": "FLOAT"
+    },
+    {
+      "name": "API_GRAVITY",
+      "type": "FLOAT"
+    },
+    {
+      "name": "GRADE_WEIGHT",
+      "type": "FLOAT"
+    },
+    {
+      "name": "VOLUME_BBLS_60F",
+      "type": "FLOAT"
+    },
+    {
+      "name": "LETTER_OF_PROTEST",
+      "type": "BOOLEAN"
+    },
+    {
+      "name": "TANK_NAME",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "BILLED_QUANTITY",
+      "type": "FLOAT"
+    }
+  ],
+  "CONSUMPTION": [
+    {
+      "name": "CUSTOMER_NAME",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "DATA_SOURCE",
+      "type": "VARCHAR(30)"
+    },
+    {
+      "name": "REPORT_ID",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "EXTERNAL_ID",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "UPDATED_AT",
+      "type": "TIMESTAMP_TZ(9)"
+    },
+    {
+      "name": "CONSUMPTION_AS_OF_DATE",
+      "type": "TIMESTAMP_TZ(9)"
+    },
+    {
+      "name": "FUEL_TYPE",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "UNIT",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "ENGINE_TYPE",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "CONSUMPTION",
+      "type": "FLOAT"
+    },
+    {
+      "name": "LCV_VALUE",
+      "type": "FLOAT"
+    },
+    {
+      "name": "SULPHUR_PERCENT",
+      "type": "FLOAT"
+    },
+    {
+      "name": "ME_SFOC",
+      "type": "FLOAT"
+    },
+    {
+      "name": "CO2_CONVERSION_FACTOR",
+      "type": "FLOAT"
+    },
+    {
+      "name": "CONSUMPTION_VALUE_IN_ICE",
+      "type": "FLOAT"
+    },
+    {
+      "name": "DENSITY",
+      "type": "FLOAT"
+    },
+    {
+      "name": "VISCOSITY",
+      "type": "FLOAT"
+    },
+    {
+      "name": "OPERATING_CONDITION",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "OPERATING_CONDITION_ID",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "SLUDGE_INCINERATED_QTY",
+      "type": "FLOAT"
+    },
+    {
+      "name": "BATCH_ID",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "TANK",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "FUEL_GRADE",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "BASED_ON_FLOW_METER_READING",
+      "type": "BOOLEAN"
+    },
+    {
+      "name": "BATCH_NAME",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "IS_CONSUMPTION_INSIDE_ECA",
+      "type": "BOOLEAN"
+    }
+  ],
+  "EQUIPMENT": [
+    {
+      "name": "CUSTOMER_NAME",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "DATA_SOURCE",
+      "type": "VARCHAR(30)"
+    },
+    {
+      "name": "REPORT_ID",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "EXTERNAL_ID",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "UPDATED_AT",
+      "type": "TIMESTAMP_TZ(9)"
+    },
+    {
+      "name": "REEFER_CONTAINER_SFOC",
+      "type": "FLOAT"
+    },
+    {
+      "name": "REEFER_CONTAINER_FUEL_TYPE",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "AUX_ENGINE_LOADING_PERCENT",
+      "type": "FLOAT"
+    },
+    {
+      "name": "EQUIPMENT_NAME",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "EQUIPMENT_TYPE",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "EQUIPMENT_CUSTOM_NAME",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "ENERGY_PRODUCTION",
+      "type": "FLOAT"
+    },
+    {
+      "name": "RUNNING_HOURS",
+      "type": "FLOAT"
+    },
+    {
+      "name": "STEAM_PRESSURE",
+      "type": "FLOAT"
+    },
+    {
+      "name": "FEED_WATER_TEMPERATURE",
+      "type": "FLOAT"
+    }
+  ],
+  "EQUIPMENT_CONSUMPTION": [
+    {
+      "name": "CUSTOMER_NAME",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "DATA_SOURCE",
+      "type": "VARCHAR(30)"
+    },
+    {
+      "name": "REPORT_ID",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "EXTERNAL_ID",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "UPDATED_AT",
+      "type": "TIMESTAMP_TZ(9)"
+    },
+    {
+      "name": "CONSUMPTION_AS_OF_DATE",
+      "type": "TIMESTAMP_TZ(9)"
+    },
+    {
+      "name": "UNIT",
+      "type": "VARCHAR(3)"
+    },
+    {
+      "name": "FUEL_TYPE",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "ENGINE_TYPE",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "EQUIPMENT_NAME",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "EQUIPMENT_CUSTOM_NAME",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "CONSUMPTION",
+      "type": "FLOAT"
+    },
+    {
+      "name": "OPERATING_CONDITION_ID",
+      "type": "VARCHAR(16777216)"
+    }
+  ],
+  "EVENTS": [
+    {
+      "name": "CUSTOMER_NAME",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "DATA_SOURCE",
+      "type": "VARCHAR(30)"
+    },
+    {
+      "name": "REPORT_ID",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "EXTERNAL_ID",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "event",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "UPDATED_AT",
+      "type": "TIMESTAMP_TZ(9)"
+    },
+    {
+      "name": "START_DATETIME",
+      "type": "TIMESTAMP_TZ(9)"
+    },
+    {
+      "name": "END_DATETIME",
+      "type": "TIMESTAMP_TZ(9)"
+    },
+    {
+      "name": "SUBJECT",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "type",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "CURRENT_PORT",
+      "type": "VARCHAR(16777216)"
+    }
+  ],
+  "FOROB": [
+    {
+      "name": "CUSTOMER_NAME",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "DATA_SOURCE",
+      "type": "VARCHAR(30)"
+    },
+    {
+      "name": "REPORT_ID",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "EXTERNAL_ID",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "UPDATED_AT",
+      "type": "TIMESTAMP_TZ(9)"
+    },
+    {
+      "name": "FOROB_AS_OF_DATE",
+      "type": "TIMESTAMP_TZ(9)"
+    },
+    {
+      "name": "FUEL_TYPE",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "ROB",
+      "type": "FLOAT"
+    },
+    {
+      "name": "SLUDGE_QTY",
+      "type": "FLOAT"
+    },
+    {
+      "name": "UNIT",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "PREV_ROB",
+      "type": "FLOAT"
+    },
+    {
+      "name": "BATCH_ID",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "TANK",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "FUEL_GRADE",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "ENGINE_TYPE",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "BATCH_NAME",
+      "type": "VARCHAR(16777216)"
+    }
+  ],
+  "FUEL_QUALITY_ANALYSIS": [
+    {
+      "name": "CUSTOMER_NAME",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "DATA_SOURCE",
+      "type": "VARCHAR(30)"
+    },
+    {
+      "name": "REPORT_ID",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "EXTERNAL_ID",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "UPDATED_AT",
+      "type": "TIMESTAMP_NTZ(9)"
+    },
+    {
+      "name": "FUEL_TYPE",
+      "type": "VARCHAR(100)"
+    },
+    {
+      "name": "DENSITY",
+      "type": "FLOAT"
+    },
+    {
+      "name": "LCV",
+      "type": "FLOAT"
+    },
+    {
+      "name": "SULPHUR",
+      "type": "FLOAT"
+    },
+    {
+      "name": "VISCOCITY",
+      "type": "FLOAT"
+    },
+    {
+      "name": "FLASHPOINT",
+      "type": "FLOAT"
+    },
+    {
+      "name": "BATCH_ID",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "BATCH_NAME",
+      "type": "VARCHAR(16777216)"
+    }
+  ],
+  "MAIN_ENGINE": [
+    {
+      "name": "CUSTOMER_NAME",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "DATA_SOURCE",
+      "type": "VARCHAR(30)"
+    },
+    {
+      "name": "REPORT_ID",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "EXTERNAL_ID",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "UPDATED_AT",
+      "type": "TIMESTAMP_TZ(9)"
+    },
+    {
+      "name": "name",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "RPM",
+      "type": "FLOAT"
+    },
+    {
+      "name": "MAIN_ENGINE_OUTPUT",
+      "type": "FLOAT"
+    },
+    {
+      "name": "POWER_FROM_ME_INDICATOR",
+      "type": "FLOAT"
+    },
+    {
+      "name": "POWER_FROM_TORSIOMETER",
+      "type": "FLOAT"
+    },
+    {
+      "name": "TURBO_CHARGER",
+      "type": "FLOAT"
+    },
+    {
+      "name": "FUEL_INDEX",
+      "type": "FLOAT"
+    },
+    {
+      "name": "MAIN_ENGINE_RUNNING_HOURS",
+      "type": "FLOAT"
+    },
+    {
+      "name": "MAIN_ENGINE_LOADING_PERCENT",
+      "type": "FLOAT"
+    },
+    {
+      "name": "ENGINE_DISTANCE",
+      "type": "FLOAT"
+    },
+    {
+      "name": "PROPELLER_PITCH",
+      "type": "FLOAT"
+    },
+    {
+      "name": "PROPELLER_SHAFT_GEAR_RATIO",
+      "type": "FLOAT"
+    },
+    {
+      "name": "SLIP_PERCENT",
+      "type": "FLOAT"
+    }
+  ],
+  "MISCELLANEOUS_INFO": [
+    {
+      "name": "CUSTOMER_NAME",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "DATA_SOURCE",
+      "type": "VARCHAR(30)"
+    },
+    {
+      "name": "REPORT_ID",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "EXTERNAL_ID",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "UPDATED_AT",
+      "type": "TIMESTAMP_TZ(9)"
+    },
+    {
+      "name": "CURRENT_PORT_COUNTRY_CODE",
+      "type": "VARCHAR(10)"
+    },
+    {
+      "name": "CURRENT_PORT_PORT_LIMITS",
+      "type": "VARCHAR(10)"
+    },
+    {
+      "name": "CURRENT_PORT_LATITUDE",
+      "type": "FLOAT"
+    },
+    {
+      "name": "CURRENT_PORT_LONGITUDE",
+      "type": "FLOAT"
+    },
+    {
+      "name": "ORIGIN_PORT_COUNTRY_CODE",
+      "type": "VARCHAR(10)"
+    },
+    {
+      "name": "ORIGIN_PORT_PORT_LIMITS",
+      "type": "VARCHAR(10)"
+    },
+    {
+      "name": "ORIGIN_PORT_LATITUDE",
+      "type": "FLOAT"
+    },
+    {
+      "name": "ORIGIN_PORT_LONGITUDE",
+      "type": "FLOAT"
+    },
+    {
+      "name": "DESTINATION_PORT_COUNTRY_CODE",
+      "type": "VARCHAR(10)"
+    },
+    {
+      "name": "DESTINATION_PORT_PORT_LIMITS",
+      "type": "VARCHAR(10)"
+    },
+    {
+      "name": "DESTINATION_PORT_LATITUDE",
+      "type": "FLOAT"
+    },
+    {
+      "name": "DESTINATION_PORT_LONGITUDE",
+      "type": "FLOAT"
+    }
+  ],
+  "NAVIGATION": [
+    {
+      "name": "CUSTOMER_NAME",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "DATA_SOURCE",
+      "type": "VARCHAR(30)"
+    },
+    {
+      "name": "REPORT_ID",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "EXTERNAL_ID",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "UPDATED_AT",
+      "type": "TIMESTAMP_TZ(9)"
+    },
+    {
+      "name": "TIME_SAILING",
+      "type": "FLOAT"
+    },
+    {
+      "name": "SPEED_OVER_GROUND",
+      "type": "FLOAT"
+    },
+    {
+      "name": "SPEED_THROUGH_WATER",
+      "type": "FLOAT"
+    },
+    {
+      "name": "DRAFT_AFTER",
+      "type": "FLOAT"
+    },
+    {
+      "name": "DRAFT_FORE",
+      "type": "FLOAT"
+    },
+    {
+      "name": "LONGITUDE",
+      "type": "FLOAT"
+    },
+    {
+      "name": "LATITUDE",
+      "type": "FLOAT"
+    },
+    {
+      "name": "COURSE",
+      "type": "FLOAT"
+    },
+    {
+      "name": "REMAINING_DISTANCE_TO_PILOT_STATION",
+      "type": "VARIANT"
+    },
+    {
+      "name": "AVERAGE_PITCH_ANGLE",
+      "type": "FLOAT"
+    },
+    {
+      "name": "AVERAGE_ROLL_ANGLE",
+      "type": "FLOAT"
+    },
+    {
+      "name": "MAX_PITCH_ANGLE",
+      "type": "FLOAT"
+    },
+    {
+      "name": "MAX_ROLL_ANGLE",
+      "type": "FLOAT"
+    },
+    {
+      "name": "SPEED_IMPACT_BY_CURRENT",
+      "type": "FLOAT"
+    }
+  ],
+  "OPERATING_CONDITION_INFO": [
+    {
+      "name": "CUSTOMER_NAME",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "DATA_SOURCE",
+      "type": "VARCHAR(30)"
+    },
+    {
+      "name": "REPORT_ID",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "EXTERNAL_ID",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "UPDATED_AT",
+      "type": "TIMESTAMP_TZ(9)"
+    },
+    {
+      "name": "OPERATING_CONDITION",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "PERIOD_START_GMT",
+      "type": "TIMESTAMP_TZ(9)"
+    },
+    {
+      "name": "PERIOD_END_GMT",
+      "type": "TIMESTAMP_TZ(9)"
+    },
+    {
+      "name": "DISTANCE",
+      "type": "FLOAT"
+    },
+    {
+      "name": "ASSOCIATED_ACTIVITY",
+      "type": "VARIANT"
+    },
+    {
+      "name": "OPERATING_CONDITION_ID",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "CONDITION_EVENT_START_GMT",
+      "type": "TIMESTAMP_TZ(9)"
+    },
+    {
+      "name": "LATITUDE",
+      "type": "FLOAT"
+    },
+    {
+      "name": "LONGITUDE",
+      "type": "FLOAT"
+    }
+  ],
+  "REPORTS": [
+    {
+      "name": "CUSTOMER_ID",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "CUSTOMER_NAME",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "DATA_SOURCE",
+      "type": "VARCHAR(30)"
+    },
+    {
+      "name": "REPORT_ID",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "EXTERNAL_ID",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "type",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "SOURCE_DATA_ARRIVED_AT",
+      "type": "TIMESTAMP_TZ(9)"
+    },
+    {
+      "name": "INGESTION_ID",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "UPDATED_AT",
+      "type": "TIMESTAMP_TZ(9)"
+    },
+    {
+      "name": "DELETED",
+      "type": "BOOLEAN"
+    },
+    {
+      "name": "REPORT_TYPE",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "VOYAGE_NR",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "IMO",
+      "type": "NUMBER(38,0)"
+    },
+    {
+      "name": "DATETIME_GMT",
+      "type": "TIMESTAMP_TZ(9)"
+    },
+    {
+      "name": "DATETIME_LOCAL",
+      "type": "TIMESTAMP_TZ(9)"
+    },
+    {
+      "name": "PERIOD_START_GMT",
+      "type": "TIMESTAMP_TZ(9)"
+    },
+    {
+      "name": "PERIOD_END_GMT",
+      "type": "TIMESTAMP_TZ(9)"
+    },
+    {
+      "name": "VESSEL_CONDITION",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "CARGO_WEIGHT",
+      "type": "FLOAT"
+    },
+    {
+      "name": "DWT",
+      "type": "NUMBER(38,0)"
+    },
+    {
+      "name": "LOGGED_DISTANCE",
+      "type": "FLOAT"
+    },
+    {
+      "name": "OBSERVED_DISTANCE",
+      "type": "FLOAT"
+    },
+    {
+      "name": "ORIGIN_PORT",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "ORIGIN_PORT_UNLO_CODE",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "DESTINATION_PORT",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "DESTINATION_PORT_UNLO_CODE",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "DESTINATION_PORT_PURPOSE",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "CURRENT_PORT",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "CURRENT_PORT_UNLO_CODE",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "CURRENT_PORT_PURPOSE",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "TIME_SPENT_AT_ANCHOR",
+      "type": "FLOAT"
+    },
+    {
+      "name": "TIME_SPENT_IN_ICE",
+      "type": "FLOAT"
+    },
+    {
+      "name": "TIME_SPENT_MANOEUVERING",
+      "type": "FLOAT"
+    },
+    {
+      "name": "TIME_SPENT_DRIFTING",
+      "type": "FLOAT"
+    },
+    {
+      "name": "SPEED_LOG_WORKING",
+      "type": "BOOLEAN"
+    },
+    {
+      "name": "PERIOD_DURATION_HOURS",
+      "type": "FLOAT"
+    },
+    {
+      "name": "WATER_COVERED_IN_ICE",
+      "type": "BOOLEAN"
+    },
+    {
+      "name": "DISTANCE_IN_ICE",
+      "type": "NUMBER(38,0)"
+    },
+    {
+      "name": "REPORT_MODE",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "OPERATING_CONDITION",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "SUB_OPERATING_CONDITION",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "SUB_REPORT_TYPE",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "VOYAGE_NUMBER_FROM_REPORT",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "SHIP_TO_SHIP_OPERATION",
+      "type": "VARCHAR(100)"
+    },
+    {
+      "name": "TOTAL_CARGO_WEIGHT_ON_BOARD",
+      "type": "FLOAT"
+    },
+    {
+      "name": "BUNKER_DELIVERY_NUMBER",
+      "type": "VARCHAR(100)"
+    },
+    {
+      "name": "BUNKER_DELIVERY_DATE",
+      "type": "DATE"
+    },
+    {
+      "name": "BUNKERING_PORT",
+      "type": "VARCHAR(100)"
+    },
+    {
+      "name": "CONDITION_PORT_STAY_REASON",
+      "type": "VARCHAR(255)"
+    },
+    {
+      "name": "START_DATE_LOCAL_TIME",
+      "type": "TIMESTAMP_TZ(9)"
+    },
+    {
+      "name": "SOURCE_ID",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "ESTIMATED_TIME_DEPARTURE_FROM_BERTH_DATE",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "VOYAGER_INSTRUCTION",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "INSTRUCTED_SPEED",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "INSTRUCTED_RPM",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "INSTRUCTED_FUELCONSUMPTION_PER_24HOURS",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "FRESH_WATER_REMAINING_ON_BOARD",
+      "type": "FLOAT"
+    },
+    {
+      "name": "BALLAST_WATER_QUANTITY",
+      "type": "FLOAT"
+    },
+    {
+      "name": "REMARKS",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "CAPTAIN_NAME",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "CHIEF_ENGINEER",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "REMAINING_DISTANCE_TO_EOSP",
+      "type": "FLOAT"
+    },
+    {
+      "name": "CONDITION_ETD",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "IS_DQT_VALID",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "VESSEL_NAME",
+      "type": "VARCHAR(150)"
+    },
+    {
+      "name": "APP_VERSION_NUMBER",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "OUTSIDE_PORT_LIMIT",
+      "type": "BOOLEAN"
+    },
+    {
+      "name": "NEXT_PORT_FOR_ORDER",
+      "type": "BOOLEAN"
+    },
+    {
+      "name": "NEXT_PORT_ETA",
+      "type": "TIMESTAMP_TZ(9)"
+    },
+    {
+      "name": "OFF_HIRE_REASON",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "PORT_LATITUDE",
+      "type": "FLOAT"
+    },
+    {
+      "name": "PORT_LONGITUDE",
+      "type": "FLOAT"
+    },
+    {
+      "name": "DISPLACEMENT",
+      "type": "FLOAT"
+    },
+    {
+      "name": "CONSUMPTION_IS_SYNTHETIC",
+      "type": "BOOLEAN"
+    },
+    {
+      "name": "DISTANCE_IS_SYNTHETIC",
+      "type": "BOOLEAN"
+    },
+    {
+      "name": "ZN_UPDATED_AT",
+      "type": "TIMESTAMP_TZ(9)"
+    },
+    {
+      "name": "PERFORMANCE_CODE",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "VESSEL_ECA_POSITION",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "ENTERED_ECA_GMT",
+      "type": "TIMESTAMP_TZ(9)"
+    },
+    {
+      "name": "EXITED_ECA_GMT",
+      "type": "TIMESTAMP_TZ(9)"
+    },
+    {
+      "name": "DURATION_IN_ECA_HOURS",
+      "type": "FLOAT"
+    }
+  ],
+  "REPORTS_ELECTRICAL_CONSUMPTION": [
+    {
+      "name": "CUSTOMER_NAME",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "DATA_SOURCE",
+      "type": "VARCHAR(30)"
+    },
+    {
+      "name": "REPORT_ID",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "EXTERNAL_ID",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "UPDATED_AT",
+      "type": "TIMESTAMP_TZ(9)"
+    },
+    {
+      "name": "CONSUMPTION_AS_OF_DATE",
+      "type": "TIMESTAMP_TZ(9)"
+    },
+    {
+      "name": "CONSUMER",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "UNIT",
+      "type": "VARCHAR(3)"
+    },
+    {
+      "name": "CONSUMPTION",
+      "type": "FLOAT"
+    },
+    {
+      "name": "CONSUMER_CUSTOM_NAME",
+      "type": "VARCHAR(255)"
+    }
+  ],
+  "SUB_CONSUMPTION": [
+    {
+      "name": "CUSTOMER_NAME",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "DATA_SOURCE",
+      "type": "VARCHAR(30)"
+    },
+    {
+      "name": "REPORT_ID",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "EXTERNAL_ID",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "UPDATED_AT",
+      "type": "TIMESTAMP_TZ(9)"
+    },
+    {
+      "name": "CONSUMPTION_AS_OF_DATE",
+      "type": "TIMESTAMP_TZ(9)"
+    },
+    {
+      "name": "ENGINE_TYPE",
+      "type": "VARCHAR(255)"
+    },
+    {
+      "name": "SUB_CONSUMER_NAME",
+      "type": "VARCHAR(255)"
+    },
+    {
+      "name": "SUB_CONSUMER_FUEL_TYPE",
+      "type": "VARCHAR(255)"
+    },
+    {
+      "name": "SUB_CONSUMER_CONSUMPTION",
+      "type": "FLOAT"
+    }
+  ],
+  "WEATHER": [
+    {
+      "name": "CUSTOMER_NAME",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "DATA_SOURCE",
+      "type": "VARCHAR(30)"
+    },
+    {
+      "name": "REPORT_ID",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "EXTERNAL_ID",
+      "type": "VARCHAR(16777216)"
+    },
+    {
+      "name": "UPDATED_AT",
+      "type": "TIMESTAMP_TZ(9)"
+    },
+    {
+      "name": "WIND_FORCE",
+      "type": "FLOAT"
+    },
+    {
+      "name": "WIND_DIRECTION",
+      "type": "NUMBER(38,0)"
+    },
+    {
+      "name": "WAVE_HEIGHT",
+      "type": "FLOAT"
+    },
+    {
+      "name": "WAVE_DIRECTION",
+      "type": "NUMBER(38,0)"
+    },
+    {
+      "name": "WAVE_LENGTH",
+      "type": "FLOAT"
+    },
+    {
+      "name": "CURRENT_DIRECTION",
+      "type": "NUMBER(38,0)"
+    },
+    {
+      "name": "current",
+      "type": "FLOAT"
+    },
+    {
+      "name": "WATER_TEMPERATURE",
+      "type": "FLOAT"
+    },
+    {
+      "name": "AIR_TEMPERATURE",
+      "type": "FLOAT"
+    },
+    {
+      "name": "SWELL_HEIGHT",
+      "type": "FLOAT"
+    },
+    {
+      "name": "SWELL_DIRECTION",
+      "type": "FLOAT"
+    },
+    {
+      "name": "SWELL_PERIOD",
+      "type": "FLOAT"
+    },
+    {
+      "name": "WATER_DENSITY",
+      "type": "FLOAT"
+    },
+    {
+      "name": "BEAUFORT",
+      "type": "VARIANT"
+    },
+    {
+      "name": "TRUE_WIND_SPEED",
+      "type": "VARIANT"
+    }
+  ]
+}

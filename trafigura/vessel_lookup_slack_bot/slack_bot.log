@@ -1,0 +1,990 @@
+/Users/Mayukh Chakraborty/Documents/My Repo/trafigura/vessel_lookup_slack_bot/venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+2026-08-19 11:58:58,794 INFO A new session has been established (session id: 3bb4e1df-c636-4526-8e38-84fd459ea99b)
+2026-08-19 11:58:58,795 INFO ⚡️ Bolt app is running!
+2026-08-19 11:58:58,839 INFO Starting to receive messages from a new connection (session id: 3bb4e1df-c636-4526-8e38-84fd459ea99b)
+2026-08-19 15:02:00,855 INFO The connection seems to be stale. Disconnecting... (session id: 3bb4e1df-c636-4526-8e38-84fd459ea99b, reason: disconnected for 67+ seconds)
+2026-08-19 15:02:01,910 INFO The connection has been closed (session id: 3bb4e1df-c636-4526-8e38-84fd459ea99b)
+2026-08-19 15:02:01,910 INFO The session seems to be already closed. Reconnecting... (session id: 3bb4e1df-c636-4526-8e38-84fd459ea99b)
+2026-08-19 15:02:01,910 INFO Connecting to a new endpoint...
+2026-08-19 15:02:02,660 INFO The connection has been closed (session id: 3bb4e1df-c636-4526-8e38-84fd459ea99b)
+2026-08-19 15:02:02,661 INFO A new session has been established (session id: 92ebb93f-8aac-46bf-83b6-dae5303bf385)
+2026-08-19 15:02:02,661 INFO Connected to a new endpoint...
+2026-08-19 15:02:02,756 INFO Stopped receiving messages from a connection (session id: 3bb4e1df-c636-4526-8e38-84fd459ea99b)
+2026-08-19 15:02:02,857 INFO Starting to receive messages from a new connection (session id: 92ebb93f-8aac-46bf-83b6-dae5303bf385)
+2026-08-19 15:17:40,697 INFO The connection seems to be stale. Disconnecting... (session id: 92ebb93f-8aac-46bf-83b6-dae5303bf385, reason: disconnected for 908+ seconds)
+2026-08-19 15:17:40,700 ERROR on_error invoked (session id: 92ebb93f-8aac-46bf-83b6-dae5303bf385, error: ConnectionResetError, message: [Errno 54] Connection reset by peer)
+2026-08-19 15:17:40,702 INFO The connection has been closed (session id: 92ebb93f-8aac-46bf-83b6-dae5303bf385)
+2026-08-19 15:17:40,703 ERROR Failed to disconnect (session id: 92ebb93f-8aac-46bf-83b6-dae5303bf385, error: 'NoneType' object has no attribute 'close')
+2026-08-19 15:17:40,703 INFO The session seems to be already closed. Reconnecting... (session id: 92ebb93f-8aac-46bf-83b6-dae5303bf385)
+2026-08-19 15:17:40,705 INFO Stopped receiving messages from a connection (session id: 92ebb93f-8aac-46bf-83b6-dae5303bf385)
+2026-08-19 15:17:40,705 INFO Connecting to a new endpoint...
+2026-08-19 15:17:41,622 INFO The connection has been closed (session id: 92ebb93f-8aac-46bf-83b6-dae5303bf385)
+2026-08-19 15:17:41,623 INFO A new session has been established (session id: 2619ad3a-91cc-452b-bc34-16f75aa3be88)
+2026-08-19 15:17:41,623 INFO Connected to a new endpoint...
+2026-08-19 15:17:41,662 INFO Starting to receive messages from a new connection (session id: 2619ad3a-91cc-452b-bc34-16f75aa3be88)
+2026-08-19 15:33:30,186 INFO The connection seems to be stale. Disconnecting... (session id: 2619ad3a-91cc-452b-bc34-16f75aa3be88, reason: disconnected for 908+ seconds)
+2026-08-19 15:33:30,188 ERROR on_error invoked (session id: 2619ad3a-91cc-452b-bc34-16f75aa3be88, error: ConnectionResetError, message: [Errno 54] Connection reset by peer)
+2026-08-19 15:33:30,189 INFO The connection has been closed (session id: 2619ad3a-91cc-452b-bc34-16f75aa3be88)
+2026-08-19 15:33:30,189 ERROR Failed to disconnect (session id: 2619ad3a-91cc-452b-bc34-16f75aa3be88, error: 'NoneType' object has no attribute 'close')
+2026-08-19 15:33:30,189 INFO The session seems to be already closed. Reconnecting... (session id: 2619ad3a-91cc-452b-bc34-16f75aa3be88)
+2026-08-19 15:33:30,190 INFO Stopped receiving messages from a connection (session id: 2619ad3a-91cc-452b-bc34-16f75aa3be88)
+2026-08-19 15:33:30,190 INFO Connecting to a new endpoint...
+2026-08-19 15:33:30,926 INFO The connection has been closed (session id: 2619ad3a-91cc-452b-bc34-16f75aa3be88)
+2026-08-19 15:33:30,927 INFO A new session has been established (session id: a514a5a1-318b-450a-9066-e11638629139)
+2026-08-19 15:33:30,927 INFO Connected to a new endpoint...
+2026-08-19 15:33:30,935 INFO Starting to receive messages from a new connection (session id: a514a5a1-318b-450a-9066-e11638629139)
+2026-08-19 15:37:13,161 INFO The connection seems to be stale. Disconnecting... (session id: a514a5a1-318b-450a-9066-e11638629139, reason: disconnected for 102+ seconds)
+2026-08-19 15:37:13,170 ERROR on_error invoked (session id: a514a5a1-318b-450a-9066-e11638629139, error: ConnectionResetError, message: [Errno 54] Connection reset by peer)
+2026-08-19 15:37:13,174 INFO The connection has been closed (session id: a514a5a1-318b-450a-9066-e11638629139)
+2026-08-19 15:37:13,177 INFO Stopped receiving messages from a connection (session id: a514a5a1-318b-450a-9066-e11638629139)
+2026-08-19 15:37:13,177 INFO The session seems to be already closed. Reconnecting... (session id: a514a5a1-318b-450a-9066-e11638629139)
+2026-08-19 15:37:13,177 INFO Connecting to a new endpoint...
+2026-08-19 15:37:15,238 INFO The connection has been closed (session id: a514a5a1-318b-450a-9066-e11638629139)
+2026-08-19 15:37:15,273 INFO A new session has been established (session id: e72bdab1-215a-4385-87c1-bbee15069acd)
+2026-08-19 15:37:15,273 INFO Connected to a new endpoint...
+2026-08-19 15:37:15,299 INFO Starting to receive messages from a new connection (session id: e72bdab1-215a-4385-87c1-bbee15069acd)
+2026-08-19 16:14:40,572 INFO The connection seems to be stale. Disconnecting... (session id: e72bdab1-215a-4385-87c1-bbee15069acd, reason: disconnected for 677+ seconds)
+2026-08-19 16:14:41,055 ERROR on_error invoked (session id: e72bdab1-215a-4385-87c1-bbee15069acd, error: ConnectionResetError, message: [Errno 54] Connection reset by peer)
+2026-08-19 16:14:41,064 INFO The connection has been closed (session id: e72bdab1-215a-4385-87c1-bbee15069acd)
+2026-08-19 16:14:41,064 ERROR Failed to disconnect (session id: e72bdab1-215a-4385-87c1-bbee15069acd, error: 'NoneType' object has no attribute 'close')
+2026-08-19 16:14:41,065 INFO The session seems to be already closed. Reconnecting... (session id: e72bdab1-215a-4385-87c1-bbee15069acd)
+2026-08-19 16:14:41,066 INFO Stopped receiving messages from a connection (session id: e72bdab1-215a-4385-87c1-bbee15069acd)
+2026-08-19 16:14:41,067 INFO Connecting to a new endpoint...
+2026-08-19 16:14:41,796 INFO The connection has been closed (session id: e72bdab1-215a-4385-87c1-bbee15069acd)
+2026-08-19 16:14:41,825 INFO A new session has been established (session id: 8cea8e3d-3786-428c-8b0a-9f76db26e189)
+2026-08-19 16:14:41,825 INFO Connected to a new endpoint...
+2026-08-19 16:14:41,983 INFO Starting to receive messages from a new connection (session id: 8cea8e3d-3786-428c-8b0a-9f76db26e189)
+2026-08-19 16:36:00,145 INFO The connection seems to be stale. Disconnecting... (session id: 8cea8e3d-3786-428c-8b0a-9f76db26e189, reason: disconnected for 557+ seconds)
+2026-08-19 16:36:00,150 ERROR on_error invoked (session id: 8cea8e3d-3786-428c-8b0a-9f76db26e189, error: ConnectionResetError, message: [Errno 54] Connection reset by peer)
+2026-08-19 16:36:00,155 INFO The connection has been closed (session id: 8cea8e3d-3786-428c-8b0a-9f76db26e189)
+2026-08-19 16:36:00,157 INFO Stopped receiving messages from a connection (session id: 8cea8e3d-3786-428c-8b0a-9f76db26e189)
+2026-08-19 16:36:00,158 INFO The session seems to be already closed. Reconnecting... (session id: 8cea8e3d-3786-428c-8b0a-9f76db26e189)
+2026-08-19 16:36:00,158 INFO Connecting to a new endpoint...
+2026-08-19 16:36:00,895 INFO The connection has been closed (session id: 8cea8e3d-3786-428c-8b0a-9f76db26e189)
+2026-08-19 16:36:00,895 INFO A new session has been established (session id: f1fdacd2-d86b-48fb-9476-3e89384a4380)
+2026-08-19 16:36:00,896 INFO Connected to a new endpoint...
+2026-08-19 16:36:00,904 INFO Starting to receive messages from a new connection (session id: f1fdacd2-d86b-48fb-9476-3e89384a4380)
+2026-08-19 16:51:41,213 ERROR on_error invoked (session id: f1fdacd2-d86b-48fb-9476-3e89384a4380, error: ConnectionResetError, message: [Errno 54] Connection reset by peer)
+2026-08-19 16:51:41,213 INFO The connection has been closed (session id: f1fdacd2-d86b-48fb-9476-3e89384a4380)
+2026-08-19 16:51:41,216 INFO Stopped receiving messages from a connection (session id: f1fdacd2-d86b-48fb-9476-3e89384a4380)
+2026-08-19 16:58:53,818 INFO The session seems to be already closed. Reconnecting... (session id: f1fdacd2-d86b-48fb-9476-3e89384a4380)
+2026-08-19 16:58:53,819 INFO Connecting to a new endpoint...
+2026-08-19 16:58:54,909 INFO The connection has been closed (session id: f1fdacd2-d86b-48fb-9476-3e89384a4380)
+2026-08-19 16:58:54,909 INFO A new session has been established (session id: c9660951-1e6e-46d0-8a00-9ee4e4be0e16)
+2026-08-19 16:58:54,909 INFO Connected to a new endpoint...
+2026-08-19 16:58:54,924 INFO Starting to receive messages from a new connection (session id: c9660951-1e6e-46d0-8a00-9ee4e4be0e16)
+2026-08-19 17:16:48,804 INFO The connection seems to be stale. Disconnecting... (session id: c9660951-1e6e-46d0-8a00-9ee4e4be0e16, reason: disconnected for 1073+ seconds)
+2026-08-19 17:16:48,809 ERROR on_error invoked (session id: c9660951-1e6e-46d0-8a00-9ee4e4be0e16, error: ConnectionResetError, message: [Errno 54] Connection reset by peer)
+2026-08-19 17:16:48,810 INFO The connection has been closed (session id: c9660951-1e6e-46d0-8a00-9ee4e4be0e16)
+2026-08-19 17:16:48,810 INFO The session seems to be already closed. Reconnecting... (session id: c9660951-1e6e-46d0-8a00-9ee4e4be0e16)
+2026-08-19 17:16:48,810 INFO Connecting to a new endpoint...
+2026-08-19 17:16:48,810 ERROR Failed to disconnect (session id: c9660951-1e6e-46d0-8a00-9ee4e4be0e16, error: 'NoneType' object has no attribute 'close')
+2026-08-19 17:16:48,824 INFO Stopped receiving messages from a connection (session id: c9660951-1e6e-46d0-8a00-9ee4e4be0e16)
+2026-08-19 17:16:49,557 INFO The connection has been closed (session id: c9660951-1e6e-46d0-8a00-9ee4e4be0e16)
+2026-08-19 17:16:49,558 INFO A new session has been established (session id: 78b773a0-ec23-4612-83bf-2a4ca7852906)
+2026-08-19 17:16:49,558 INFO Connected to a new endpoint...
+2026-08-19 17:16:49,570 INFO Starting to receive messages from a new connection (session id: 78b773a0-ec23-4612-83bf-2a4ca7852906)
+2026-08-19 17:21:08,859 ERROR on_error invoked (session id: 78b773a0-ec23-4612-83bf-2a4ca7852906, error: ConnectionResetError, message: [Errno 54] Connection reset by peer)
+2026-08-19 17:21:08,865 INFO The connection has been closed (session id: 78b773a0-ec23-4612-83bf-2a4ca7852906)
+2026-08-19 17:21:08,866 INFO Stopped receiving messages from a connection (session id: 78b773a0-ec23-4612-83bf-2a4ca7852906)
+2026-08-19 17:21:18,857 INFO The session seems to be already closed. Reconnecting... (session id: 78b773a0-ec23-4612-83bf-2a4ca7852906)
+2026-08-19 17:21:18,858 INFO Connecting to a new endpoint...
+2026-08-19 17:21:19,653 INFO The connection has been closed (session id: 78b773a0-ec23-4612-83bf-2a4ca7852906)
+2026-08-19 17:21:19,654 INFO A new session has been established (session id: bc019040-e38d-4696-b8ad-44464a34f6dc)
+2026-08-19 17:21:19,654 INFO Connected to a new endpoint...
+2026-08-19 17:21:19,729 INFO Starting to receive messages from a new connection (session id: bc019040-e38d-4696-b8ad-44464a34f6dc)
+2026-08-19 18:42:38,331 INFO The connection seems to be stale. Disconnecting... (session id: bc019040-e38d-4696-b8ad-44464a34f6dc, reason: disconnected for 1065+ seconds)
+2026-08-19 18:42:38,339 ERROR on_error invoked (session id: bc019040-e38d-4696-b8ad-44464a34f6dc, error: ConnectionResetError, message: [Errno 54] Connection reset by peer)
+2026-08-19 18:42:38,349 INFO The connection has been closed (session id: bc019040-e38d-4696-b8ad-44464a34f6dc)
+2026-08-19 18:42:38,350 ERROR Failed to disconnect (session id: bc019040-e38d-4696-b8ad-44464a34f6dc, error: 'NoneType' object has no attribute 'close')
+2026-08-19 18:42:38,350 INFO The session seems to be already closed. Reconnecting... (session id: bc019040-e38d-4696-b8ad-44464a34f6dc)
+2026-08-19 18:42:38,353 INFO Stopped receiving messages from a connection (session id: bc019040-e38d-4696-b8ad-44464a34f6dc)
+2026-08-19 18:42:38,353 INFO Connecting to a new endpoint...
+2026-08-19 18:42:39,084 INFO The connection has been closed (session id: bc019040-e38d-4696-b8ad-44464a34f6dc)
+2026-08-19 18:42:39,084 INFO A new session has been established (session id: 8b63bcf5-7092-4c33-92e6-6855035eb0b3)
+2026-08-19 18:42:39,085 INFO Connected to a new endpoint...
+2026-08-19 18:42:39,107 INFO Starting to receive messages from a new connection (session id: 8b63bcf5-7092-4c33-92e6-6855035eb0b3)
+2026-08-19 18:59:26,212 ERROR on_error invoked (session id: 8b63bcf5-7092-4c33-92e6-6855035eb0b3, error: ConnectionResetError, message: [Errno 54] Connection reset by peer)
+2026-08-19 18:59:26,213 INFO The connection has been closed (session id: 8b63bcf5-7092-4c33-92e6-6855035eb0b3)
+2026-08-19 18:59:26,223 INFO Stopped receiving messages from a connection (session id: 8b63bcf5-7092-4c33-92e6-6855035eb0b3)
+2026-08-19 19:02:37,842 INFO The session seems to be already closed. Reconnecting... (session id: 8b63bcf5-7092-4c33-92e6-6855035eb0b3)
+2026-08-19 19:02:37,844 INFO Connecting to a new endpoint...
+2026-08-19 19:02:38,818 INFO The connection has been closed (session id: 8b63bcf5-7092-4c33-92e6-6855035eb0b3)
+2026-08-19 19:02:38,818 INFO A new session has been established (session id: 4c326567-64f3-4986-adf0-0557a2281b4a)
+2026-08-19 19:02:38,818 INFO Connected to a new endpoint...
+2026-08-19 19:02:38,844 INFO Starting to receive messages from a new connection (session id: 4c326567-64f3-4986-adf0-0557a2281b4a)
+2026-08-19 19:33:00,674 INFO The connection seems to be stale. Disconnecting... (session id: 4c326567-64f3-4986-adf0-0557a2281b4a, reason: disconnected for 1821+ seconds)
+2026-08-19 19:33:01,222 ERROR on_error invoked (session id: 4c326567-64f3-4986-adf0-0557a2281b4a, error: ConnectionResetError, message: [Errno 54] Connection reset by peer)
+2026-08-19 19:33:01,223 INFO The connection has been closed (session id: 4c326567-64f3-4986-adf0-0557a2281b4a)
+2026-08-19 19:33:01,226 INFO The session seems to be already closed. Reconnecting... (session id: 4c326567-64f3-4986-adf0-0557a2281b4a)
+2026-08-19 19:33:01,226 INFO Connecting to a new endpoint...
+2026-08-19 19:33:01,225 INFO Stopped receiving messages from a connection (session id: 4c326567-64f3-4986-adf0-0557a2281b4a)
+2026-08-19 19:33:02,007 INFO The connection has been closed (session id: 4c326567-64f3-4986-adf0-0557a2281b4a)
+2026-08-19 19:33:02,007 INFO A new session has been established (session id: a529cf85-2fc3-40ef-ac6b-fbd99c12a8af)
+2026-08-19 19:33:02,008 INFO Connected to a new endpoint...
+2026-08-19 19:33:02,088 INFO Starting to receive messages from a new connection (session id: a529cf85-2fc3-40ef-ac6b-fbd99c12a8af)
+2026-08-19 19:58:08,591 INFO The connection seems to be stale. Disconnecting... (session id: a529cf85-2fc3-40ef-ac6b-fbd99c12a8af, reason: disconnected for 1506+ seconds)
+2026-08-19 19:58:08,593 ERROR on_error invoked (session id: a529cf85-2fc3-40ef-ac6b-fbd99c12a8af, error: ConnectionResetError, message: [Errno 54] Connection reset by peer)
+2026-08-19 19:58:08,594 INFO The connection has been closed (session id: a529cf85-2fc3-40ef-ac6b-fbd99c12a8af)
+2026-08-19 19:58:08,594 INFO Stopped receiving messages from a connection (session id: a529cf85-2fc3-40ef-ac6b-fbd99c12a8af)
+2026-08-19 19:58:08,594 INFO The session seems to be already closed. Reconnecting... (session id: a529cf85-2fc3-40ef-ac6b-fbd99c12a8af)
+2026-08-19 19:58:08,594 INFO Connecting to a new endpoint...
+2026-08-19 19:58:09,591 INFO The connection has been closed (session id: a529cf85-2fc3-40ef-ac6b-fbd99c12a8af)
+2026-08-19 19:58:09,591 INFO A new session has been established (session id: daaf81f0-8a2e-4ce7-9f8c-0bc6f10a643f)
+2026-08-19 19:58:09,591 INFO Connected to a new endpoint...
+2026-08-19 19:58:09,678 INFO Starting to receive messages from a new connection (session id: daaf81f0-8a2e-4ce7-9f8c-0bc6f10a643f)
+2026-08-19 20:14:33,292 INFO The connection seems to be stale. Disconnecting... (session id: daaf81f0-8a2e-4ce7-9f8c-0bc6f10a643f, reason: disconnected for 983+ seconds)
+2026-08-19 20:14:33,406 ERROR on_error invoked (session id: daaf81f0-8a2e-4ce7-9f8c-0bc6f10a643f, error: ConnectionResetError, message: [Errno 54] Connection reset by peer)
+2026-08-19 20:14:33,407 INFO The connection has been closed (session id: daaf81f0-8a2e-4ce7-9f8c-0bc6f10a643f)
+2026-08-19 20:14:33,407 INFO The session seems to be already closed. Reconnecting... (session id: daaf81f0-8a2e-4ce7-9f8c-0bc6f10a643f)
+2026-08-19 20:14:33,408 INFO Connecting to a new endpoint...
+2026-08-19 20:14:33,407 ERROR Failed to disconnect (session id: daaf81f0-8a2e-4ce7-9f8c-0bc6f10a643f, error: 'NoneType' object has no attribute 'close')
+2026-08-19 20:14:33,420 INFO Stopped receiving messages from a connection (session id: daaf81f0-8a2e-4ce7-9f8c-0bc6f10a643f)
+2026-08-19 20:14:34,571 INFO The connection has been closed (session id: daaf81f0-8a2e-4ce7-9f8c-0bc6f10a643f)
+2026-08-19 20:14:34,571 INFO A new session has been established (session id: e55ed094-9bbc-4eb1-9efc-2cad724a99ab)
+2026-08-19 20:14:34,571 INFO Connected to a new endpoint...
+2026-08-19 20:14:34,582 INFO Starting to receive messages from a new connection (session id: e55ed094-9bbc-4eb1-9efc-2cad724a99ab)
+2026-08-19 20:43:09,921 INFO The connection seems to be stale. Disconnecting... (session id: e55ed094-9bbc-4eb1-9efc-2cad724a99ab, reason: disconnected for 1715+ seconds)
+2026-08-19 20:43:10,007 ERROR on_error invoked (session id: e55ed094-9bbc-4eb1-9efc-2cad724a99ab, error: ConnectionResetError, message: [Errno 54] Connection reset by peer)
+2026-08-19 20:43:10,009 INFO The connection has been closed (session id: e55ed094-9bbc-4eb1-9efc-2cad724a99ab)
+2026-08-19 20:43:10,010 INFO The session seems to be already closed. Reconnecting... (session id: e55ed094-9bbc-4eb1-9efc-2cad724a99ab)
+2026-08-19 20:43:10,010 ERROR Failed to disconnect (session id: e55ed094-9bbc-4eb1-9efc-2cad724a99ab, error: 'NoneType' object has no attribute 'close')
+2026-08-19 20:43:10,010 INFO Connecting to a new endpoint...
+2026-08-19 20:43:10,015 INFO Stopped receiving messages from a connection (session id: e55ed094-9bbc-4eb1-9efc-2cad724a99ab)
+2026-08-19 20:43:11,241 INFO The connection has been closed (session id: e55ed094-9bbc-4eb1-9efc-2cad724a99ab)
+2026-08-19 20:43:11,241 INFO A new session has been established (session id: 7750eaf2-3333-47a9-9139-b4305069a725)
+2026-08-19 20:43:11,242 INFO Connected to a new endpoint...
+2026-08-19 20:43:11,322 INFO Starting to receive messages from a new connection (session id: 7750eaf2-3333-47a9-9139-b4305069a725)
+2026-08-19 20:59:19,777 INFO The connection seems to be stale. Disconnecting... (session id: 7750eaf2-3333-47a9-9139-b4305069a725, reason: disconnected for 968+ seconds)
+2026-08-19 20:59:19,780 ERROR on_error invoked (session id: 7750eaf2-3333-47a9-9139-b4305069a725, error: ConnectionResetError, message: [Errno 54] Connection reset by peer)
+2026-08-19 20:59:19,780 INFO The connection has been closed (session id: 7750eaf2-3333-47a9-9139-b4305069a725)
+2026-08-19 20:59:19,782 INFO Stopped receiving messages from a connection (session id: 7750eaf2-3333-47a9-9139-b4305069a725)
+2026-08-19 20:59:19,782 INFO The session seems to be already closed. Reconnecting... (session id: 7750eaf2-3333-47a9-9139-b4305069a725)
+2026-08-19 20:59:19,782 INFO Connecting to a new endpoint...
+2026-08-19 20:59:20,773 INFO The connection has been closed (session id: 7750eaf2-3333-47a9-9139-b4305069a725)
+2026-08-19 20:59:20,773 INFO A new session has been established (session id: 74ecf7ab-2693-4fb3-8506-b04b0a90dec3)
+2026-08-19 20:59:20,773 INFO Connected to a new endpoint...
+2026-08-19 20:59:20,870 INFO Starting to receive messages from a new connection (session id: 74ecf7ab-2693-4fb3-8506-b04b0a90dec3)
+2026-08-19 21:15:36,841 INFO The connection seems to be stale. Disconnecting... (session id: 74ecf7ab-2693-4fb3-8506-b04b0a90dec3, reason: disconnected for 976+ seconds)
+2026-08-19 21:15:36,843 ERROR on_error invoked (session id: 74ecf7ab-2693-4fb3-8506-b04b0a90dec3, error: ConnectionResetError, message: [Errno 54] Connection reset by peer)
+2026-08-19 21:15:36,844 INFO The connection has been closed (session id: 74ecf7ab-2693-4fb3-8506-b04b0a90dec3)
+2026-08-19 21:15:36,847 INFO Stopped receiving messages from a connection (session id: 74ecf7ab-2693-4fb3-8506-b04b0a90dec3)
+2026-08-19 21:15:36,847 INFO The session seems to be already closed. Reconnecting... (session id: 74ecf7ab-2693-4fb3-8506-b04b0a90dec3)
+2026-08-19 21:15:36,847 INFO Connecting to a new endpoint...
+2026-08-19 21:31:23,290 ERROR Failed to establish a connection (session id: b4029eeb-8c54-4625-9211-5f03a4a480d2, error: The read operation timed out)
+2026-08-19 21:31:23,291 ERROR on_error invoked (session id: 74ecf7ab-2693-4fb3-8506-b04b0a90dec3, error: timeout, message: The read operation timed out)
+2026-08-19 21:31:23,291 INFO The connection has been closed (session id: b4029eeb-8c54-4625-9211-5f03a4a480d2)
+2026-08-19 21:31:23,302 INFO The connection has been closed (session id: 74ecf7ab-2693-4fb3-8506-b04b0a90dec3)
+2026-08-19 21:31:23,302 INFO A new session has been established (session id: b4029eeb-8c54-4625-9211-5f03a4a480d2)
+2026-08-19 21:31:23,302 INFO Connected to a new endpoint...
+2026-08-19 21:59:21,286 INFO The session seems to be already closed. Reconnecting... (session id: b4029eeb-8c54-4625-9211-5f03a4a480d2)
+2026-08-19 21:59:21,288 INFO Connecting to a new endpoint...
+2026-08-19 21:59:22,332 INFO The connection has been closed (session id: b4029eeb-8c54-4625-9211-5f03a4a480d2)
+2026-08-19 21:59:22,332 INFO A new session has been established (session id: e7cf2353-9375-4dae-af88-d56c147323fe)
+2026-08-19 21:59:22,332 INFO Connected to a new endpoint...
+2026-08-19 21:59:22,377 INFO Starting to receive messages from a new connection (session id: e7cf2353-9375-4dae-af88-d56c147323fe)
+2026-08-19 22:16:27,594 INFO The connection seems to be stale. Disconnecting... (session id: e7cf2353-9375-4dae-af88-d56c147323fe, reason: disconnected for 1025+ seconds)
+2026-08-19 22:16:27,601 ERROR on_error invoked (session id: e7cf2353-9375-4dae-af88-d56c147323fe, error: ConnectionResetError, message: [Errno 54] Connection reset by peer)
+2026-08-19 22:16:27,601 INFO The connection has been closed (session id: e7cf2353-9375-4dae-af88-d56c147323fe)
+2026-08-19 22:16:27,602 INFO Stopped receiving messages from a connection (session id: e7cf2353-9375-4dae-af88-d56c147323fe)
+2026-08-19 22:16:27,602 INFO The session seems to be already closed. Reconnecting... (session id: e7cf2353-9375-4dae-af88-d56c147323fe)
+2026-08-19 22:16:27,602 INFO Connecting to a new endpoint...
+2026-08-19 22:16:28,472 INFO The connection has been closed (session id: e7cf2353-9375-4dae-af88-d56c147323fe)
+2026-08-19 22:16:28,472 INFO A new session has been established (session id: cc021658-5468-4780-8a46-d3619f41251a)
+2026-08-19 22:16:28,472 INFO Connected to a new endpoint...
+2026-08-19 22:16:28,560 INFO Starting to receive messages from a new connection (session id: cc021658-5468-4780-8a46-d3619f41251a)
+2026-08-19 22:29:19,004 INFO The connection seems to be stale. Disconnecting... (session id: cc021658-5468-4780-8a46-d3619f41251a, reason: disconnected for 770+ seconds)
+2026-08-19 22:29:19,084 ERROR on_error invoked (session id: cc021658-5468-4780-8a46-d3619f41251a, error: ConnectionResetError, message: [Errno 54] Connection reset by peer)
+2026-08-19 22:29:19,330 INFO The connection has been closed (session id: cc021658-5468-4780-8a46-d3619f41251a)
+2026-08-19 22:29:19,333 ERROR Failed to disconnect (session id: cc021658-5468-4780-8a46-d3619f41251a, error: 'NoneType' object has no attribute 'close')
+2026-08-19 22:29:19,333 INFO The session seems to be already closed. Reconnecting... (session id: cc021658-5468-4780-8a46-d3619f41251a)
+2026-08-19 22:29:19,341 INFO Stopped receiving messages from a connection (session id: cc021658-5468-4780-8a46-d3619f41251a)
+2026-08-19 22:29:19,341 INFO Connecting to a new endpoint...
+2026-08-19 22:29:20,651 INFO The connection has been closed (session id: cc021658-5468-4780-8a46-d3619f41251a)
+2026-08-19 22:29:21,257 INFO A new session has been established (session id: d8b5ac83-73e8-4f39-a69a-774352710767)
+2026-08-19 22:29:21,263 INFO Connected to a new endpoint...
+2026-08-19 22:29:21,320 INFO Starting to receive messages from a new connection (session id: d8b5ac83-73e8-4f39-a69a-774352710767)
+2026-08-19 23:43:09,132 INFO The connection seems to be stale. Disconnecting... (session id: d8b5ac83-73e8-4f39-a69a-774352710767, reason: disconnected for 224+ seconds)
+2026-08-19 23:43:09,262 ERROR on_error invoked (session id: d8b5ac83-73e8-4f39-a69a-774352710767, error: ConnectionResetError, message: [Errno 54] Connection reset by peer)
+2026-08-19 23:43:09,274 INFO The connection has been closed (session id: d8b5ac83-73e8-4f39-a69a-774352710767)
+2026-08-19 23:43:09,274 ERROR Failed to disconnect (session id: d8b5ac83-73e8-4f39-a69a-774352710767, error: 'NoneType' object has no attribute 'close')
+2026-08-19 23:43:09,274 INFO The session seems to be already closed. Reconnecting... (session id: d8b5ac83-73e8-4f39-a69a-774352710767)
+2026-08-19 23:43:09,279 INFO Stopped receiving messages from a connection (session id: d8b5ac83-73e8-4f39-a69a-774352710767)
+2026-08-19 23:43:09,279 INFO Connecting to a new endpoint...
+2026-08-19 23:43:10,350 INFO The connection has been closed (session id: d8b5ac83-73e8-4f39-a69a-774352710767)
+2026-08-19 23:43:10,350 INFO A new session has been established (session id: 53211338-df75-4410-9893-c0fb136a29eb)
+2026-08-19 23:43:10,350 INFO Connected to a new endpoint...
+2026-08-19 23:43:10,360 INFO Starting to receive messages from a new connection (session id: 53211338-df75-4410-9893-c0fb136a29eb)
+2026-08-20 00:00:21,823 INFO The connection seems to be stale. Disconnecting... (session id: 53211338-df75-4410-9893-c0fb136a29eb, reason: disconnected for 1031+ seconds)
+2026-08-20 00:00:22,075 ERROR on_error invoked (session id: 53211338-df75-4410-9893-c0fb136a29eb, error: ConnectionResetError, message: [Errno 54] Connection reset by peer)
+2026-08-20 00:00:22,075 INFO The connection has been closed (session id: 53211338-df75-4410-9893-c0fb136a29eb)
+2026-08-20 00:00:22,076 INFO Stopped receiving messages from a connection (session id: 53211338-df75-4410-9893-c0fb136a29eb)
+2026-08-20 00:00:22,076 INFO The session seems to be already closed. Reconnecting... (session id: 53211338-df75-4410-9893-c0fb136a29eb)
+2026-08-20 00:00:22,076 INFO Connecting to a new endpoint...
+2026-08-20 00:00:22,777 INFO The connection has been closed (session id: 53211338-df75-4410-9893-c0fb136a29eb)
+2026-08-20 00:00:22,777 INFO A new session has been established (session id: dcbf8256-07b5-4fc8-8846-141f7da29e9e)
+2026-08-20 00:00:22,778 INFO Connected to a new endpoint...
+2026-08-20 00:00:22,843 INFO Starting to receive messages from a new connection (session id: dcbf8256-07b5-4fc8-8846-141f7da29e9e)
+2026-08-20 00:16:21,421 INFO The connection seems to be stale. Disconnecting... (session id: dcbf8256-07b5-4fc8-8846-141f7da29e9e, reason: disconnected for 958+ seconds)
+2026-08-20 00:16:21,424 ERROR on_error invoked (session id: dcbf8256-07b5-4fc8-8846-141f7da29e9e, error: ConnectionResetError, message: [Errno 54] Connection reset by peer)
+2026-08-20 00:16:21,425 INFO The connection has been closed (session id: dcbf8256-07b5-4fc8-8846-141f7da29e9e)
+2026-08-20 00:16:21,428 INFO Stopped receiving messages from a connection (session id: dcbf8256-07b5-4fc8-8846-141f7da29e9e)
+2026-08-20 00:16:21,428 INFO The session seems to be already closed. Reconnecting... (session id: dcbf8256-07b5-4fc8-8846-141f7da29e9e)
+2026-08-20 00:16:21,428 INFO Connecting to a new endpoint...
+2026-08-20 00:16:22,144 INFO The connection has been closed (session id: dcbf8256-07b5-4fc8-8846-141f7da29e9e)
+2026-08-20 00:16:22,144 INFO A new session has been established (session id: eb1660fd-581d-469b-ae52-26e33019a5e3)
+2026-08-20 00:16:22,144 INFO Connected to a new endpoint...
+2026-08-20 00:16:22,178 INFO Starting to receive messages from a new connection (session id: eb1660fd-581d-469b-ae52-26e33019a5e3)
+2026-08-20 00:32:00,138 ERROR on_error invoked (session id: eb1660fd-581d-469b-ae52-26e33019a5e3, error: ConnectionResetError, message: [Errno 54] Connection reset by peer)
+2026-08-20 00:32:00,138 INFO The connection has been closed (session id: eb1660fd-581d-469b-ae52-26e33019a5e3)
+2026-08-20 00:32:00,141 INFO Stopped receiving messages from a connection (session id: eb1660fd-581d-469b-ae52-26e33019a5e3)
+2026-08-20 00:44:08,475 INFO The session seems to be already closed. Reconnecting... (session id: eb1660fd-581d-469b-ae52-26e33019a5e3)
+2026-08-20 00:44:08,476 INFO Connecting to a new endpoint...
+2026-08-20 00:44:09,313 INFO The connection has been closed (session id: eb1660fd-581d-469b-ae52-26e33019a5e3)
+2026-08-20 00:44:09,313 INFO A new session has been established (session id: 7a1144ea-e2b7-4295-9d0a-7e0a5fc4c117)
+2026-08-20 00:44:09,313 INFO Connected to a new endpoint...
+2026-08-20 00:44:09,344 INFO Starting to receive messages from a new connection (session id: 7a1144ea-e2b7-4295-9d0a-7e0a5fc4c117)
+2026-08-20 01:00:53,452 INFO The connection seems to be stale. Disconnecting... (session id: 7a1144ea-e2b7-4295-9d0a-7e0a5fc4c117, reason: disconnected for 1004+ seconds)
+2026-08-20 01:00:53,508 ERROR on_error invoked (session id: 7a1144ea-e2b7-4295-9d0a-7e0a5fc4c117, error: ConnectionResetError, message: [Errno 54] Connection reset by peer)
+2026-08-20 01:00:53,508 INFO The connection has been closed (session id: 7a1144ea-e2b7-4295-9d0a-7e0a5fc4c117)
+2026-08-20 01:00:53,511 INFO Stopped receiving messages from a connection (session id: 7a1144ea-e2b7-4295-9d0a-7e0a5fc4c117)
+2026-08-20 01:00:53,511 INFO The session seems to be already closed. Reconnecting... (session id: 7a1144ea-e2b7-4295-9d0a-7e0a5fc4c117)
+2026-08-20 01:00:53,511 INFO Connecting to a new endpoint...
+2026-08-20 01:00:54,595 INFO The connection has been closed (session id: 7a1144ea-e2b7-4295-9d0a-7e0a5fc4c117)
+2026-08-20 01:00:54,595 INFO A new session has been established (session id: 447be6b6-dc67-4e9a-a639-96bce9fb1b00)
+2026-08-20 01:00:54,596 INFO Connected to a new endpoint...
+2026-08-20 01:00:54,686 INFO Starting to receive messages from a new connection (session id: 447be6b6-dc67-4e9a-a639-96bce9fb1b00)
+2026-08-20 01:09:13,790 INFO The connection seems to be stale. Disconnecting... (session id: 447be6b6-dc67-4e9a-a639-96bce9fb1b00, reason: disconnected for 499+ seconds)
+2026-08-20 01:09:13,793 ERROR on_error invoked (session id: 447be6b6-dc67-4e9a-a639-96bce9fb1b00, error: ConnectionResetError, message: [Errno 54] Connection reset by peer)
+2026-08-20 01:09:13,794 INFO The connection has been closed (session id: 447be6b6-dc67-4e9a-a639-96bce9fb1b00)
+2026-08-20 01:09:13,794 ERROR Failed to disconnect (session id: 447be6b6-dc67-4e9a-a639-96bce9fb1b00, error: 'NoneType' object has no attribute 'close')
+2026-08-20 01:09:13,794 INFO The session seems to be already closed. Reconnecting... (session id: 447be6b6-dc67-4e9a-a639-96bce9fb1b00)
+2026-08-20 01:09:13,796 INFO Stopped receiving messages from a connection (session id: 447be6b6-dc67-4e9a-a639-96bce9fb1b00)
+2026-08-20 01:09:13,796 INFO Connecting to a new endpoint...
+2026-08-20 01:09:14,500 INFO The connection has been closed (session id: 447be6b6-dc67-4e9a-a639-96bce9fb1b00)
+2026-08-20 01:09:14,500 INFO A new session has been established (session id: 1ac6e1ef-4d50-4dc3-8f16-8c91c4951066)
+2026-08-20 01:09:14,501 INFO Connected to a new endpoint...
+2026-08-20 01:09:14,539 INFO Starting to receive messages from a new connection (session id: 1ac6e1ef-4d50-4dc3-8f16-8c91c4951066)
+2026-08-20 01:11:05,577 ERROR Failed to check the state of sock (session id: 1ac6e1ef-4d50-4dc3-8f16-8c91c4951066, error: BrokenPipeError, message: [Errno 32] Broken pipe)
+2026-08-20 01:11:15,587 ERROR Failed to check the state of sock (session id: 1ac6e1ef-4d50-4dc3-8f16-8c91c4951066, error: BrokenPipeError, message: [Errno 32] Broken pipe)
+2026-08-20 01:12:05,460 ERROR Failed to check the state of sock (session id: 1ac6e1ef-4d50-4dc3-8f16-8c91c4951066, error: BrokenPipeError, message: [Errno 32] Broken pipe)
+2026-08-20 01:12:58,470 ERROR Failed to check the state of sock (session id: 1ac6e1ef-4d50-4dc3-8f16-8c91c4951066, error: BrokenPipeError, message: [Errno 32] Broken pipe)
+2026-08-20 01:13:56,014 ERROR Failed to check the state of sock (session id: 1ac6e1ef-4d50-4dc3-8f16-8c91c4951066, error: BrokenPipeError, message: [Errno 32] Broken pipe)
+2026-08-20 01:13:56,015 INFO The connection has been closed (session id: 1ac6e1ef-4d50-4dc3-8f16-8c91c4951066)
+2026-08-20 01:13:56,016 INFO The session seems to be already closed. Reconnecting... (session id: 1ac6e1ef-4d50-4dc3-8f16-8c91c4951066)
+2026-08-20 01:13:56,016 INFO Connecting to a new endpoint...
+2026-08-20 01:14:51,066 INFO The connection has been closed (session id: 1ac6e1ef-4d50-4dc3-8f16-8c91c4951066)
+2026-08-20 01:14:51,067 INFO A new session has been established (session id: 7e7e43eb-16c2-4318-83c8-b946379f471c)
+2026-08-20 01:14:51,067 INFO Connected to a new endpoint...
+2026-08-20 01:14:51,076 INFO Stopped receiving messages from a connection (session id: 1ac6e1ef-4d50-4dc3-8f16-8c91c4951066)
+2026-08-20 01:14:51,185 INFO Starting to receive messages from a new connection (session id: 7e7e43eb-16c2-4318-83c8-b946379f471c)
+2026-08-20 01:15:43,228 INFO The connection seems to be stale. Disconnecting... (session id: 7e7e43eb-16c2-4318-83c8-b946379f471c, reason: disconnected for 52+ seconds)
+2026-08-20 01:15:43,261 ERROR on_error invoked (session id: 7e7e43eb-16c2-4318-83c8-b946379f471c, error: ConnectionResetError, message: [Errno 54] Connection reset by peer)
+2026-08-20 01:15:43,262 INFO The connection has been closed (session id: 7e7e43eb-16c2-4318-83c8-b946379f471c)
+2026-08-20 01:15:43,262 ERROR Failed to disconnect (session id: 7e7e43eb-16c2-4318-83c8-b946379f471c, error: 'NoneType' object has no attribute 'close')
+2026-08-20 01:15:43,262 INFO The session seems to be already closed. Reconnecting... (session id: 7e7e43eb-16c2-4318-83c8-b946379f471c)
+2026-08-20 01:15:43,264 INFO Stopped receiving messages from a connection (session id: 7e7e43eb-16c2-4318-83c8-b946379f471c)
+2026-08-20 01:15:43,264 INFO Connecting to a new endpoint...
+2026-08-20 01:15:43,951 INFO The connection has been closed (session id: 7e7e43eb-16c2-4318-83c8-b946379f471c)
+2026-08-20 01:15:43,951 INFO A new session has been established (session id: 66fa9178-b883-4f9c-8205-7f199a6bf0b3)
+2026-08-20 01:15:43,951 INFO Connected to a new endpoint...
+2026-08-20 01:15:44,005 INFO Starting to receive messages from a new connection (session id: 66fa9178-b883-4f9c-8205-7f199a6bf0b3)
+2026-08-20 01:16:37,757 INFO The connection seems to be stale. Disconnecting... (session id: 66fa9178-b883-4f9c-8205-7f199a6bf0b3, reason: disconnected for 53+ seconds)
+2026-08-20 01:16:37,858 ERROR on_error invoked (session id: 66fa9178-b883-4f9c-8205-7f199a6bf0b3, error: ConnectionResetError, message: [Errno 54] Connection reset by peer)
+2026-08-20 01:16:37,858 INFO The connection has been closed (session id: 66fa9178-b883-4f9c-8205-7f199a6bf0b3)
+2026-08-20 01:16:37,860 INFO Stopped receiving messages from a connection (session id: 66fa9178-b883-4f9c-8205-7f199a6bf0b3)
+2026-08-20 01:16:37,860 INFO The session seems to be already closed. Reconnecting... (session id: 66fa9178-b883-4f9c-8205-7f199a6bf0b3)
+2026-08-20 01:16:37,861 INFO Connecting to a new endpoint...
+2026-08-20 01:16:38,798 INFO The connection has been closed (session id: 66fa9178-b883-4f9c-8205-7f199a6bf0b3)
+2026-08-20 01:16:38,799 INFO A new session has been established (session id: 4d7a63e4-3acd-4cd7-abd3-ca80659ba102)
+2026-08-20 01:16:38,799 INFO Connected to a new endpoint...
+2026-08-20 01:16:38,809 INFO Starting to receive messages from a new connection (session id: 4d7a63e4-3acd-4cd7-abd3-ca80659ba102)
+2026-08-20 01:17:36,472 INFO The connection seems to be stale. Disconnecting... (session id: 4d7a63e4-3acd-4cd7-abd3-ca80659ba102, reason: disconnected for 57+ seconds)
+2026-08-20 01:17:36,479 ERROR on_error invoked (session id: 4d7a63e4-3acd-4cd7-abd3-ca80659ba102, error: ConnectionResetError, message: [Errno 54] Connection reset by peer)
+2026-08-20 01:17:36,480 INFO The connection has been closed (session id: 4d7a63e4-3acd-4cd7-abd3-ca80659ba102)
+2026-08-20 01:17:36,480 ERROR Failed to disconnect (session id: 4d7a63e4-3acd-4cd7-abd3-ca80659ba102, error: 'NoneType' object has no attribute 'close')
+2026-08-20 01:17:36,480 INFO The session seems to be already closed. Reconnecting... (session id: 4d7a63e4-3acd-4cd7-abd3-ca80659ba102)
+2026-08-20 01:17:36,482 INFO Stopped receiving messages from a connection (session id: 4d7a63e4-3acd-4cd7-abd3-ca80659ba102)
+2026-08-20 01:17:36,482 INFO Connecting to a new endpoint...
+2026-08-20 01:18:27,368 ERROR Failed to establish a connection (session id: f7817075-4ccf-4c53-a349-ba4d8cf21c9e, error: _ssl.c:1112: The handshake operation timed out)
+2026-08-20 01:18:27,368 ERROR on_error invoked (session id: 4d7a63e4-3acd-4cd7-abd3-ca80659ba102, error: timeout, message: _ssl.c:1112: The handshake operation timed out)
+2026-08-20 01:18:27,368 INFO The connection has been closed (session id: f7817075-4ccf-4c53-a349-ba4d8cf21c9e)
+2026-08-20 01:18:27,371 INFO The connection has been closed (session id: 4d7a63e4-3acd-4cd7-abd3-ca80659ba102)
+2026-08-20 01:18:27,371 INFO A new session has been established (session id: f7817075-4ccf-4c53-a349-ba4d8cf21c9e)
+2026-08-20 01:18:27,371 INFO Connected to a new endpoint...
+2026-08-20 01:19:24,987 INFO The session seems to be already closed. Reconnecting... (session id: f7817075-4ccf-4c53-a349-ba4d8cf21c9e)
+2026-08-20 01:19:24,989 INFO Connecting to a new endpoint...
+2026-08-20 01:19:25,694 INFO The connection has been closed (session id: f7817075-4ccf-4c53-a349-ba4d8cf21c9e)
+2026-08-20 01:19:25,694 INFO A new session has been established (session id: 83b7b0a1-516f-48ca-9e5f-8993fe912f0e)
+2026-08-20 01:19:25,694 INFO Connected to a new endpoint...
+2026-08-20 01:19:25,802 INFO Starting to receive messages from a new connection (session id: 83b7b0a1-516f-48ca-9e5f-8993fe912f0e)
+2026-08-20 01:21:10,825 ERROR Failed to check the state of sock (session id: 83b7b0a1-516f-48ca-9e5f-8993fe912f0e, error: BrokenPipeError, message: [Errno 32] Broken pipe)
+2026-08-20 01:22:06,689 ERROR Failed to check the state of sock (session id: 83b7b0a1-516f-48ca-9e5f-8993fe912f0e, error: SSLError, message: [SSL: BAD_WRITE_RETRY] bad write retry (_ssl.c:2483))
+2026-08-20 01:23:04,303 ERROR Failed to check the state of sock (session id: 83b7b0a1-516f-48ca-9e5f-8993fe912f0e, error: SSLError, message: [SSL: BAD_WRITE_RETRY] bad write retry (_ssl.c:2483))
+2026-08-20 01:24:01,861 ERROR Failed to check the state of sock (session id: 83b7b0a1-516f-48ca-9e5f-8993fe912f0e, error: BrokenPipeError, message: [Errno 32] Broken pipe)
+2026-08-20 01:25:47,487 ERROR Failed to check the state of sock (session id: 83b7b0a1-516f-48ca-9e5f-8993fe912f0e, error: BrokenPipeError, message: [Errno 32] Broken pipe)
+2026-08-20 01:25:47,490 INFO The connection has been closed (session id: 83b7b0a1-516f-48ca-9e5f-8993fe912f0e)
+2026-08-20 01:25:47,490 INFO The session seems to be already closed. Reconnecting... (session id: 83b7b0a1-516f-48ca-9e5f-8993fe912f0e)
+2026-08-20 01:25:47,491 INFO Connecting to a new endpoint...
+2026-08-20 01:25:48,491 INFO The connection has been closed (session id: 83b7b0a1-516f-48ca-9e5f-8993fe912f0e)
+2026-08-20 01:25:48,492 INFO A new session has been established (session id: cb83f45c-d2db-4225-8608-114b1fee6fcd)
+2026-08-20 01:25:48,492 INFO Connected to a new endpoint...
+2026-08-20 01:25:48,524 INFO Stopped receiving messages from a connection (session id: 83b7b0a1-516f-48ca-9e5f-8993fe912f0e)
+2026-08-20 01:25:48,635 INFO Starting to receive messages from a new connection (session id: cb83f45c-d2db-4225-8608-114b1fee6fcd)
+2026-08-20 01:26:46,132 INFO The connection seems to be stale. Disconnecting... (session id: cb83f45c-d2db-4225-8608-114b1fee6fcd, reason: disconnected for 57+ seconds)
+2026-08-20 01:26:46,140 ERROR on_error invoked (session id: cb83f45c-d2db-4225-8608-114b1fee6fcd, error: ConnectionResetError, message: [Errno 54] Connection reset by peer)
+2026-08-20 01:26:46,140 INFO The connection has been closed (session id: cb83f45c-d2db-4225-8608-114b1fee6fcd)
+2026-08-20 01:26:46,140 ERROR Failed to disconnect (session id: cb83f45c-d2db-4225-8608-114b1fee6fcd, error: 'NoneType' object has no attribute 'close')
+2026-08-20 01:26:46,140 INFO The session seems to be already closed. Reconnecting... (session id: cb83f45c-d2db-4225-8608-114b1fee6fcd)
+2026-08-20 01:26:46,142 INFO Stopped receiving messages from a connection (session id: cb83f45c-d2db-4225-8608-114b1fee6fcd)
+2026-08-20 01:26:46,142 INFO Connecting to a new endpoint...
+2026-08-20 01:26:46,834 INFO The connection has been closed (session id: cb83f45c-d2db-4225-8608-114b1fee6fcd)
+2026-08-20 01:26:46,834 INFO A new session has been established (session id: 1d68b9e4-2ab1-42e4-8a8a-575e5555daa9)
+2026-08-20 01:26:46,834 INFO Connected to a new endpoint...
+2026-08-20 01:26:46,891 INFO Starting to receive messages from a new connection (session id: 1d68b9e4-2ab1-42e4-8a8a-575e5555daa9)
+2026-08-20 01:28:31,969 ERROR Failed to check the state of sock (session id: 1d68b9e4-2ab1-42e4-8a8a-575e5555daa9, error: BrokenPipeError, message: [Errno 32] Broken pipe)
+2026-08-20 01:29:29,592 ERROR Failed to check the state of sock (session id: 1d68b9e4-2ab1-42e4-8a8a-575e5555daa9, error: BrokenPipeError, message: [Errno 32] Broken pipe)
+2026-08-20 01:30:27,173 ERROR Failed to check the state of sock (session id: 1d68b9e4-2ab1-42e4-8a8a-575e5555daa9, error: BrokenPipeError, message: [Errno 32] Broken pipe)
+2026-08-20 01:30:40,659 ERROR Failed to check the state of sock (session id: 1d68b9e4-2ab1-42e4-8a8a-575e5555daa9, error: BrokenPipeError, message: [Errno 32] Broken pipe)
+2026-08-20 01:31:19,992 ERROR Failed to check the state of sock (session id: 1d68b9e4-2ab1-42e4-8a8a-575e5555daa9, error: BrokenPipeError, message: [Errno 32] Broken pipe)
+2026-08-20 01:31:19,993 INFO The connection has been closed (session id: 1d68b9e4-2ab1-42e4-8a8a-575e5555daa9)
+2026-08-20 01:31:19,993 INFO The session seems to be already closed. Reconnecting... (session id: 1d68b9e4-2ab1-42e4-8a8a-575e5555daa9)
+2026-08-20 01:31:19,993 INFO Connecting to a new endpoint...
+2026-08-20 01:31:20,781 INFO The connection has been closed (session id: 1d68b9e4-2ab1-42e4-8a8a-575e5555daa9)
+2026-08-20 01:31:20,782 INFO A new session has been established (session id: 4cf2edc4-72a7-4f8f-882d-e19eb9d54d1c)
+2026-08-20 01:31:20,782 INFO Connected to a new endpoint...
+2026-08-20 01:31:20,807 INFO Stopped receiving messages from a connection (session id: 1d68b9e4-2ab1-42e4-8a8a-575e5555daa9)
+2026-08-20 01:31:20,915 INFO Starting to receive messages from a new connection (session id: 4cf2edc4-72a7-4f8f-882d-e19eb9d54d1c)
+2026-08-20 01:33:05,972 ERROR Failed to check the state of sock (session id: 4cf2edc4-72a7-4f8f-882d-e19eb9d54d1c, error: BrokenPipeError, message: [Errno 32] Broken pipe)
+2026-08-20 01:34:03,558 ERROR Failed to check the state of sock (session id: 4cf2edc4-72a7-4f8f-882d-e19eb9d54d1c, error: BrokenPipeError, message: [Errno 32] Broken pipe)
+2026-08-20 01:35:01,164 ERROR Failed to check the state of sock (session id: 4cf2edc4-72a7-4f8f-882d-e19eb9d54d1c, error: BrokenPipeError, message: [Errno 32] Broken pipe)
+2026-08-20 01:36:46,315 ERROR Failed to check the state of sock (session id: 4cf2edc4-72a7-4f8f-882d-e19eb9d54d1c, error: SSLError, message: [SSL: BAD_WRITE_RETRY] bad write retry (_ssl.c:2483))
+2026-08-20 01:37:43,877 ERROR Failed to check the state of sock (session id: 4cf2edc4-72a7-4f8f-882d-e19eb9d54d1c, error: BrokenPipeError, message: [Errno 32] Broken pipe)
+2026-08-20 01:37:43,878 INFO The connection has been closed (session id: 4cf2edc4-72a7-4f8f-882d-e19eb9d54d1c)
+2026-08-20 01:37:43,878 INFO The session seems to be already closed. Reconnecting... (session id: 4cf2edc4-72a7-4f8f-882d-e19eb9d54d1c)
+2026-08-20 01:37:43,878 INFO Connecting to a new endpoint...
+2026-08-20 01:37:44,824 INFO The connection has been closed (session id: 4cf2edc4-72a7-4f8f-882d-e19eb9d54d1c)
+2026-08-20 01:37:44,825 INFO A new session has been established (session id: cfe6336f-b661-44c5-8d40-068663b4aa9a)
+2026-08-20 01:37:44,825 INFO Connected to a new endpoint...
+2026-08-20 01:37:44,913 INFO Stopped receiving messages from a connection (session id: 4cf2edc4-72a7-4f8f-882d-e19eb9d54d1c)
+2026-08-20 01:37:45,019 INFO Starting to receive messages from a new connection (session id: cfe6336f-b661-44c5-8d40-068663b4aa9a)
+2026-08-20 01:38:42,447 INFO The connection seems to be stale. Disconnecting... (session id: cfe6336f-b661-44c5-8d40-068663b4aa9a, reason: disconnected for 57+ seconds)
+2026-08-20 01:38:42,453 ERROR on_error invoked (session id: cfe6336f-b661-44c5-8d40-068663b4aa9a, error: ConnectionResetError, message: [Errno 54] Connection reset by peer)
+2026-08-20 01:38:42,453 INFO The connection has been closed (session id: cfe6336f-b661-44c5-8d40-068663b4aa9a)
+2026-08-20 01:38:42,455 INFO Stopped receiving messages from a connection (session id: cfe6336f-b661-44c5-8d40-068663b4aa9a)
+2026-08-20 01:38:42,455 INFO The session seems to be already closed. Reconnecting... (session id: cfe6336f-b661-44c5-8d40-068663b4aa9a)
+2026-08-20 01:38:42,456 INFO Connecting to a new endpoint...
+2026-08-20 01:42:22,958 ERROR Failed to send a request to Slack API server: The read operation timed out
+2026-08-20 01:42:22,961 ERROR Failed to check the current session or reconnect to the server (session id: cfe6336f-b661-44c5-8d40-068663b4aa9a, error: timeout, message: The read operation timed out)
+2026-08-20 01:44:08,010 INFO The session seems to be already closed. Reconnecting... (session id: cfe6336f-b661-44c5-8d40-068663b4aa9a)
+2026-08-20 01:44:08,011 INFO Connecting to a new endpoint...
+2026-08-20 01:44:09,189 INFO The connection has been closed (session id: cfe6336f-b661-44c5-8d40-068663b4aa9a)
+2026-08-20 01:44:09,189 INFO A new session has been established (session id: 012ced5b-703c-44e7-a9c3-6e03c3d8fb78)
+2026-08-20 01:44:09,189 INFO Connected to a new endpoint...
+2026-08-20 01:44:09,255 INFO Starting to receive messages from a new connection (session id: 012ced5b-703c-44e7-a9c3-6e03c3d8fb78)
+2026-08-20 01:45:06,772 ERROR Failed to check the state of sock (session id: 012ced5b-703c-44e7-a9c3-6e03c3d8fb78, error: BrokenPipeError, message: [Errno 32] Broken pipe)
+2026-08-20 01:46:51,943 ERROR Failed to check the state of sock (session id: 012ced5b-703c-44e7-a9c3-6e03c3d8fb78, error: BrokenPipeError, message: [Errno 32] Broken pipe)
+2026-08-20 01:47:49,584 ERROR Failed to check the state of sock (session id: 012ced5b-703c-44e7-a9c3-6e03c3d8fb78, error: BrokenPipeError, message: [Errno 32] Broken pipe)
+2026-08-20 01:48:47,186 ERROR Failed to check the state of sock (session id: 012ced5b-703c-44e7-a9c3-6e03c3d8fb78, error: BrokenPipeError, message: [Errno 32] Broken pipe)
+2026-08-20 01:50:32,340 ERROR Failed to check the state of sock (session id: 012ced5b-703c-44e7-a9c3-6e03c3d8fb78, error: BrokenPipeError, message: [Errno 32] Broken pipe)
+2026-08-20 01:50:32,341 INFO The connection has been closed (session id: 012ced5b-703c-44e7-a9c3-6e03c3d8fb78)
+2026-08-20 01:50:32,342 INFO The session seems to be already closed. Reconnecting... (session id: 012ced5b-703c-44e7-a9c3-6e03c3d8fb78)
+2026-08-20 01:50:32,342 INFO Connecting to a new endpoint...
+2026-08-20 01:50:33,600 INFO The connection has been closed (session id: 012ced5b-703c-44e7-a9c3-6e03c3d8fb78)
+2026-08-20 01:50:33,601 INFO A new session has been established (session id: 4233605c-23a1-4e50-9a1c-c2eeceaf05d1)
+2026-08-20 01:50:33,601 INFO Connected to a new endpoint...
+2026-08-20 01:50:33,790 INFO Stopped receiving messages from a connection (session id: 012ced5b-703c-44e7-a9c3-6e03c3d8fb78)
+2026-08-20 01:50:33,901 INFO Starting to receive messages from a new connection (session id: 4233605c-23a1-4e50-9a1c-c2eeceaf05d1)
+2026-08-20 01:51:31,725 INFO The connection seems to be stale. Disconnecting... (session id: 4233605c-23a1-4e50-9a1c-c2eeceaf05d1, reason: disconnected for 58+ seconds)
+2026-08-20 01:51:31,732 ERROR on_error invoked (session id: 4233605c-23a1-4e50-9a1c-c2eeceaf05d1, error: ConnectionResetError, message: [Errno 54] Connection reset by peer)
+2026-08-20 01:51:31,733 INFO The connection has been closed (session id: 4233605c-23a1-4e50-9a1c-c2eeceaf05d1)
+2026-08-20 01:51:31,734 INFO Stopped receiving messages from a connection (session id: 4233605c-23a1-4e50-9a1c-c2eeceaf05d1)
+2026-08-20 01:51:31,734 INFO The session seems to be already closed. Reconnecting... (session id: 4233605c-23a1-4e50-9a1c-c2eeceaf05d1)
+2026-08-20 01:51:31,734 INFO Connecting to a new endpoint...
+2026-08-20 01:51:32,458 INFO The connection has been closed (session id: 4233605c-23a1-4e50-9a1c-c2eeceaf05d1)
+2026-08-20 01:51:32,459 INFO A new session has been established (session id: 44c62ff8-c51d-4bdf-a4f8-eb42a40b7d00)
+2026-08-20 01:51:32,459 INFO Connected to a new endpoint...
+2026-08-20 01:51:32,468 INFO Starting to receive messages from a new connection (session id: 44c62ff8-c51d-4bdf-a4f8-eb42a40b7d00)
+2026-08-20 01:53:17,691 ERROR Failed to check the state of sock (session id: 44c62ff8-c51d-4bdf-a4f8-eb42a40b7d00, error: BrokenPipeError, message: [Errno 32] Broken pipe)
+2026-08-20 01:54:15,280 ERROR Failed to check the state of sock (session id: 44c62ff8-c51d-4bdf-a4f8-eb42a40b7d00, error: SSLError, message: [SSL: BAD_WRITE_RETRY] bad write retry (_ssl.c:2483))
+2026-08-20 01:55:12,901 ERROR Failed to check the state of sock (session id: 44c62ff8-c51d-4bdf-a4f8-eb42a40b7d00, error: BrokenPipeError, message: [Errno 32] Broken pipe)
+2026-08-20 01:56:57,989 ERROR Failed to check the state of sock (session id: 44c62ff8-c51d-4bdf-a4f8-eb42a40b7d00, error: BrokenPipeError, message: [Errno 32] Broken pipe)
+2026-08-20 01:57:55,615 ERROR Failed to check the state of sock (session id: 44c62ff8-c51d-4bdf-a4f8-eb42a40b7d00, error: BrokenPipeError, message: [Errno 32] Broken pipe)
+2026-08-20 01:57:55,620 INFO The connection has been closed (session id: 44c62ff8-c51d-4bdf-a4f8-eb42a40b7d00)
+2026-08-20 01:57:55,621 INFO The session seems to be already closed. Reconnecting... (session id: 44c62ff8-c51d-4bdf-a4f8-eb42a40b7d00)
+2026-08-20 01:57:55,621 INFO Connecting to a new endpoint...
+2026-08-20 01:57:56,304 INFO The connection has been closed (session id: 44c62ff8-c51d-4bdf-a4f8-eb42a40b7d00)
+2026-08-20 01:57:56,304 INFO A new session has been established (session id: 29a46251-6dc4-4a28-982e-5e5b52c8b576)
+2026-08-20 01:57:56,305 INFO Connected to a new endpoint...
+2026-08-20 01:57:56,448 INFO Stopped receiving messages from a connection (session id: 44c62ff8-c51d-4bdf-a4f8-eb42a40b7d00)
+2026-08-20 01:57:56,558 INFO Starting to receive messages from a new connection (session id: 29a46251-6dc4-4a28-982e-5e5b52c8b576)
+2026-08-20 01:59:39,908 ERROR Failed to check the state of sock (session id: 29a46251-6dc4-4a28-982e-5e5b52c8b576, error: BrokenPipeError, message: [Errno 32] Broken pipe)
+2026-08-20 02:00:39,446 ERROR Failed to check the state of sock (session id: 29a46251-6dc4-4a28-982e-5e5b52c8b576, error: BrokenPipeError, message: [Errno 32] Broken pipe)
+2026-08-20 02:01:37,061 ERROR Failed to check the state of sock (session id: 29a46251-6dc4-4a28-982e-5e5b52c8b576, error: BrokenPipeError, message: [Errno 32] Broken pipe)
+2026-08-20 02:03:22,234 ERROR Failed to check the state of sock (session id: 29a46251-6dc4-4a28-982e-5e5b52c8b576, error: BrokenPipeError, message: [Errno 32] Broken pipe)
+2026-08-20 02:04:19,861 ERROR Failed to check the state of sock (session id: 29a46251-6dc4-4a28-982e-5e5b52c8b576, error: BrokenPipeError, message: [Errno 32] Broken pipe)
+2026-08-20 02:04:19,862 INFO The connection has been closed (session id: 29a46251-6dc4-4a28-982e-5e5b52c8b576)
+2026-08-20 02:04:19,863 INFO The session seems to be already closed. Reconnecting... (session id: 29a46251-6dc4-4a28-982e-5e5b52c8b576)
+2026-08-20 02:04:19,863 INFO Connecting to a new endpoint...
+2026-08-20 02:04:20,817 INFO The connection has been closed (session id: 29a46251-6dc4-4a28-982e-5e5b52c8b576)
+2026-08-20 02:04:20,817 INFO A new session has been established (session id: 73d7f622-cdda-42e9-aa37-2ce215d5515d)
+2026-08-20 02:04:20,818 INFO Connected to a new endpoint...
+2026-08-20 02:04:20,888 INFO Stopped receiving messages from a connection (session id: 29a46251-6dc4-4a28-982e-5e5b52c8b576)
+2026-08-20 02:04:20,989 INFO Starting to receive messages from a new connection (session id: 73d7f622-cdda-42e9-aa37-2ce215d5515d)
+2026-08-20 02:05:18,383 INFO The connection seems to be stale. Disconnecting... (session id: 73d7f622-cdda-42e9-aa37-2ce215d5515d, reason: disconnected for 57+ seconds)
+2026-08-20 02:05:18,389 ERROR on_error invoked (session id: 73d7f622-cdda-42e9-aa37-2ce215d5515d, error: ConnectionResetError, message: [Errno 54] Connection reset by peer)
+2026-08-20 02:05:18,389 INFO The connection has been closed (session id: 73d7f622-cdda-42e9-aa37-2ce215d5515d)
+2026-08-20 02:05:18,389 ERROR Failed to disconnect (session id: 73d7f622-cdda-42e9-aa37-2ce215d5515d, error: 'NoneType' object has no attribute 'close')
+2026-08-20 02:05:18,389 INFO The session seems to be already closed. Reconnecting... (session id: 73d7f622-cdda-42e9-aa37-2ce215d5515d)
+2026-08-20 02:05:18,391 INFO Stopped receiving messages from a connection (session id: 73d7f622-cdda-42e9-aa37-2ce215d5515d)
+2026-08-20 02:05:18,391 INFO Connecting to a new endpoint...
+2026-08-20 02:06:13,797 INFO The connection has been closed (session id: 73d7f622-cdda-42e9-aa37-2ce215d5515d)
+2026-08-20 02:06:13,798 INFO A new session has been established (session id: 425d35a3-dd90-446a-9987-0abdfb0d58b1)
+2026-08-20 02:06:13,798 INFO Connected to a new endpoint...
+2026-08-20 02:06:13,867 INFO Starting to receive messages from a new connection (session id: 425d35a3-dd90-446a-9987-0abdfb0d58b1)
+2026-08-20 02:07:58,966 ERROR Failed to check the state of sock (session id: 425d35a3-dd90-446a-9987-0abdfb0d58b1, error: BrokenPipeError, message: [Errno 32] Broken pipe)
+2026-08-20 02:08:57,051 ERROR Failed to check the state of sock (session id: 425d35a3-dd90-446a-9987-0abdfb0d58b1, error: BrokenPipeError, message: [Errno 32] Broken pipe)
+2026-08-20 02:09:54,169 ERROR Failed to check the state of sock (session id: 425d35a3-dd90-446a-9987-0abdfb0d58b1, error: BrokenPipeError, message: [Errno 32] Broken pipe)
+2026-08-20 02:25:28,919 ERROR Failed to check the state of sock (session id: 425d35a3-dd90-446a-9987-0abdfb0d58b1, error: BrokenPipeError, message: [Errno 32] Broken pipe)
+2026-08-20 02:43:08,489 ERROR Failed to check the state of sock (session id: 425d35a3-dd90-446a-9987-0abdfb0d58b1, error: BrokenPipeError, message: [Errno 32] Broken pipe)
+2026-08-20 02:43:08,494 INFO The connection has been closed (session id: 425d35a3-dd90-446a-9987-0abdfb0d58b1)
+2026-08-20 02:43:08,495 INFO The session seems to be already closed. Reconnecting... (session id: 425d35a3-dd90-446a-9987-0abdfb0d58b1)
+2026-08-20 02:43:08,495 INFO Connecting to a new endpoint...
+2026-08-20 02:43:09,814 INFO The connection has been closed (session id: 425d35a3-dd90-446a-9987-0abdfb0d58b1)
+2026-08-20 02:43:09,814 INFO A new session has been established (session id: f98e3583-e4d9-4317-94bc-973c201d1fe1)
+2026-08-20 02:43:09,814 INFO Connected to a new endpoint...
+2026-08-20 02:43:09,949 INFO Stopped receiving messages from a connection (session id: 425d35a3-dd90-446a-9987-0abdfb0d58b1)
+2026-08-20 02:43:10,054 INFO Starting to receive messages from a new connection (session id: f98e3583-e4d9-4317-94bc-973c201d1fe1)
+2026-08-20 02:45:11,155 INFO The connection seems to be stale. Disconnecting... (session id: f98e3583-e4d9-4317-94bc-973c201d1fe1, reason: disconnected for 121+ seconds)
+2026-08-20 02:45:11,158 ERROR on_error invoked (session id: f98e3583-e4d9-4317-94bc-973c201d1fe1, error: ConnectionResetError, message: [Errno 54] Connection reset by peer)
+2026-08-20 02:45:11,158 INFO The connection has been closed (session id: f98e3583-e4d9-4317-94bc-973c201d1fe1)
+2026-08-20 02:45:11,160 INFO Stopped receiving messages from a connection (session id: f98e3583-e4d9-4317-94bc-973c201d1fe1)
+2026-08-20 02:45:11,160 INFO The session seems to be already closed. Reconnecting... (session id: f98e3583-e4d9-4317-94bc-973c201d1fe1)
+2026-08-20 02:45:11,160 INFO Connecting to a new endpoint...
+2026-08-20 02:45:11,836 INFO The connection has been closed (session id: f98e3583-e4d9-4317-94bc-973c201d1fe1)
+2026-08-20 02:45:11,836 INFO A new session has been established (session id: 37cab202-02a5-4fa6-9290-261df1a62cc0)
+2026-08-20 02:45:11,836 INFO Connected to a new endpoint...
+2026-08-20 02:45:11,899 INFO Starting to receive messages from a new connection (session id: 37cab202-02a5-4fa6-9290-261df1a62cc0)
+2026-08-20 02:55:37,123 ERROR on_error invoked (session id: 37cab202-02a5-4fa6-9290-261df1a62cc0, error: ConnectionResetError, message: [Errno 54] Connection reset by peer)
+2026-08-20 02:55:37,124 INFO The connection has been closed (session id: 37cab202-02a5-4fa6-9290-261df1a62cc0)
+2026-08-20 02:55:37,127 INFO Stopped receiving messages from a connection (session id: 37cab202-02a5-4fa6-9290-261df1a62cc0)
+2026-08-20 02:59:24,152 INFO The session seems to be already closed. Reconnecting... (session id: 37cab202-02a5-4fa6-9290-261df1a62cc0)
+2026-08-20 02:59:24,455 INFO Connecting to a new endpoint...
+2026-08-20 02:59:26,302 INFO The connection has been closed (session id: 37cab202-02a5-4fa6-9290-261df1a62cc0)
+2026-08-20 02:59:26,305 INFO A new session has been established (session id: 93db7da1-5f31-4a55-8bc8-66e2c28745c3)
+2026-08-20 02:59:26,305 INFO Connected to a new endpoint...
+2026-08-20 02:59:26,388 INFO Starting to receive messages from a new connection (session id: 93db7da1-5f31-4a55-8bc8-66e2c28745c3)
+2026-08-20 03:01:02,287 INFO The connection seems to be stale. Disconnecting... (session id: 93db7da1-5f31-4a55-8bc8-66e2c28745c3, reason: disconnected for 96+ seconds)
+2026-08-20 03:01:02,293 ERROR on_error invoked (session id: 93db7da1-5f31-4a55-8bc8-66e2c28745c3, error: ConnectionResetError, message: [Errno 54] Connection reset by peer)
+2026-08-20 03:01:02,293 INFO The connection has been closed (session id: 93db7da1-5f31-4a55-8bc8-66e2c28745c3)
+2026-08-20 03:01:02,293 ERROR Failed to disconnect (session id: 93db7da1-5f31-4a55-8bc8-66e2c28745c3, error: 'NoneType' object has no attribute 'close')
+2026-08-20 03:01:02,293 INFO The session seems to be already closed. Reconnecting... (session id: 93db7da1-5f31-4a55-8bc8-66e2c28745c3)
+2026-08-20 03:01:02,296 INFO Stopped receiving messages from a connection (session id: 93db7da1-5f31-4a55-8bc8-66e2c28745c3)
+2026-08-20 03:01:02,296 INFO Connecting to a new endpoint...
+2026-08-20 03:01:03,163 INFO The connection has been closed (session id: 93db7da1-5f31-4a55-8bc8-66e2c28745c3)
+2026-08-20 03:01:03,164 INFO A new session has been established (session id: c03f5f9e-788b-43cf-a27d-40d50e4eaec6)
+2026-08-20 03:01:03,164 INFO Connected to a new endpoint...
+2026-08-20 03:01:03,244 INFO Starting to receive messages from a new connection (session id: c03f5f9e-788b-43cf-a27d-40d50e4eaec6)
+2026-08-20 03:35:55,729 INFO The connection seems to be stale. Disconnecting... (session id: c03f5f9e-788b-43cf-a27d-40d50e4eaec6, reason: disconnected for 2092+ seconds)
+2026-08-20 03:35:55,732 ERROR on_error invoked (session id: c03f5f9e-788b-43cf-a27d-40d50e4eaec6, error: ConnectionResetError, message: [Errno 54] Connection reset by peer)
+2026-08-20 03:35:55,732 INFO The connection has been closed (session id: c03f5f9e-788b-43cf-a27d-40d50e4eaec6)
+2026-08-20 03:35:55,733 INFO Stopped receiving messages from a connection (session id: c03f5f9e-788b-43cf-a27d-40d50e4eaec6)
+2026-08-20 03:35:55,733 INFO The session seems to be already closed. Reconnecting... (session id: c03f5f9e-788b-43cf-a27d-40d50e4eaec6)
+2026-08-20 03:35:55,733 INFO Connecting to a new endpoint...
+2026-08-20 03:35:56,596 INFO The connection has been closed (session id: c03f5f9e-788b-43cf-a27d-40d50e4eaec6)
+2026-08-20 03:35:56,596 INFO A new session has been established (session id: 68d012a7-f1b2-472f-92ef-745bd8217e33)
+2026-08-20 03:35:56,596 INFO Connected to a new endpoint...
+2026-08-20 03:35:56,689 INFO Starting to receive messages from a new connection (session id: 68d012a7-f1b2-472f-92ef-745bd8217e33)
+2026-08-20 04:02:35,768 INFO The connection seems to be stale. Disconnecting... (session id: 68d012a7-f1b2-472f-92ef-745bd8217e33, reason: disconnected for 1599+ seconds)
+2026-08-20 04:02:35,832 ERROR on_error invoked (session id: 68d012a7-f1b2-472f-92ef-745bd8217e33, error: ConnectionResetError, message: [Errno 54] Connection reset by peer)
+2026-08-20 04:02:35,832 INFO The connection has been closed (session id: 68d012a7-f1b2-472f-92ef-745bd8217e33)
+2026-08-20 04:02:35,834 INFO Stopped receiving messages from a connection (session id: 68d012a7-f1b2-472f-92ef-745bd8217e33)
+2026-08-20 04:02:35,834 INFO The session seems to be already closed. Reconnecting... (session id: 68d012a7-f1b2-472f-92ef-745bd8217e33)
+2026-08-20 04:02:35,834 INFO Connecting to a new endpoint...
+2026-08-20 04:02:37,095 INFO The connection has been closed (session id: 68d012a7-f1b2-472f-92ef-745bd8217e33)
+2026-08-20 04:02:37,095 INFO A new session has been established (session id: 4c4c899a-55b7-467e-9a60-a0596709f2a3)
+2026-08-20 04:02:37,095 INFO Connected to a new endpoint...
+2026-08-20 04:02:37,129 INFO Starting to receive messages from a new connection (session id: 4c4c899a-55b7-467e-9a60-a0596709f2a3)
+2026-08-20 04:36:37,150 INFO The connection seems to be stale. Disconnecting... (session id: 4c4c899a-55b7-467e-9a60-a0596709f2a3, reason: disconnected for 2040+ seconds)
+2026-08-20 04:36:37,232 ERROR on_error invoked (session id: 4c4c899a-55b7-467e-9a60-a0596709f2a3, error: ConnectionResetError, message: [Errno 54] Connection reset by peer)
+2026-08-20 04:36:37,233 INFO The connection has been closed (session id: 4c4c899a-55b7-467e-9a60-a0596709f2a3)
+2026-08-20 04:36:37,233 ERROR Failed to disconnect (session id: 4c4c899a-55b7-467e-9a60-a0596709f2a3, error: 'NoneType' object has no attribute 'close')
+2026-08-20 04:36:37,233 INFO The session seems to be already closed. Reconnecting... (session id: 4c4c899a-55b7-467e-9a60-a0596709f2a3)
+2026-08-20 04:36:37,236 INFO Stopped receiving messages from a connection (session id: 4c4c899a-55b7-467e-9a60-a0596709f2a3)
+2026-08-20 04:36:37,237 INFO Connecting to a new endpoint...
+2026-08-20 04:36:38,323 INFO The connection has been closed (session id: 4c4c899a-55b7-467e-9a60-a0596709f2a3)
+2026-08-20 04:36:38,323 INFO A new session has been established (session id: 4b3e2e9d-167c-464d-8789-9a63919edb3c)
+2026-08-20 04:36:38,324 INFO Connected to a new endpoint...
+2026-08-20 04:36:38,402 INFO Starting to receive messages from a new connection (session id: 4b3e2e9d-167c-464d-8789-9a63919edb3c)
+2026-08-20 04:36:38,403 INFO Connecting to a new endpoint...
+2026-08-20 04:53:23,064 INFO The connection has been closed (session id: 4b3e2e9d-167c-464d-8789-9a63919edb3c)
+2026-08-20 04:53:23,064 INFO A new session has been established (session id: 26c36834-9fa0-4be1-b17d-2373a1ad422c)
+2026-08-20 04:53:23,064 INFO Connected to a new endpoint...
+2026-08-20 04:53:23,078 INFO Stopped receiving messages from a connection (session id: 4b3e2e9d-167c-464d-8789-9a63919edb3c)
+2026-08-20 04:53:23,182 INFO Starting to receive messages from a new connection (session id: 26c36834-9fa0-4be1-b17d-2373a1ad422c)
+2026-08-20 04:53:23,182 INFO Connecting to a new endpoint...
+2026-08-20 04:53:26,184 INFO The connection has been closed (session id: 26c36834-9fa0-4be1-b17d-2373a1ad422c)
+2026-08-20 04:53:26,185 INFO A new session has been established (session id: e42a4500-34e4-4f86-912a-e503201fd6d2)
+2026-08-20 04:53:26,185 INFO Connected to a new endpoint...
+2026-08-20 04:53:26,200 INFO Stopped receiving messages from a connection (session id: 26c36834-9fa0-4be1-b17d-2373a1ad422c)
+2026-08-20 04:53:26,307 INFO Starting to receive messages from a new connection (session id: e42a4500-34e4-4f86-912a-e503201fd6d2)
+2026-08-20 04:53:26,308 INFO Connecting to a new endpoint...
+2026-08-20 05:00:24,970 INFO The connection has been closed (session id: e42a4500-34e4-4f86-912a-e503201fd6d2)
+2026-08-20 05:00:24,970 INFO A new session has been established (session id: 1806653d-3769-4a5b-9749-650b93b0527d)
+2026-08-20 05:00:24,970 INFO Connected to a new endpoint...
+2026-08-20 05:00:24,983 INFO Stopped receiving messages from a connection (session id: e42a4500-34e4-4f86-912a-e503201fd6d2)
+2026-08-20 05:00:25,089 INFO Starting to receive messages from a new connection (session id: 1806653d-3769-4a5b-9749-650b93b0527d)
+2026-08-20 05:00:25,090 INFO Connecting to a new endpoint...
+2026-08-20 05:00:25,793 ERROR on_error invoked (session id: 1806653d-3769-4a5b-9749-650b93b0527d, error: ConnectionResetError, message: [Errno 54] Connection reset by peer)
+2026-08-20 05:00:25,794 INFO The connection has been closed (session id: 1806653d-3769-4a5b-9749-650b93b0527d)
+2026-08-20 05:00:25,795 INFO Stopped receiving messages from a connection (session id: 1806653d-3769-4a5b-9749-650b93b0527d)
+2026-08-20 05:00:26,349 INFO The connection has been closed (session id: 1806653d-3769-4a5b-9749-650b93b0527d)
+2026-08-20 05:00:26,349 INFO A new session has been established (session id: 7c818540-569b-4d4b-b67c-19b3022c89b1)
+2026-08-20 05:00:26,349 INFO Connected to a new endpoint...
+2026-08-20 05:00:26,436 INFO Starting to receive messages from a new connection (session id: 7c818540-569b-4d4b-b67c-19b3022c89b1)
+2026-08-20 05:00:26,490 INFO Connecting to a new endpoint...
+2026-08-20 05:00:29,492 INFO The connection has been closed (session id: 7c818540-569b-4d4b-b67c-19b3022c89b1)
+2026-08-20 05:00:29,493 INFO A new session has been established (session id: 10319320-7f48-43c4-b419-68cbe4d65980)
+2026-08-20 05:00:29,493 INFO Connected to a new endpoint...
+2026-08-20 05:00:29,505 INFO Stopped receiving messages from a connection (session id: 7c818540-569b-4d4b-b67c-19b3022c89b1)
+2026-08-20 05:00:29,615 INFO Starting to receive messages from a new connection (session id: 10319320-7f48-43c4-b419-68cbe4d65980)
+2026-08-20 05:00:29,616 INFO Connecting to a new endpoint...
+2026-08-20 05:01:00,042 INFO The connection has been closed (session id: 10319320-7f48-43c4-b419-68cbe4d65980)
+2026-08-20 05:01:00,043 INFO A new session has been established (session id: 43bf2616-b895-4ec0-b181-579e0e46d980)
+2026-08-20 05:01:00,043 INFO Connected to a new endpoint...
+2026-08-20 05:01:00,057 INFO Stopped receiving messages from a connection (session id: 10319320-7f48-43c4-b419-68cbe4d65980)
+2026-08-20 05:01:00,159 INFO Starting to receive messages from a new connection (session id: 43bf2616-b895-4ec0-b181-579e0e46d980)
+2026-08-20 05:35:31,311 INFO The connection seems to be stale. Disconnecting... (session id: 43bf2616-b895-4ec0-b181-579e0e46d980, reason: disconnected for 2068+ seconds)
+2026-08-20 05:35:31,427 ERROR on_error invoked (session id: 43bf2616-b895-4ec0-b181-579e0e46d980, error: ConnectionResetError, message: [Errno 54] Connection reset by peer)
+2026-08-20 05:35:31,428 INFO The connection has been closed (session id: 43bf2616-b895-4ec0-b181-579e0e46d980)
+2026-08-20 05:35:31,431 INFO Stopped receiving messages from a connection (session id: 43bf2616-b895-4ec0-b181-579e0e46d980)
+2026-08-20 05:35:31,431 INFO The session seems to be already closed. Reconnecting... (session id: 43bf2616-b895-4ec0-b181-579e0e46d980)
+2026-08-20 05:35:31,431 INFO Connecting to a new endpoint...
+2026-08-20 05:35:32,445 INFO The connection has been closed (session id: 43bf2616-b895-4ec0-b181-579e0e46d980)
+2026-08-20 05:35:32,446 INFO A new session has been established (session id: 60d42ebe-2d0b-4699-a3a7-0ac0284a70b1)
+2026-08-20 05:35:32,446 INFO Connected to a new endpoint...
+2026-08-20 05:35:32,486 INFO Starting to receive messages from a new connection (session id: 60d42ebe-2d0b-4699-a3a7-0ac0284a70b1)
+2026-08-20 05:35:32,487 INFO Connecting to a new endpoint...
+2026-08-20 05:43:08,278 INFO The connection has been closed (session id: 60d42ebe-2d0b-4699-a3a7-0ac0284a70b1)
+2026-08-20 05:43:08,278 INFO A new session has been established (session id: 3951be17-069b-40b0-8c9c-2b2f04860ba3)
+2026-08-20 05:43:08,279 INFO Connected to a new endpoint...
+2026-08-20 05:43:08,290 INFO Stopped receiving messages from a connection (session id: 60d42ebe-2d0b-4699-a3a7-0ac0284a70b1)
+2026-08-20 05:43:08,400 INFO Starting to receive messages from a new connection (session id: 3951be17-069b-40b0-8c9c-2b2f04860ba3)
+2026-08-20 05:43:08,401 INFO Connecting to a new endpoint...
+2026-08-20 05:43:11,399 INFO The connection has been closed (session id: 3951be17-069b-40b0-8c9c-2b2f04860ba3)
+2026-08-20 05:43:11,400 INFO A new session has been established (session id: 42cd498b-a80c-4103-8306-425d4ec62392)
+2026-08-20 05:43:11,400 INFO Connected to a new endpoint...
+2026-08-20 05:43:11,416 INFO Stopped receiving messages from a connection (session id: 3951be17-069b-40b0-8c9c-2b2f04860ba3)
+2026-08-20 05:43:11,526 INFO Starting to receive messages from a new connection (session id: 42cd498b-a80c-4103-8306-425d4ec62392)
+2026-08-20 05:43:11,526 INFO Connecting to a new endpoint...
+2026-08-20 05:43:14,526 INFO The connection has been closed (session id: 42cd498b-a80c-4103-8306-425d4ec62392)
+2026-08-20 05:43:14,526 INFO A new session has been established (session id: 1a00249b-f74c-405f-b232-994df418a47f)
+2026-08-20 05:43:14,526 INFO Connected to a new endpoint...
+2026-08-20 05:43:14,541 INFO Stopped receiving messages from a connection (session id: 42cd498b-a80c-4103-8306-425d4ec62392)
+2026-08-20 05:43:14,651 INFO Starting to receive messages from a new connection (session id: 1a00249b-f74c-405f-b232-994df418a47f)
+2026-08-20 05:43:14,652 INFO Connecting to a new endpoint...
+2026-08-20 05:59:47,035 ERROR on_error invoked (session id: 1a00249b-f74c-405f-b232-994df418a47f, error: ConnectionResetError, message: [Errno 54] Connection reset by peer)
+2026-08-20 05:59:47,036 INFO The connection has been closed (session id: 1a00249b-f74c-405f-b232-994df418a47f)
+2026-08-20 05:59:47,038 INFO Stopped receiving messages from a connection (session id: 1a00249b-f74c-405f-b232-994df418a47f)
+2026-08-20 06:01:28,321 INFO The session seems to be already closed. Reconnecting... (session id: 1a00249b-f74c-405f-b232-994df418a47f)
+2026-08-20 06:02:25,740 INFO Connecting to a new endpoint...
+2026-08-20 06:02:26,915 INFO The connection has been closed (session id: 1a00249b-f74c-405f-b232-994df418a47f)
+2026-08-20 06:02:26,916 INFO A new session has been established (session id: 72fa746f-9950-4c26-b0b6-04f728b6cbf9)
+2026-08-20 06:02:26,916 INFO Connected to a new endpoint...
+2026-08-20 06:02:26,941 INFO Starting to receive messages from a new connection (session id: 72fa746f-9950-4c26-b0b6-04f728b6cbf9)
+2026-08-20 06:35:52,377 ERROR on_error invoked (session id: 72fa746f-9950-4c26-b0b6-04f728b6cbf9, error: ConnectionResetError, message: [Errno 54] Connection reset by peer)
+2026-08-20 06:35:52,378 INFO The connection has been closed (session id: 72fa746f-9950-4c26-b0b6-04f728b6cbf9)
+2026-08-20 06:35:52,379 INFO Stopped receiving messages from a connection (session id: 72fa746f-9950-4c26-b0b6-04f728b6cbf9)
+2026-08-20 06:35:55,633 ERROR Failed to send a request to Slack API server: The read operation timed out
+2026-08-20 06:35:55,634 ERROR Failed to process a message: release unlocked lock
+Traceback (most recent call last):
+  File "/Users/Mayukh Chakraborty/Documents/My Repo/trafigura/vessel_lookup_slack_bot/venv/lib/python3.9/site-packages/slack_sdk/socket_mode/client.py", line 77, in connect_to_new_endpoint
+    self.wss_uri = self.issue_new_wss_url()
+  File "/Users/Mayukh Chakraborty/Documents/My Repo/trafigura/vessel_lookup_slack_bot/venv/lib/python3.9/site-packages/slack_sdk/socket_mode/client.py", line 48, in issue_new_wss_url
+    response = self.web_client.apps_connections_open(app_token=self.app_token)
+  File "/Users/Mayukh Chakraborty/Documents/My Repo/trafigura/vessel_lookup_slack_bot/venv/lib/python3.9/site-packages/slack_sdk/web/client.py", line 1892, in apps_connections_open
+    return self.api_call("apps.connections.open", http_verb="POST", params=kwargs)
+  File "/Users/Mayukh Chakraborty/Documents/My Repo/trafigura/vessel_lookup_slack_bot/venv/lib/python3.9/site-packages/slack_sdk/web/base_client.py", line 157, in api_call
+    return self._sync_send(api_url=api_url, req_args=req_args)
+  File "/Users/Mayukh Chakraborty/Documents/My Repo/trafigura/vessel_lookup_slack_bot/venv/lib/python3.9/site-packages/slack_sdk/web/base_client.py", line 188, in _sync_send
+    return self._urllib_api_call(
+  File "/Users/Mayukh Chakraborty/Documents/My Repo/trafigura/vessel_lookup_slack_bot/venv/lib/python3.9/site-packages/slack_sdk/web/base_client.py", line 295, in _urllib_api_call
+    response = self._perform_urllib_http_request(url=url, args=request_args)
+  File "/Users/Mayukh Chakraborty/Documents/My Repo/trafigura/vessel_lookup_slack_bot/venv/lib/python3.9/site-packages/slack_sdk/web/base_client.py", line 497, in _perform_urllib_http_request
+    raise err
+  File "/Users/Mayukh Chakraborty/Documents/My Repo/trafigura/vessel_lookup_slack_bot/venv/lib/python3.9/site-packages/slack_sdk/web/base_client.py", line 399, in _perform_urllib_http_request
+    resp = self._perform_urllib_http_request_internal(url, req)
+  File "/Users/Mayukh Chakraborty/Documents/My Repo/trafigura/vessel_lookup_slack_bot/venv/lib/python3.9/site-packages/slack_sdk/web/base_client.py", line 528, in _perform_urllib_http_request_internal
+    resp = urlopen(req, context=self.ssl, timeout=self.timeout)  # skipcq: BAN-B310
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/urllib/request.py", line 214, in urlopen
+    return opener.open(url, data, timeout)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/urllib/request.py", line 517, in open
+    response = self._open(req, data)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/urllib/request.py", line 534, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/urllib/request.py", line 494, in _call_chain
+    result = func(*args)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/urllib/request.py", line 1389, in https_open
+    return self.do_open(http.client.HTTPSConnection, req,
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/urllib/request.py", line 1350, in do_open
+    r = h.getresponse()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/client.py", line 1349, in getresponse
+    response.begin()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/client.py", line 316, in begin
+    version, status, reason = self._read_status()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/client.py", line 277, in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socket.py", line 704, in readinto
+    return self._sock.recv_into(b)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/ssl.py", line 1241, in recv_into
+    return self.read(nbytes, buffer)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/ssl.py", line 1099, in read
+    return self._sslobj.read(len, buffer)
+socket.timeout: The read operation timed out
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/Mayukh Chakraborty/Documents/My Repo/trafigura/vessel_lookup_slack_bot/venv/lib/python3.9/site-packages/slack_sdk/socket_mode/client.py", line 155, in process_messages
+    self.process_message()
+  File "/Users/Mayukh Chakraborty/Documents/My Repo/trafigura/vessel_lookup_slack_bot/venv/lib/python3.9/site-packages/slack_sdk/socket_mode/client.py", line 112, in process_message
+    self.connect_to_new_endpoint(force=True)
+  File "/Users/Mayukh Chakraborty/Documents/My Repo/trafigura/vessel_lookup_slack_bot/venv/lib/python3.9/site-packages/slack_sdk/socket_mode/client.py", line 81, in connect_to_new_endpoint
+    self.connect_operation_lock.release()
+RuntimeError: release unlocked lock
+2026-08-20 06:35:55,785 INFO Connecting to a new endpoint...
+2026-08-20 06:51:22,945 ERROR Failed to establish a connection (session id: f54954da-e5cc-4730-99fc-77c513a9eef1, error: The read operation timed out)
+2026-08-20 06:51:22,945 ERROR on_error invoked (session id: 72fa746f-9950-4c26-b0b6-04f728b6cbf9, error: timeout, message: The read operation timed out)
+2026-08-20 06:51:22,945 INFO The connection has been closed (session id: f54954da-e5cc-4730-99fc-77c513a9eef1)
+2026-08-20 06:51:22,950 INFO The connection has been closed (session id: 72fa746f-9950-4c26-b0b6-04f728b6cbf9)
+2026-08-20 06:51:22,950 INFO A new session has been established (session id: f54954da-e5cc-4730-99fc-77c513a9eef1)
+2026-08-20 06:51:22,950 INFO Connected to a new endpoint...
+2026-08-20 07:02:23,724 INFO The session seems to be already closed. Reconnecting... (session id: f54954da-e5cc-4730-99fc-77c513a9eef1)
+2026-08-20 07:02:23,725 INFO Connecting to a new endpoint...
+2026-08-20 07:02:24,685 INFO The connection has been closed (session id: f54954da-e5cc-4730-99fc-77c513a9eef1)
+2026-08-20 07:02:24,685 INFO A new session has been established (session id: 267734e2-9125-4c3d-b051-841a7f1e0b9b)
+2026-08-20 07:02:24,685 INFO Connected to a new endpoint...
+2026-08-20 07:02:24,711 INFO Starting to receive messages from a new connection (session id: 267734e2-9125-4c3d-b051-841a7f1e0b9b)
+2026-08-20 07:17:09,454 INFO The connection seems to be stale. Disconnecting... (session id: 267734e2-9125-4c3d-b051-841a7f1e0b9b, reason: disconnected for 884+ seconds)
+2026-08-20 07:17:09,457 ERROR on_error invoked (session id: 267734e2-9125-4c3d-b051-841a7f1e0b9b, error: ConnectionResetError, message: [Errno 54] Connection reset by peer)
+2026-08-20 07:17:09,459 INFO The connection has been closed (session id: 267734e2-9125-4c3d-b051-841a7f1e0b9b)
+2026-08-20 07:17:09,466 INFO Stopped receiving messages from a connection (session id: 267734e2-9125-4c3d-b051-841a7f1e0b9b)
+2026-08-20 07:17:09,467 INFO The session seems to be already closed. Reconnecting... (session id: 267734e2-9125-4c3d-b051-841a7f1e0b9b)
+2026-08-20 07:17:09,467 INFO Connecting to a new endpoint...
+2026-08-20 07:17:10,519 INFO The connection has been closed (session id: 267734e2-9125-4c3d-b051-841a7f1e0b9b)
+2026-08-20 07:17:10,519 INFO A new session has been established (session id: 9b79b50f-e3f9-4697-8a6e-d3e9ecc324d8)
+2026-08-20 07:17:10,519 INFO Connected to a new endpoint...
+2026-08-20 07:17:10,535 INFO Starting to receive messages from a new connection (session id: 9b79b50f-e3f9-4697-8a6e-d3e9ecc324d8)
+2026-08-20 07:51:14,854 INFO The connection seems to be stale. Disconnecting... (session id: 9b79b50f-e3f9-4697-8a6e-d3e9ecc324d8, reason: disconnected for 2044+ seconds)
+2026-08-20 07:51:15,101 ERROR on_error invoked (session id: 9b79b50f-e3f9-4697-8a6e-d3e9ecc324d8, error: ConnectionResetError, message: [Errno 54] Connection reset by peer)
+2026-08-20 07:51:15,103 INFO The connection has been closed (session id: 9b79b50f-e3f9-4697-8a6e-d3e9ecc324d8)
+2026-08-20 07:51:15,104 INFO The session seems to be already closed. Reconnecting... (session id: 9b79b50f-e3f9-4697-8a6e-d3e9ecc324d8)
+2026-08-20 07:51:15,104 INFO Connecting to a new endpoint...
+2026-08-20 07:51:15,112 ERROR Failed to disconnect (session id: 9b79b50f-e3f9-4697-8a6e-d3e9ecc324d8, error: 'NoneType' object has no attribute 'close')
+2026-08-20 07:51:15,114 INFO Stopped receiving messages from a connection (session id: 9b79b50f-e3f9-4697-8a6e-d3e9ecc324d8)
+2026-08-20 07:51:15,906 INFO The connection has been closed (session id: 9b79b50f-e3f9-4697-8a6e-d3e9ecc324d8)
+2026-08-20 07:51:15,906 INFO A new session has been established (session id: 43c1dbcc-b474-4b87-a8e7-1f9238dc7631)
+2026-08-20 07:51:15,906 INFO Connected to a new endpoint...
+2026-08-20 07:51:15,979 INFO Starting to receive messages from a new connection (session id: 43c1dbcc-b474-4b87-a8e7-1f9238dc7631)
+2026-08-20 08:00:48,689 INFO The connection seems to be stale. Disconnecting... (session id: 43c1dbcc-b474-4b87-a8e7-1f9238dc7631, reason: disconnected for 572+ seconds)
+2026-08-20 08:00:48,692 ERROR on_error invoked (session id: 43c1dbcc-b474-4b87-a8e7-1f9238dc7631, error: ConnectionResetError, message: [Errno 54] Connection reset by peer)
+2026-08-20 08:00:48,693 INFO The connection has been closed (session id: 43c1dbcc-b474-4b87-a8e7-1f9238dc7631)
+2026-08-20 08:00:48,696 INFO Stopped receiving messages from a connection (session id: 43c1dbcc-b474-4b87-a8e7-1f9238dc7631)
+2026-08-20 08:00:48,696 INFO The session seems to be already closed. Reconnecting... (session id: 43c1dbcc-b474-4b87-a8e7-1f9238dc7631)
+2026-08-20 08:00:48,696 INFO Connecting to a new endpoint...
+2026-08-20 08:00:49,392 INFO The connection has been closed (session id: 43c1dbcc-b474-4b87-a8e7-1f9238dc7631)
+2026-08-20 08:00:49,393 INFO A new session has been established (session id: dbc2bd29-d281-4658-8c15-526acbb1c791)
+2026-08-20 08:00:49,393 INFO Connected to a new endpoint...
+2026-08-20 08:00:49,450 INFO Starting to receive messages from a new connection (session id: dbc2bd29-d281-4658-8c15-526acbb1c791)
+2026-08-20 08:10:45,957 INFO The connection seems to be stale. Disconnecting... (session id: dbc2bd29-d281-4658-8c15-526acbb1c791, reason: disconnected for 596+ seconds)
+2026-08-20 08:10:45,961 ERROR on_error invoked (session id: dbc2bd29-d281-4658-8c15-526acbb1c791, error: ConnectionResetError, message: [Errno 54] Connection reset by peer)
+2026-08-20 08:10:45,962 INFO The connection has been closed (session id: dbc2bd29-d281-4658-8c15-526acbb1c791)
+2026-08-20 08:10:45,962 ERROR Failed to disconnect (session id: dbc2bd29-d281-4658-8c15-526acbb1c791, error: 'NoneType' object has no attribute 'close')
+2026-08-20 08:10:45,962 INFO The session seems to be already closed. Reconnecting... (session id: dbc2bd29-d281-4658-8c15-526acbb1c791)
+2026-08-20 08:10:45,963 INFO Stopped receiving messages from a connection (session id: dbc2bd29-d281-4658-8c15-526acbb1c791)
+2026-08-20 08:10:45,963 INFO Connecting to a new endpoint...
+2026-08-20 08:10:47,195 INFO The connection has been closed (session id: dbc2bd29-d281-4658-8c15-526acbb1c791)
+2026-08-20 08:10:47,195 INFO A new session has been established (session id: 5b4086b2-bba4-4cb0-96d5-e6006c058ba2)
+2026-08-20 08:10:47,196 INFO Connected to a new endpoint...
+2026-08-20 08:10:47,256 INFO Starting to receive messages from a new connection (session id: 5b4086b2-bba4-4cb0-96d5-e6006c058ba2)
+2026-08-20 08:29:18,970 INFO The connection seems to be stale. Disconnecting... (session id: 5b4086b2-bba4-4cb0-96d5-e6006c058ba2, reason: disconnected for 1101+ seconds)
+2026-08-20 08:29:18,973 ERROR on_error invoked (session id: 5b4086b2-bba4-4cb0-96d5-e6006c058ba2, error: ConnectionResetError, message: [Errno 54] Connection reset by peer)
+2026-08-20 08:29:18,973 INFO The connection has been closed (session id: 5b4086b2-bba4-4cb0-96d5-e6006c058ba2)
+2026-08-20 08:29:18,973 ERROR Failed to disconnect (session id: 5b4086b2-bba4-4cb0-96d5-e6006c058ba2, error: 'NoneType' object has no attribute 'close')
+2026-08-20 08:29:18,973 INFO The session seems to be already closed. Reconnecting... (session id: 5b4086b2-bba4-4cb0-96d5-e6006c058ba2)
+2026-08-20 08:29:18,975 INFO Stopped receiving messages from a connection (session id: 5b4086b2-bba4-4cb0-96d5-e6006c058ba2)
+2026-08-20 08:29:18,975 INFO Connecting to a new endpoint...
+2026-08-20 08:29:47,153 INFO The connection has been closed (session id: 5b4086b2-bba4-4cb0-96d5-e6006c058ba2)
+2026-08-20 08:29:47,154 INFO A new session has been established (session id: 5ad66a50-5dee-4375-90ac-4b0087b6a99e)
+2026-08-20 08:29:47,154 INFO Connected to a new endpoint...
+2026-08-20 08:29:47,203 INFO Starting to receive messages from a new connection (session id: 5ad66a50-5dee-4375-90ac-4b0087b6a99e)
+2026-08-20 08:31:21,739 ERROR Failed to check the state of sock (session id: 5ad66a50-5dee-4375-90ac-4b0087b6a99e, error: BrokenPipeError, message: [Errno 32] Broken pipe)
+2026-08-20 08:31:56,596 ERROR Failed to check the state of sock (session id: 5ad66a50-5dee-4375-90ac-4b0087b6a99e, error: SSLError, message: [SSL: BAD_WRITE_RETRY] bad write retry (_ssl.c:2483))
+2026-08-20 08:32:31,506 ERROR Failed to check the state of sock (session id: 5ad66a50-5dee-4375-90ac-4b0087b6a99e, error: SSLError, message: [SSL: BAD_WRITE_RETRY] bad write retry (_ssl.c:2483))
+2026-08-20 08:49:10,782 ERROR Failed to check the state of sock (session id: 5ad66a50-5dee-4375-90ac-4b0087b6a99e, error: BrokenPipeError, message: [Errno 32] Broken pipe)
+2026-08-20 08:50:10,550 ERROR Failed to check the state of sock (session id: 5ad66a50-5dee-4375-90ac-4b0087b6a99e, error: BrokenPipeError, message: [Errno 32] Broken pipe)
+2026-08-20 08:50:10,553 INFO The connection has been closed (session id: 5ad66a50-5dee-4375-90ac-4b0087b6a99e)
+2026-08-20 08:50:10,553 INFO The session seems to be already closed. Reconnecting... (session id: 5ad66a50-5dee-4375-90ac-4b0087b6a99e)
+2026-08-20 08:50:10,553 INFO Connecting to a new endpoint...
+2026-08-20 08:50:11,683 INFO The connection has been closed (session id: 5ad66a50-5dee-4375-90ac-4b0087b6a99e)
+2026-08-20 08:50:11,684 INFO A new session has been established (session id: f564fd8b-465f-46e1-afdd-1725215d0211)
+2026-08-20 08:50:11,684 INFO Connected to a new endpoint...
+2026-08-20 08:50:11,783 INFO Stopped receiving messages from a connection (session id: 5ad66a50-5dee-4375-90ac-4b0087b6a99e)
+2026-08-20 08:50:11,887 INFO Starting to receive messages from a new connection (session id: f564fd8b-465f-46e1-afdd-1725215d0211)
+2026-08-20 08:52:21,150 INFO The connection seems to be stale. Disconnecting... (session id: f564fd8b-465f-46e1-afdd-1725215d0211, reason: disconnected for 94+ seconds)
+2026-08-20 08:52:21,620 ERROR on_error invoked (session id: f564fd8b-465f-46e1-afdd-1725215d0211, error: ConnectionResetError, message: [Errno 54] Connection reset by peer)
+2026-08-20 08:52:21,621 INFO The connection has been closed (session id: f564fd8b-465f-46e1-afdd-1725215d0211)
+2026-08-20 08:52:21,624 INFO Stopped receiving messages from a connection (session id: f564fd8b-465f-46e1-afdd-1725215d0211)
+2026-08-20 08:52:21,624 INFO The session seems to be already closed. Reconnecting... (session id: f564fd8b-465f-46e1-afdd-1725215d0211)
+2026-08-20 08:52:21,624 INFO Connecting to a new endpoint...
+2026-08-20 08:52:22,407 INFO The connection has been closed (session id: f564fd8b-465f-46e1-afdd-1725215d0211)
+2026-08-20 08:52:22,408 INFO A new session has been established (session id: 28bcba14-50d4-460b-980c-06d5260e3218)
+2026-08-20 08:52:22,408 INFO Connected to a new endpoint...
+2026-08-20 08:52:22,468 INFO Starting to receive messages from a new connection (session id: 28bcba14-50d4-460b-980c-06d5260e3218)
+2026-08-20 09:04:27,407 INFO The connection seems to be stale. Disconnecting... (session id: 28bcba14-50d4-460b-980c-06d5260e3218, reason: disconnected for 724+ seconds)
+2026-08-20 09:04:27,462 ERROR on_error invoked (session id: 28bcba14-50d4-460b-980c-06d5260e3218, error: ConnectionResetError, message: [Errno 54] Connection reset by peer)
+2026-08-20 09:04:27,462 INFO The connection has been closed (session id: 28bcba14-50d4-460b-980c-06d5260e3218)
+2026-08-20 09:04:27,464 INFO Stopped receiving messages from a connection (session id: 28bcba14-50d4-460b-980c-06d5260e3218)
+2026-08-20 09:04:27,464 INFO The session seems to be already closed. Reconnecting... (session id: 28bcba14-50d4-460b-980c-06d5260e3218)
+2026-08-20 09:04:27,464 INFO Connecting to a new endpoint...
+2026-08-20 09:04:28,394 INFO The connection has been closed (session id: 28bcba14-50d4-460b-980c-06d5260e3218)
+2026-08-20 09:04:28,395 INFO A new session has been established (session id: 11c86b9f-4c4a-4fda-8707-c19fa62ed289)
+2026-08-20 09:04:28,395 INFO Connected to a new endpoint...
+2026-08-20 09:04:28,400 INFO Starting to receive messages from a new connection (session id: 11c86b9f-4c4a-4fda-8707-c19fa62ed289)
+2026-08-20 09:22:18,818 INFO The connection seems to be stale. Disconnecting... (session id: 11c86b9f-4c4a-4fda-8707-c19fa62ed289, reason: disconnected for 1070+ seconds)
+2026-08-20 09:22:18,929 ERROR on_error invoked (session id: 11c86b9f-4c4a-4fda-8707-c19fa62ed289, error: ConnectionResetError, message: [Errno 54] Connection reset by peer)
+2026-08-20 09:22:18,930 INFO The connection has been closed (session id: 11c86b9f-4c4a-4fda-8707-c19fa62ed289)
+2026-08-20 09:22:18,930 ERROR Failed to disconnect (session id: 11c86b9f-4c4a-4fda-8707-c19fa62ed289, error: 'NoneType' object has no attribute 'close')
+2026-08-20 09:22:18,930 INFO The session seems to be already closed. Reconnecting... (session id: 11c86b9f-4c4a-4fda-8707-c19fa62ed289)
+2026-08-20 09:22:18,933 INFO Stopped receiving messages from a connection (session id: 11c86b9f-4c4a-4fda-8707-c19fa62ed289)
+2026-08-20 09:22:18,933 INFO Connecting to a new endpoint...
+2026-08-20 09:22:20,027 INFO The connection has been closed (session id: 11c86b9f-4c4a-4fda-8707-c19fa62ed289)
+2026-08-20 09:22:20,027 INFO A new session has been established (session id: c39b069a-f28d-4cd4-8ba2-1bdb0f792071)
+2026-08-20 09:22:20,027 INFO Connected to a new endpoint...
+2026-08-20 09:22:20,107 INFO Starting to receive messages from a new connection (session id: c39b069a-f28d-4cd4-8ba2-1bdb0f792071)
+2026-08-20 09:23:29,785 INFO The connection seems to be stale. Disconnecting... (session id: c39b069a-f28d-4cd4-8ba2-1bdb0f792071, reason: disconnected for 69+ seconds)
+2026-08-20 09:23:29,792 ERROR on_error invoked (session id: c39b069a-f28d-4cd4-8ba2-1bdb0f792071, error: ConnectionResetError, message: [Errno 54] Connection reset by peer)
+2026-08-20 09:23:29,792 INFO The connection has been closed (session id: c39b069a-f28d-4cd4-8ba2-1bdb0f792071)
+2026-08-20 09:23:29,792 ERROR Failed to disconnect (session id: c39b069a-f28d-4cd4-8ba2-1bdb0f792071, error: 'NoneType' object has no attribute 'close')
+2026-08-20 09:23:29,792 INFO The session seems to be already closed. Reconnecting... (session id: c39b069a-f28d-4cd4-8ba2-1bdb0f792071)
+2026-08-20 09:23:29,795 INFO Stopped receiving messages from a connection (session id: c39b069a-f28d-4cd4-8ba2-1bdb0f792071)
+2026-08-20 09:23:29,795 INFO Connecting to a new endpoint...
+2026-08-20 09:23:30,501 INFO The connection has been closed (session id: c39b069a-f28d-4cd4-8ba2-1bdb0f792071)
+2026-08-20 09:23:30,501 INFO A new session has been established (session id: 5d66432c-1c26-4808-b59a-20eb953a25ff)
+2026-08-20 09:23:30,501 INFO Connected to a new endpoint...
+2026-08-20 09:23:30,541 INFO Starting to receive messages from a new connection (session id: 5d66432c-1c26-4808-b59a-20eb953a25ff)
+2026-08-20 09:24:30,245 INFO The connection seems to be stale. Disconnecting... (session id: 5d66432c-1c26-4808-b59a-20eb953a25ff, reason: disconnected for 59+ seconds)
+2026-08-20 09:24:30,251 ERROR on_error invoked (session id: 5d66432c-1c26-4808-b59a-20eb953a25ff, error: ConnectionResetError, message: [Errno 54] Connection reset by peer)
+2026-08-20 09:24:30,252 INFO The connection has been closed (session id: 5d66432c-1c26-4808-b59a-20eb953a25ff)
+2026-08-20 09:24:30,254 INFO Stopped receiving messages from a connection (session id: 5d66432c-1c26-4808-b59a-20eb953a25ff)
+2026-08-20 09:24:30,254 INFO The session seems to be already closed. Reconnecting... (session id: 5d66432c-1c26-4808-b59a-20eb953a25ff)
+2026-08-20 09:24:30,254 INFO Connecting to a new endpoint...
+2026-08-20 09:24:31,128 INFO The connection has been closed (session id: 5d66432c-1c26-4808-b59a-20eb953a25ff)
+2026-08-20 09:24:31,128 INFO A new session has been established (session id: 90b4a196-f226-488a-907a-12d19cb765b3)
+2026-08-20 09:24:31,128 INFO Connected to a new endpoint...
+2026-08-20 09:24:31,222 INFO Starting to receive messages from a new connection (session id: 90b4a196-f226-488a-907a-12d19cb765b3)
+2026-08-20 09:41:58,090 INFO The connection seems to be stale. Disconnecting... (session id: 90b4a196-f226-488a-907a-12d19cb765b3, reason: disconnected for 1002+ seconds)
+2026-08-20 09:41:58,092 ERROR on_error invoked (session id: 90b4a196-f226-488a-907a-12d19cb765b3, error: ConnectionResetError, message: [Errno 54] Connection reset by peer)
+2026-08-20 09:41:58,093 INFO The connection has been closed (session id: 90b4a196-f226-488a-907a-12d19cb765b3)
+2026-08-20 09:41:58,093 ERROR Failed to disconnect (session id: 90b4a196-f226-488a-907a-12d19cb765b3, error: 'NoneType' object has no attribute 'close')
+2026-08-20 09:41:58,093 INFO The session seems to be already closed. Reconnecting... (session id: 90b4a196-f226-488a-907a-12d19cb765b3)
+2026-08-20 09:41:58,095 INFO Stopped receiving messages from a connection (session id: 90b4a196-f226-488a-907a-12d19cb765b3)
+2026-08-20 09:41:58,095 INFO Connecting to a new endpoint...
+2026-08-20 09:42:26,271 ERROR Failed to establish a connection (session id: 3d00c3d5-13c6-404c-ae9f-275dbc3227ab, error: The read operation timed out)
+2026-08-20 09:42:26,272 ERROR on_error invoked (session id: 90b4a196-f226-488a-907a-12d19cb765b3, error: timeout, message: The read operation timed out)
+2026-08-20 09:42:26,272 INFO The connection has been closed (session id: 3d00c3d5-13c6-404c-ae9f-275dbc3227ab)
+2026-08-20 09:42:26,275 INFO The connection has been closed (session id: 90b4a196-f226-488a-907a-12d19cb765b3)
+2026-08-20 09:42:26,275 INFO A new session has been established (session id: 3d00c3d5-13c6-404c-ae9f-275dbc3227ab)
+2026-08-20 09:42:26,275 INFO Connected to a new endpoint...
+2026-08-20 09:43:01,150 INFO The session seems to be already closed. Reconnecting... (session id: 3d00c3d5-13c6-404c-ae9f-275dbc3227ab)
+2026-08-20 09:43:01,150 INFO Connecting to a new endpoint...
+2026-08-20 09:43:02,238 INFO The connection has been closed (session id: 3d00c3d5-13c6-404c-ae9f-275dbc3227ab)
+2026-08-20 09:43:02,238 INFO A new session has been established (session id: 5301467a-f82d-4045-a9d9-269984a6c32e)
+2026-08-20 09:43:02,238 INFO Connected to a new endpoint...
+2026-08-20 09:43:02,304 INFO Starting to receive messages from a new connection (session id: 5301467a-f82d-4045-a9d9-269984a6c32e)
+2026-08-20 09:44:36,841 INFO The connection seems to be stale. Disconnecting... (session id: 5301467a-f82d-4045-a9d9-269984a6c32e, reason: disconnected for 94+ seconds)
+2026-08-20 09:44:37,011 ERROR on_error invoked (session id: 5301467a-f82d-4045-a9d9-269984a6c32e, error: ConnectionResetError, message: [Errno 54] Connection reset by peer)
+2026-08-20 09:44:37,012 INFO The connection has been closed (session id: 5301467a-f82d-4045-a9d9-269984a6c32e)
+2026-08-20 09:44:37,014 INFO Stopped receiving messages from a connection (session id: 5301467a-f82d-4045-a9d9-269984a6c32e)
+2026-08-20 09:44:37,014 INFO The session seems to be already closed. Reconnecting... (session id: 5301467a-f82d-4045-a9d9-269984a6c32e)
+2026-08-20 09:44:37,014 INFO Connecting to a new endpoint...
+2026-08-20 09:44:38,109 INFO The connection has been closed (session id: 5301467a-f82d-4045-a9d9-269984a6c32e)
+2026-08-20 09:44:38,110 INFO A new session has been established (session id: 22142265-d71e-4d36-8f2e-53e2063f4df7)
+2026-08-20 09:44:38,110 INFO Connected to a new endpoint...
+2026-08-20 09:44:38,176 INFO Starting to receive messages from a new connection (session id: 22142265-d71e-4d36-8f2e-53e2063f4df7)
+2026-08-20 10:02:32,261 INFO The connection seems to be stale. Disconnecting... (session id: 22142265-d71e-4d36-8f2e-53e2063f4df7, reason: disconnected for 1074+ seconds)
+2026-08-20 10:02:32,312 ERROR on_error invoked (session id: 22142265-d71e-4d36-8f2e-53e2063f4df7, error: ConnectionResetError, message: [Errno 54] Connection reset by peer)
+2026-08-20 10:02:32,313 INFO The connection has been closed (session id: 22142265-d71e-4d36-8f2e-53e2063f4df7)
+2026-08-20 10:02:32,313 ERROR Failed to disconnect (session id: 22142265-d71e-4d36-8f2e-53e2063f4df7, error: 'NoneType' object has no attribute 'close')
+2026-08-20 10:02:32,313 INFO The session seems to be already closed. Reconnecting... (session id: 22142265-d71e-4d36-8f2e-53e2063f4df7)
+2026-08-20 10:02:32,315 INFO Stopped receiving messages from a connection (session id: 22142265-d71e-4d36-8f2e-53e2063f4df7)
+2026-08-20 10:02:32,315 INFO Connecting to a new endpoint...
+2026-08-20 10:02:33,409 INFO The connection has been closed (session id: 22142265-d71e-4d36-8f2e-53e2063f4df7)
+2026-08-20 10:02:33,409 INFO A new session has been established (session id: 0723cd53-7fbe-422b-b831-5da7ef4b26af)
+2026-08-20 10:02:33,410 INFO Connected to a new endpoint...
+2026-08-20 10:02:33,477 INFO Starting to receive messages from a new connection (session id: 0723cd53-7fbe-422b-b831-5da7ef4b26af)
+2026-08-20 10:04:08,054 INFO The connection seems to be stale. Disconnecting... (session id: 0723cd53-7fbe-422b-b831-5da7ef4b26af, reason: disconnected for 94+ seconds)
+2026-08-20 10:04:08,142 ERROR on_error invoked (session id: 0723cd53-7fbe-422b-b831-5da7ef4b26af, error: ConnectionResetError, message: [Errno 54] Connection reset by peer)
+2026-08-20 10:04:08,143 INFO The connection has been closed (session id: 0723cd53-7fbe-422b-b831-5da7ef4b26af)
+2026-08-20 10:04:08,144 INFO Stopped receiving messages from a connection (session id: 0723cd53-7fbe-422b-b831-5da7ef4b26af)
+2026-08-20 10:04:08,145 INFO The session seems to be already closed. Reconnecting... (session id: 0723cd53-7fbe-422b-b831-5da7ef4b26af)
+2026-08-20 10:04:08,145 INFO Connecting to a new endpoint...
+2026-08-20 10:04:09,201 INFO The connection has been closed (session id: 0723cd53-7fbe-422b-b831-5da7ef4b26af)
+2026-08-20 10:04:09,202 INFO A new session has been established (session id: 0ff721f7-53b9-4ccf-8c50-e615a7ad538b)
+2026-08-20 10:04:09,202 INFO Connected to a new endpoint...
+2026-08-20 10:04:09,307 INFO Starting to receive messages from a new connection (session id: 0ff721f7-53b9-4ccf-8c50-e615a7ad538b)
+2026-08-20 10:05:18,934 INFO The connection seems to be stale. Disconnecting... (session id: 0ff721f7-53b9-4ccf-8c50-e615a7ad538b, reason: disconnected for 69+ seconds)
+2026-08-20 10:05:18,942 ERROR on_error invoked (session id: 0ff721f7-53b9-4ccf-8c50-e615a7ad538b, error: ConnectionResetError, message: [Errno 54] Connection reset by peer)
+2026-08-20 10:05:18,943 INFO The connection has been closed (session id: 0ff721f7-53b9-4ccf-8c50-e615a7ad538b)
+2026-08-20 10:05:18,945 INFO Stopped receiving messages from a connection (session id: 0ff721f7-53b9-4ccf-8c50-e615a7ad538b)
+2026-08-20 10:05:18,945 INFO The session seems to be already closed. Reconnecting... (session id: 0ff721f7-53b9-4ccf-8c50-e615a7ad538b)
+2026-08-20 10:05:18,945 INFO Connecting to a new endpoint...
+2026-08-20 10:23:36,766 ERROR Failed to send a request to Slack API server: The read operation timed out
+2026-08-20 10:23:36,789 ERROR Failed to check the current session or reconnect to the server (session id: 0ff721f7-53b9-4ccf-8c50-e615a7ad538b, error: timeout, message: The read operation timed out)
+2026-08-20 10:23:46,794 INFO The session seems to be already closed. Reconnecting... (session id: 0ff721f7-53b9-4ccf-8c50-e615a7ad538b)
+2026-08-20 10:23:46,795 INFO Connecting to a new endpoint...
+2026-08-20 10:23:47,513 INFO The connection has been closed (session id: 0ff721f7-53b9-4ccf-8c50-e615a7ad538b)
+2026-08-20 10:23:47,513 INFO A new session has been established (session id: 29b61eb0-4037-4c99-9dea-94d2c3dc448d)
+2026-08-20 10:23:47,513 INFO Connected to a new endpoint...
+2026-08-20 10:23:47,532 INFO Starting to receive messages from a new connection (session id: 29b61eb0-4037-4c99-9dea-94d2c3dc448d)
+2026-08-20 15:00:40,016 INFO The connection seems to be stale. Disconnecting... (session id: 29b61eb0-4037-4c99-9dea-94d2c3dc448d, reason: disconnected for 813+ seconds)
+2026-08-20 15:00:40,032 ERROR on_error invoked (session id: 29b61eb0-4037-4c99-9dea-94d2c3dc448d, error: ConnectionResetError, message: [Errno 54] Connection reset by peer)
+2026-08-20 15:00:40,055 INFO The connection has been closed (session id: 29b61eb0-4037-4c99-9dea-94d2c3dc448d)
+2026-08-20 15:00:40,055 ERROR Failed to disconnect (session id: 29b61eb0-4037-4c99-9dea-94d2c3dc448d, error: 'NoneType' object has no attribute 'close')
+2026-08-20 15:00:40,056 INFO The session seems to be already closed. Reconnecting... (session id: 29b61eb0-4037-4c99-9dea-94d2c3dc448d)
+2026-08-20 15:00:40,067 INFO Stopped receiving messages from a connection (session id: 29b61eb0-4037-4c99-9dea-94d2c3dc448d)
+2026-08-20 15:00:40,067 INFO Connecting to a new endpoint...
+2026-08-20 15:00:40,818 INFO The connection has been closed (session id: 29b61eb0-4037-4c99-9dea-94d2c3dc448d)
+2026-08-20 15:00:40,818 INFO A new session has been established (session id: 8ffac628-e840-4a1e-aa16-51e40fc956f3)
+2026-08-20 15:00:40,818 INFO Connected to a new endpoint...
+2026-08-20 15:00:40,819 INFO Starting to receive messages from a new connection (session id: 8ffac628-e840-4a1e-aa16-51e40fc956f3)
+2026-08-20 15:12:56,111 INFO The connection seems to be stale. Disconnecting... (session id: 8ffac628-e840-4a1e-aa16-51e40fc956f3, reason: disconnected for 695+ seconds)
+2026-08-20 15:12:56,153 ERROR on_error invoked (session id: 8ffac628-e840-4a1e-aa16-51e40fc956f3, error: ConnectionResetError, message: [Errno 54] Connection reset by peer)
+2026-08-20 15:12:56,184 INFO The connection has been closed (session id: 8ffac628-e840-4a1e-aa16-51e40fc956f3)
+2026-08-20 15:12:56,189 INFO Stopped receiving messages from a connection (session id: 8ffac628-e840-4a1e-aa16-51e40fc956f3)
+2026-08-20 15:12:56,799 INFO The session seems to be already closed. Reconnecting... (session id: 8ffac628-e840-4a1e-aa16-51e40fc956f3)
+2026-08-20 15:12:56,806 INFO Connecting to a new endpoint...
+2026-08-20 15:12:57,681 INFO The connection has been closed (session id: 8ffac628-e840-4a1e-aa16-51e40fc956f3)
+2026-08-20 15:12:57,731 INFO A new session has been established (session id: 856aa02a-8750-4f02-9f5f-d279cfc6701e)
+2026-08-20 15:12:57,736 INFO Connected to a new endpoint...
+2026-08-20 15:12:57,738 INFO Starting to receive messages from a new connection (session id: 856aa02a-8750-4f02-9f5f-d279cfc6701e)
+2026-08-20 16:14:37,679 INFO The connection seems to be stale. Disconnecting... (session id: 856aa02a-8750-4f02-9f5f-d279cfc6701e, reason: disconnected for 908+ seconds)
+2026-08-20 16:14:37,687 ERROR on_error invoked (session id: 856aa02a-8750-4f02-9f5f-d279cfc6701e, error: ConnectionResetError, message: [Errno 54] Connection reset by peer)
+2026-08-20 16:14:37,697 INFO The connection has been closed (session id: 856aa02a-8750-4f02-9f5f-d279cfc6701e)
+2026-08-20 16:14:37,704 INFO Stopped receiving messages from a connection (session id: 856aa02a-8750-4f02-9f5f-d279cfc6701e)
+2026-08-20 16:14:37,704 INFO The session seems to be already closed. Reconnecting... (session id: 856aa02a-8750-4f02-9f5f-d279cfc6701e)
+2026-08-20 16:14:37,704 INFO Connecting to a new endpoint...
+2026-08-20 16:14:38,482 INFO The connection has been closed (session id: 856aa02a-8750-4f02-9f5f-d279cfc6701e)
+2026-08-20 16:14:38,483 INFO A new session has been established (session id: 12882e71-227b-41a2-a059-6c977ed3c127)
+2026-08-20 16:14:38,483 INFO Connected to a new endpoint...
+2026-08-20 16:14:38,542 INFO Starting to receive messages from a new connection (session id: 12882e71-227b-41a2-a059-6c977ed3c127)
+2026-08-20 16:31:48,983 INFO The connection seems to be stale. Disconnecting... (session id: 12882e71-227b-41a2-a059-6c977ed3c127, reason: disconnected for 900+ seconds)
+2026-08-20 16:31:48,987 ERROR on_error invoked (session id: 12882e71-227b-41a2-a059-6c977ed3c127, error: ConnectionResetError, message: [Errno 54] Connection reset by peer)
+2026-08-20 16:31:48,998 INFO The connection has been closed (session id: 12882e71-227b-41a2-a059-6c977ed3c127)
+2026-08-20 16:31:48,998 INFO The session seems to be already closed. Reconnecting... (session id: 12882e71-227b-41a2-a059-6c977ed3c127)
+2026-08-20 16:31:48,998 INFO Connecting to a new endpoint...
+2026-08-20 16:31:49,004 ERROR Failed to disconnect (session id: 12882e71-227b-41a2-a059-6c977ed3c127, error: 'NoneType' object has no attribute 'close')
+2026-08-20 16:31:49,007 INFO Stopped receiving messages from a connection (session id: 12882e71-227b-41a2-a059-6c977ed3c127)
+2026-08-20 16:31:49,925 INFO The connection has been closed (session id: 12882e71-227b-41a2-a059-6c977ed3c127)
+2026-08-20 16:31:49,925 INFO A new session has been established (session id: 1ecb9b87-1633-426e-84e7-ed3dded13a94)
+2026-08-20 16:31:49,926 INFO Connected to a new endpoint...
+2026-08-20 16:31:49,948 INFO Starting to receive messages from a new connection (session id: 1ecb9b87-1633-426e-84e7-ed3dded13a94)
+2026-08-20 17:36:32,190 ERROR on_error invoked (session id: 1ecb9b87-1633-426e-84e7-ed3dded13a94, error: BlockingIOError, message: [Errno 35] Resource temporarily unavailable)
+2026-08-20 17:36:32,209 INFO The connection has been closed (session id: 1ecb9b87-1633-426e-84e7-ed3dded13a94)
+2026-08-20 17:36:32,218 INFO Stopped receiving messages from a connection (session id: 1ecb9b87-1633-426e-84e7-ed3dded13a94)
+2026-08-20 17:36:42,195 INFO The session seems to be already closed. Reconnecting... (session id: 1ecb9b87-1633-426e-84e7-ed3dded13a94)
+2026-08-20 17:36:42,196 INFO Connecting to a new endpoint...
+2026-08-20 17:36:42,981 INFO The connection has been closed (session id: 1ecb9b87-1633-426e-84e7-ed3dded13a94)
+2026-08-20 17:36:42,982 INFO A new session has been established (session id: 91b7ce70-623c-46fa-8de5-18757da098ee)
+2026-08-20 17:36:42,982 INFO Connected to a new endpoint...
+2026-08-20 17:36:43,046 INFO Starting to receive messages from a new connection (session id: 91b7ce70-623c-46fa-8de5-18757da098ee)
+2026-08-20 18:25:59,920 INFO The connection seems to be stale. Disconnecting... (session id: 91b7ce70-623c-46fa-8de5-18757da098ee, reason: disconnected for 1075+ seconds)
+2026-08-20 18:25:59,924 ERROR on_error invoked (session id: 91b7ce70-623c-46fa-8de5-18757da098ee, error: ConnectionResetError, message: [Errno 54] Connection reset by peer)
+2026-08-20 18:25:59,930 INFO The connection has been closed (session id: 91b7ce70-623c-46fa-8de5-18757da098ee)
+2026-08-20 18:25:59,932 INFO Stopped receiving messages from a connection (session id: 91b7ce70-623c-46fa-8de5-18757da098ee)
+2026-08-20 18:25:59,932 INFO The session seems to be already closed. Reconnecting... (session id: 91b7ce70-623c-46fa-8de5-18757da098ee)
+2026-08-20 18:25:59,932 INFO Connecting to a new endpoint...
+2026-08-20 18:26:00,658 INFO The connection has been closed (session id: 91b7ce70-623c-46fa-8de5-18757da098ee)
+2026-08-20 18:26:00,658 INFO A new session has been established (session id: 666ff25c-cf44-47b4-b693-407dce7aefc2)
+2026-08-20 18:26:00,658 INFO Connected to a new endpoint...
+2026-08-20 18:26:00,688 INFO Starting to receive messages from a new connection (session id: 666ff25c-cf44-47b4-b693-407dce7aefc2)
+2026-08-20 18:43:28,383 ERROR on_error invoked (session id: 666ff25c-cf44-47b4-b693-407dce7aefc2, error: ConnectionResetError, message: [Errno 54] Connection reset by peer)
+2026-08-20 18:43:28,384 INFO The connection has been closed (session id: 666ff25c-cf44-47b4-b693-407dce7aefc2)
+2026-08-20 18:43:28,385 INFO Stopped receiving messages from a connection (session id: 666ff25c-cf44-47b4-b693-407dce7aefc2)
+2026-08-20 18:58:13,344 INFO The session seems to be already closed. Reconnecting... (session id: 666ff25c-cf44-47b4-b693-407dce7aefc2)
+2026-08-20 18:58:13,345 INFO Connecting to a new endpoint...
+2026-08-20 18:58:14,491 INFO The connection has been closed (session id: 666ff25c-cf44-47b4-b693-407dce7aefc2)
+2026-08-20 18:58:14,492 INFO A new session has been established (session id: d97396e5-37f4-4592-a19c-57ce62471a43)
+2026-08-20 18:58:14,492 INFO Connected to a new endpoint...
+2026-08-20 18:58:14,517 INFO Starting to receive messages from a new connection (session id: d97396e5-37f4-4592-a19c-57ce62471a43)
+2026-08-20 19:00:00,086 INFO The connection seems to be stale. Disconnecting... (session id: d97396e5-37f4-4592-a19c-57ce62471a43, reason: disconnected for 105+ seconds)
+2026-08-20 19:00:00,089 ERROR on_error invoked (session id: d97396e5-37f4-4592-a19c-57ce62471a43, error: ConnectionResetError, message: [Errno 54] Connection reset by peer)
+2026-08-20 19:00:00,089 INFO The connection has been closed (session id: d97396e5-37f4-4592-a19c-57ce62471a43)
+2026-08-20 19:00:00,089 ERROR Failed to disconnect (session id: d97396e5-37f4-4592-a19c-57ce62471a43, error: 'NoneType' object has no attribute 'close')
+2026-08-20 19:00:00,089 INFO The session seems to be already closed. Reconnecting... (session id: d97396e5-37f4-4592-a19c-57ce62471a43)
+2026-08-20 19:00:00,091 INFO Stopped receiving messages from a connection (session id: d97396e5-37f4-4592-a19c-57ce62471a43)
+2026-08-20 19:00:00,091 INFO Connecting to a new endpoint...
+2026-08-20 19:00:00,830 INFO The connection has been closed (session id: d97396e5-37f4-4592-a19c-57ce62471a43)
+2026-08-20 19:00:00,830 INFO A new session has been established (session id: 675c201d-a080-4335-afc1-60781db8d51f)
+2026-08-20 19:00:00,831 INFO Connected to a new endpoint...
+2026-08-20 19:00:00,841 INFO Starting to receive messages from a new connection (session id: 675c201d-a080-4335-afc1-60781db8d51f)
+2026-08-20 19:22:34,052 INFO The connection seems to be stale. Disconnecting... (session id: 675c201d-a080-4335-afc1-60781db8d51f, reason: disconnected for 1353+ seconds)
+2026-08-20 19:22:34,076 ERROR on_error invoked (session id: 675c201d-a080-4335-afc1-60781db8d51f, error: ConnectionResetError, message: [Errno 54] Connection reset by peer)
+2026-08-20 19:22:34,077 INFO The connection has been closed (session id: 675c201d-a080-4335-afc1-60781db8d51f)
+2026-08-20 19:22:34,079 INFO Stopped receiving messages from a connection (session id: 675c201d-a080-4335-afc1-60781db8d51f)
+2026-08-20 19:22:34,079 INFO The session seems to be already closed. Reconnecting... (session id: 675c201d-a080-4335-afc1-60781db8d51f)
+2026-08-20 19:22:34,080 INFO Connecting to a new endpoint...
+2026-08-20 19:22:35,174 INFO The connection has been closed (session id: 675c201d-a080-4335-afc1-60781db8d51f)
+2026-08-20 19:22:35,174 INFO A new session has been established (session id: 8b823085-e3c6-404f-8c68-a03fb37a72c2)
+2026-08-20 19:22:35,174 INFO Connected to a new endpoint...
+2026-08-20 19:22:35,254 INFO Starting to receive messages from a new connection (session id: 8b823085-e3c6-404f-8c68-a03fb37a72c2)
+2026-08-20 19:38:05,912 INFO The connection seems to be stale. Disconnecting... (session id: 8b823085-e3c6-404f-8c68-a03fb37a72c2, reason: disconnected for 930+ seconds)
+2026-08-20 19:38:05,914 ERROR on_error invoked (session id: 8b823085-e3c6-404f-8c68-a03fb37a72c2, error: ConnectionResetError, message: [Errno 54] Connection reset by peer)
+2026-08-20 19:38:05,915 INFO The connection has been closed (session id: 8b823085-e3c6-404f-8c68-a03fb37a72c2)
+2026-08-20 19:38:05,917 INFO Stopped receiving messages from a connection (session id: 8b823085-e3c6-404f-8c68-a03fb37a72c2)
+2026-08-20 19:38:05,917 INFO The session seems to be already closed. Reconnecting... (session id: 8b823085-e3c6-404f-8c68-a03fb37a72c2)
+2026-08-20 19:38:05,918 INFO Connecting to a new endpoint...
+2026-08-20 19:41:45,010 ERROR Failed to establish a connection (session id: 0cd525e8-3c4f-4283-bff8-4c73dd5ea4c4, error: The read operation timed out)
+2026-08-20 19:41:45,012 ERROR on_error invoked (session id: 8b823085-e3c6-404f-8c68-a03fb37a72c2, error: timeout, message: The read operation timed out)
+2026-08-20 19:41:45,012 INFO The connection has been closed (session id: 0cd525e8-3c4f-4283-bff8-4c73dd5ea4c4)
+2026-08-20 19:41:45,022 INFO The connection has been closed (session id: 8b823085-e3c6-404f-8c68-a03fb37a72c2)
+2026-08-20 19:41:45,022 INFO A new session has been established (session id: 0cd525e8-3c4f-4283-bff8-4c73dd5ea4c4)
+2026-08-20 19:41:45,022 INFO Connected to a new endpoint...
+2026-08-20 19:41:55,029 INFO The session seems to be already closed. Reconnecting... (session id: 0cd525e8-3c4f-4283-bff8-4c73dd5ea4c4)
+2026-08-20 19:41:55,510 INFO Connecting to a new endpoint...
+2026-08-20 19:41:56,366 INFO The connection has been closed (session id: 0cd525e8-3c4f-4283-bff8-4c73dd5ea4c4)
+2026-08-20 19:41:56,366 INFO A new session has been established (session id: 0dff94e8-76a9-4d88-9f72-e8d1e18930d9)
+2026-08-20 19:41:56,366 INFO Connected to a new endpoint...
+2026-08-20 19:41:56,465 INFO Starting to receive messages from a new connection (session id: 0dff94e8-76a9-4d88-9f72-e8d1e18930d9)
+2026-08-20 21:00:34,377 INFO The connection seems to be stale. Disconnecting... (session id: 0dff94e8-76a9-4d88-9f72-e8d1e18930d9, reason: disconnected for 735+ seconds)
+2026-08-20 21:00:34,397 ERROR on_error invoked (session id: 0dff94e8-76a9-4d88-9f72-e8d1e18930d9, error: ConnectionResetError, message: [Errno 54] Connection reset by peer)
+2026-08-20 21:00:34,406 INFO The connection has been closed (session id: 0dff94e8-76a9-4d88-9f72-e8d1e18930d9)
+2026-08-20 21:00:34,406 ERROR Failed to disconnect (session id: 0dff94e8-76a9-4d88-9f72-e8d1e18930d9, error: 'NoneType' object has no attribute 'close')
+2026-08-20 21:00:34,406 INFO The session seems to be already closed. Reconnecting... (session id: 0dff94e8-76a9-4d88-9f72-e8d1e18930d9)
+2026-08-20 21:00:34,408 INFO Stopped receiving messages from a connection (session id: 0dff94e8-76a9-4d88-9f72-e8d1e18930d9)
+2026-08-20 21:00:34,408 INFO Connecting to a new endpoint...
+2026-08-20 21:00:35,709 INFO The connection has been closed (session id: 0dff94e8-76a9-4d88-9f72-e8d1e18930d9)
+2026-08-20 21:00:35,709 INFO A new session has been established (session id: 850adf34-512b-4424-a946-46d6a88e5272)
+2026-08-20 21:00:35,709 INFO Connected to a new endpoint...
+2026-08-20 21:00:35,765 INFO Starting to receive messages from a new connection (session id: 850adf34-512b-4424-a946-46d6a88e5272)
+2026-08-20 21:15:46,390 ERROR on_error invoked (session id: 850adf34-512b-4424-a946-46d6a88e5272, error: ConnectionResetError, message: [Errno 54] Connection reset by peer)
+2026-08-20 21:15:46,392 INFO The connection has been closed (session id: 850adf34-512b-4424-a946-46d6a88e5272)
+2026-08-20 21:15:46,394 INFO Stopped receiving messages from a connection (session id: 850adf34-512b-4424-a946-46d6a88e5272)
+2026-08-20 21:33:02,575 INFO The session seems to be already closed. Reconnecting... (session id: 850adf34-512b-4424-a946-46d6a88e5272)
+2026-08-20 21:33:02,575 INFO Connecting to a new endpoint...
+2026-08-20 21:33:03,803 INFO The connection has been closed (session id: 850adf34-512b-4424-a946-46d6a88e5272)
+2026-08-20 21:33:03,804 INFO A new session has been established (session id: 761ce771-6859-45ed-bea6-56e982f377fc)
+2026-08-20 21:33:03,804 INFO Connected to a new endpoint...
+2026-08-20 21:33:03,894 INFO Starting to receive messages from a new connection (session id: 761ce771-6859-45ed-bea6-56e982f377fc)
+2026-08-20 21:54:22,213 INFO The connection seems to be stale. Disconnecting... (session id: 761ce771-6859-45ed-bea6-56e982f377fc, reason: disconnected for 1278+ seconds)
+2026-08-20 21:54:22,250 ERROR on_error invoked (session id: 761ce771-6859-45ed-bea6-56e982f377fc, error: ConnectionResetError, message: [Errno 54] Connection reset by peer)
+2026-08-20 21:54:22,252 INFO The connection has been closed (session id: 761ce771-6859-45ed-bea6-56e982f377fc)
+2026-08-20 21:54:22,254 INFO The session seems to be already closed. Reconnecting... (session id: 761ce771-6859-45ed-bea6-56e982f377fc)
+2026-08-20 21:54:22,259 INFO Connecting to a new endpoint...
+2026-08-20 21:54:22,303 ERROR Failed to disconnect (session id: 761ce771-6859-45ed-bea6-56e982f377fc, error: 'NoneType' object has no attribute 'close')
+2026-08-20 21:54:22,358 INFO Stopped receiving messages from a connection (session id: 761ce771-6859-45ed-bea6-56e982f377fc)
+2026-08-20 21:54:24,024 INFO The connection has been closed (session id: 761ce771-6859-45ed-bea6-56e982f377fc)
+2026-08-20 21:54:24,027 INFO A new session has been established (session id: 2bbf63a3-65c8-4fc3-be4a-6a75fa8b905b)
+2026-08-20 21:54:24,028 INFO Connected to a new endpoint...
+2026-08-20 21:54:24,051 INFO Starting to receive messages from a new connection (session id: 2bbf63a3-65c8-4fc3-be4a-6a75fa8b905b)
