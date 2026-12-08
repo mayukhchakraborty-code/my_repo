@@ -1,0 +1,54 @@
+{
+  "id": "0fc65fda-2ea0-5e32-9315-fe124e0c8f96",
+  "submittedDateUtc": "2026-11-20T15:01:41+00:00",
+  "startDate": null,
+  "referenceId": "traf-ihs-SC_LEGACY-v10",
+  "finishDate": "2025-12-28T20:00:00+00:00",
+  "imo": 9346067,
+  "reportVersionId": "traf-ihs-SC_LEGACY-v10-OFF_HIRE",
+  "reportType": "OFF_HIRE",
+  "sections": [
+    {
+      "type": "REPORTING_PERIOD",
+      "data": {
+        "startDate": null,
+        "finishDate": "2025-12-28T20:00:00+00:00",
+        "durationHours": null
+      }
+    },
+    {
+      "type": "OFF_HIRE_EVENT",
+      "data": {
+        "delayType": "Off_Hire",
+        "reasonForDelay": null,
+        "offHirePerGrade": {
+          "mgo": {
+            "consumption": 1.9
+          }
+        }
+      }
+    },
+    {
+      "type": "GENERAL_COMMENTS",
+      "data": {
+        "remark": "Trafigura IHS ledger; voyage 10; WET FREIGHT; MR"
+      }
+    }
+  ],
+  "deleted": false,
+  "syntheticReport": true,
+  "metaData": {
+    "source": "trafigura_offhire_api",
+    "sourceVesselName": "SC LEGACY",
+    "sourceVoyageNo": 10,
+    "sourceRows": 1,
+    "customReport": false
+  },
+  "validationIssues": [
+    "START_DATE_MISSING: API/Excel has no off-hire start",
+    "FINISH_IS_VOYAGE_COMPLETE: not the off-hire end",
+    "REASON_MISSING: no reasonForDelay in source"
+  ],
+  "isValid": true,
+  "tenant": "trafigura"
+}

@@ -1,0 +1,57 @@
+{
+  "id": "e3735849-4bf8-549e-882a-46023e9a8be8",
+  "submittedDateUtc": "2026-11-20T15:01:41+00:00",
+  "startDate": null,
+  "referenceId": "traf-ihs-SPYROS-v26",
+  "finishDate": "2025-11-12T20:12:00+00:00",
+  "imo": 9877171,
+  "reportVersionId": "traf-ihs-SPYROS-v26-OFF_HIRE",
+  "reportType": "OFF_HIRE",
+  "sections": [
+    {
+      "type": "REPORTING_PERIOD",
+      "data": {
+        "startDate": null,
+        "finishDate": "2025-11-12T20:12:00+00:00",
+        "durationHours": null
+      }
+    },
+    {
+      "type": "OFF_HIRE_EVENT",
+      "data": {
+        "delayType": "Off_Hire",
+        "reasonForDelay": null,
+        "offHirePerGrade": {
+          "hsfo": {
+            "consumption": 454.0
+          },
+          "mgo": {
+            "consumption": 185.5
+          }
+        }
+      }
+    },
+    {
+      "type": "GENERAL_COMMENTS",
+      "data": {
+        "remark": "Trafigura IHS ledger; voyage 26; WET FREIGHT; SUEZMAX"
+      }
+    }
+  ],
+  "deleted": false,
+  "syntheticReport": true,
+  "metaData": {
+    "source": "trafigura_offhire_api",
+    "sourceVesselName": "SPYROS",
+    "sourceVoyageNo": 26,
+    "sourceRows": 2,
+    "customReport": false
+  },
+  "validationIssues": [
+    "START_DATE_MISSING: API/Excel has no off-hire start",
+    "FINISH_IS_VOYAGE_COMPLETE: not the off-hire end",
+    "REASON_MISSING: no reasonForDelay in source"
+  ],
+  "isValid": true,
+  "tenant": "trafigura"
+}

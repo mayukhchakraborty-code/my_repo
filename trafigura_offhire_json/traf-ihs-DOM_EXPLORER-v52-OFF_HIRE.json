@@ -1,0 +1,55 @@
+{
+  "id": "3911eb47-ddc4-51ea-8d79-a1b420680555",
+  "submittedDateUtc": "2026-11-20T15:01:41+00:00",
+  "startDate": null,
+  "referenceId": "traf-ihs-DOM_EXPLORER-v52",
+  "finishDate": "2026-08-25T08:00:00+00:00",
+  "imo": null,
+  "reportVersionId": "traf-ihs-DOM_EXPLORER-v52-OFF_HIRE",
+  "reportType": "OFF_HIRE",
+  "sections": [
+    {
+      "type": "REPORTING_PERIOD",
+      "data": {
+        "startDate": null,
+        "finishDate": "2026-08-25T08:00:00+00:00",
+        "durationHours": null
+      }
+    },
+    {
+      "type": "OFF_HIRE_EVENT",
+      "data": {
+        "delayType": "Off_Hire",
+        "reasonForDelay": null,
+        "offHirePerGrade": {
+          "hsfo": {
+            "consumption": 6.45
+          }
+        }
+      }
+    },
+    {
+      "type": "GENERAL_COMMENTS",
+      "data": {
+        "remark": "Trafigura IHS ledger; voyage 52; WET FREIGHT; VLGC"
+      }
+    }
+  ],
+  "deleted": false,
+  "syntheticReport": true,
+  "metaData": {
+    "source": "trafigura_offhire_api",
+    "sourceVesselName": "DOM EXPLORER",
+    "sourceVoyageNo": 52,
+    "sourceRows": 1,
+    "customReport": false
+  },
+  "validationIssues": [
+    "IMO_NOT_FOUND: vessel name not matched in MDA",
+    "START_DATE_MISSING: API/Excel has no off-hire start",
+    "FINISH_IS_VOYAGE_COMPLETE: not the off-hire end",
+    "REASON_MISSING: no reasonForDelay in source"
+  ],
+  "isValid": false,
+  "tenant": "trafigura"
+}

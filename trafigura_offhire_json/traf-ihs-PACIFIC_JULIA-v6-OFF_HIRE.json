@@ -1,0 +1,57 @@
+{
+  "id": "8c2c5fef-ec62-53b6-bd4e-fb02fa7d1abc",
+  "submittedDateUtc": "2026-11-20T15:01:41+00:00",
+  "startDate": null,
+  "referenceId": "traf-ihs-PACIFIC_JULIA-v6",
+  "finishDate": "2026-09-16T12:00:00+00:00",
+  "imo": 9772046,
+  "reportVersionId": "traf-ihs-PACIFIC_JULIA-v6-OFF_HIRE",
+  "reportType": "OFF_HIRE",
+  "sections": [
+    {
+      "type": "REPORTING_PERIOD",
+      "data": {
+        "startDate": null,
+        "finishDate": "2026-09-16T12:00:00+00:00",
+        "durationHours": null
+      }
+    },
+    {
+      "type": "OFF_HIRE_EVENT",
+      "data": {
+        "delayType": "Off_Hire",
+        "reasonForDelay": null,
+        "offHirePerGrade": {
+          "hsfo": {
+            "consumption": 9.33
+          },
+          "mgo": {
+            "consumption": 26.471
+          }
+        }
+      }
+    },
+    {
+      "type": "GENERAL_COMMENTS",
+      "data": {
+        "remark": "Trafigura IHS ledger; voyage 6; WET FREIGHT; LR1"
+      }
+    }
+  ],
+  "deleted": false,
+  "syntheticReport": true,
+  "metaData": {
+    "source": "trafigura_offhire_api",
+    "sourceVesselName": "PACIFIC JULIA",
+    "sourceVoyageNo": 6,
+    "sourceRows": 2,
+    "customReport": false
+  },
+  "validationIssues": [
+    "START_DATE_MISSING: API/Excel has no off-hire start",
+    "FINISH_IS_VOYAGE_COMPLETE: not the off-hire end",
+    "REASON_MISSING: no reasonForDelay in source"
+  ],
+  "isValid": true,
+  "tenant": "trafigura"
+}

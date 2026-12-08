@@ -1,0 +1,57 @@
+{
+  "id": "28456a27-43eb-5d9b-b98b-10437dcfe427",
+  "submittedDateUtc": "2026-11-20T15:01:41+00:00",
+  "startDate": null,
+  "referenceId": "traf-ihs-MONJASA_MASTER-v25",
+  "finishDate": "2026-01-12T11:30:00+00:00",
+  "imo": 9461659,
+  "reportVersionId": "traf-ihs-MONJASA_MASTER-v25-OFF_HIRE",
+  "reportType": "OFF_HIRE",
+  "sections": [
+    {
+      "type": "REPORTING_PERIOD",
+      "data": {
+        "startDate": null,
+        "finishDate": "2026-01-12T11:30:00+00:00",
+        "durationHours": null
+      }
+    },
+    {
+      "type": "OFF_HIRE_EVENT",
+      "data": {
+        "delayType": "Off_Hire",
+        "reasonForDelay": null,
+        "offHirePerGrade": {
+          "vlsfo": {
+            "consumption": 63.3
+          },
+          "mgo": {
+            "consumption": 0.2
+          }
+        }
+      }
+    },
+    {
+      "type": "GENERAL_COMMENTS",
+      "data": {
+        "remark": "Trafigura IHS ledger; voyage 25; WET FREIGHT; MR"
+      }
+    }
+  ],
+  "deleted": false,
+  "syntheticReport": true,
+  "metaData": {
+    "source": "trafigura_offhire_api",
+    "sourceVesselName": "MONJASA MASTER",
+    "sourceVoyageNo": 25,
+    "sourceRows": 2,
+    "customReport": false
+  },
+  "validationIssues": [
+    "START_DATE_MISSING: API/Excel has no off-hire start",
+    "FINISH_IS_VOYAGE_COMPLETE: not the off-hire end",
+    "REASON_MISSING: no reasonForDelay in source"
+  ],
+  "isValid": true,
+  "tenant": "trafigura"
+}

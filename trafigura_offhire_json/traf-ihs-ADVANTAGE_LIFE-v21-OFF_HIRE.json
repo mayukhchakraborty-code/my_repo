@@ -1,0 +1,55 @@
+{
+  "id": "c703b554-ad7f-5c23-afbd-440c9ad543eb",
+  "submittedDateUtc": "2026-11-20T15:01:41+00:00",
+  "startDate": null,
+  "referenceId": "traf-ihs-ADVANTAGE_LIFE-v21",
+  "finishDate": "2026-03-19T17:30:00+00:00",
+  "imo": 9708564,
+  "reportVersionId": "traf-ihs-ADVANTAGE_LIFE-v21-OFF_HIRE",
+  "reportType": "OFF_HIRE",
+  "sections": [
+    {
+      "type": "REPORTING_PERIOD",
+      "data": {
+        "startDate": null,
+        "finishDate": "2026-03-19T17:30:00+00:00",
+        "durationHours": null
+      }
+    },
+    {
+      "type": "OFF_HIRE_EVENT",
+      "data": {
+        "delayType": "Off_Hire",
+        "reasonForDelay": null,
+        "offHirePerGrade": {
+          "mgo": {
+            "consumption": 191.92
+          }
+        }
+      }
+    },
+    {
+      "type": "GENERAL_COMMENTS",
+      "data": {
+        "remark": "Trafigura IHS ledger; voyage 21; WET FREIGHT; LR2"
+      }
+    }
+  ],
+  "deleted": false,
+  "syntheticReport": true,
+  "metaData": {
+    "source": "trafigura_offhire_api",
+    "sourceVesselName": "ADVANTAGE LIFE",
+    "sourceVoyageNo": 21,
+    "sourceRows": 5,
+    "customReport": false
+  },
+  "validationIssues": [
+    "START_DATE_MISSING: API/Excel has no off-hire start",
+    "FINISH_IS_VOYAGE_COMPLETE: not the off-hire end",
+    "REASON_MISSING: no reasonForDelay in source",
+    "MULTIPLE_POSTINGS: >1 row per fuel in voyage (netted)"
+  ],
+  "isValid": true,
+  "tenant": "trafigura"
+}

@@ -1,0 +1,58 @@
+{
+  "id": "e1b18159-d4ee-5c1c-9d6d-722d56c19907",
+  "submittedDateUtc": "2026-11-20T15:01:41+00:00",
+  "startDate": null,
+  "referenceId": "traf-ihs-CLIPPER_EXPLORER-v37",
+  "finishDate": "2026-06-18T16:42:00+00:00",
+  "imo": null,
+  "reportVersionId": "traf-ihs-CLIPPER_EXPLORER-v37-OFF_HIRE",
+  "reportType": "OFF_HIRE",
+  "sections": [
+    {
+      "type": "REPORTING_PERIOD",
+      "data": {
+        "startDate": null,
+        "finishDate": "2026-06-18T16:42:00+00:00",
+        "durationHours": null
+      }
+    },
+    {
+      "type": "OFF_HIRE_EVENT",
+      "data": {
+        "delayType": "Off_Hire",
+        "reasonForDelay": null,
+        "offHirePerGrade": {
+          "hsfo": {
+            "consumption": 2.0
+          },
+          "mgo": {
+            "consumption": 1.6
+          }
+        }
+      }
+    },
+    {
+      "type": "GENERAL_COMMENTS",
+      "data": {
+        "remark": "Trafigura IHS ledger; voyage 37; WET FREIGHT; VLGC"
+      }
+    }
+  ],
+  "deleted": false,
+  "syntheticReport": true,
+  "metaData": {
+    "source": "trafigura_offhire_api",
+    "sourceVesselName": "CLIPPER EXPLORER",
+    "sourceVoyageNo": 37,
+    "sourceRows": 2,
+    "customReport": false
+  },
+  "validationIssues": [
+    "IMO_NOT_FOUND: vessel name not matched in MDA",
+    "START_DATE_MISSING: API/Excel has no off-hire start",
+    "FINISH_IS_VOYAGE_COMPLETE: not the off-hire end",
+    "REASON_MISSING: no reasonForDelay in source"
+  ],
+  "isValid": false,
+  "tenant": "trafigura"
+}

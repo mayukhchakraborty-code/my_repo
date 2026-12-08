@@ -1,0 +1,11 @@
+# Packages for Streamlit in Snowflake (warehouse runtime, Snowflake Anaconda channel).
+# Snowsight reads this file from the app's stage. snowflake-snowpark-python is always included.
+name: sf_env
+channels:
+  - snowflake
+dependencies:
+  - streamlit=1.39.0
+  - pandas
+  - openpyxl
+  - reportlab
+  - matplotlib

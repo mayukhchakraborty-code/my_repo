@@ -1,0 +1,54 @@
+{
+  "id": "73167187-bb72-5d41-ab93-c3f06b788fa1",
+  "submittedDateUtc": "2026-11-20T15:01:41+00:00",
+  "startDate": null,
+  "referenceId": "traf-ihs-YAMI_BENEFIT-v7",
+  "finishDate": "2026-06-10T05:12:00+00:00",
+  "imo": 1036020,
+  "reportVersionId": "traf-ihs-YAMI_BENEFIT-v7-OFF_HIRE",
+  "reportType": "OFF_HIRE",
+  "sections": [
+    {
+      "type": "REPORTING_PERIOD",
+      "data": {
+        "startDate": null,
+        "finishDate": "2026-06-10T05:12:00+00:00",
+        "durationHours": null
+      }
+    },
+    {
+      "type": "OFF_HIRE_EVENT",
+      "data": {
+        "delayType": "Off_Hire",
+        "reasonForDelay": null,
+        "offHirePerGrade": {
+          "mgo": {
+            "consumption": 0.12
+          }
+        }
+      }
+    },
+    {
+      "type": "GENERAL_COMMENTS",
+      "data": {
+        "remark": "Trafigura IHS ledger; voyage 7; DRY FREIGHT; ULTRAMAX"
+      }
+    }
+  ],
+  "deleted": false,
+  "syntheticReport": true,
+  "metaData": {
+    "source": "trafigura_offhire_api",
+    "sourceVesselName": "YAMI BENEFIT",
+    "sourceVoyageNo": 7,
+    "sourceRows": 1,
+    "customReport": false
+  },
+  "validationIssues": [
+    "START_DATE_MISSING: API/Excel has no off-hire start",
+    "FINISH_IS_VOYAGE_COMPLETE: not the off-hire end",
+    "REASON_MISSING: no reasonForDelay in source"
+  ],
+  "isValid": true,
+  "tenant": "trafigura"
+}

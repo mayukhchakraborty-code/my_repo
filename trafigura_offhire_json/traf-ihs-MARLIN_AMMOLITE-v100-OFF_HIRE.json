@@ -1,0 +1,57 @@
+{
+  "id": "12388c0e-18f1-5cf0-9cbc-83894c51f941",
+  "submittedDateUtc": "2026-11-20T15:01:41+00:00",
+  "startDate": null,
+  "referenceId": "traf-ihs-MARLIN_AMMOLITE-v100",
+  "finishDate": "2026-08-06T08:06:00+00:00",
+  "imo": 9697246,
+  "reportVersionId": "traf-ihs-MARLIN_AMMOLITE-v100-OFF_HIRE",
+  "reportType": "OFF_HIRE",
+  "sections": [
+    {
+      "type": "REPORTING_PERIOD",
+      "data": {
+        "startDate": null,
+        "finishDate": "2026-08-06T08:06:00+00:00",
+        "durationHours": null
+      }
+    },
+    {
+      "type": "OFF_HIRE_EVENT",
+      "data": {
+        "delayType": "Off_Hire",
+        "reasonForDelay": null,
+        "offHirePerGrade": {
+          "hsfo": {
+            "consumption": 652.37
+          },
+          "mgo": {
+            "consumption": 104.51
+          }
+        }
+      }
+    },
+    {
+      "type": "GENERAL_COMMENTS",
+      "data": {
+        "remark": "Trafigura IHS ledger; voyage 100; WET FREIGHT; MR"
+      }
+    }
+  ],
+  "deleted": false,
+  "syntheticReport": true,
+  "metaData": {
+    "source": "trafigura_offhire_api",
+    "sourceVesselName": "MARLIN AMMOLITE",
+    "sourceVoyageNo": 100,
+    "sourceRows": 2,
+    "customReport": false
+  },
+  "validationIssues": [
+    "START_DATE_MISSING: API/Excel has no off-hire start",
+    "FINISH_IS_VOYAGE_COMPLETE: not the off-hire end",
+    "REASON_MISSING: no reasonForDelay in source"
+  ],
+  "isValid": true,
+  "tenant": "trafigura"
+}

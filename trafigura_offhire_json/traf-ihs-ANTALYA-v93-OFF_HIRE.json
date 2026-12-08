@@ -1,0 +1,58 @@
+{
+  "id": "4ab6e9a1-5f65-5b62-8460-efe34b1d8bac",
+  "submittedDateUtc": "2026-11-20T15:01:41+00:00",
+  "startDate": null,
+  "referenceId": "traf-ihs-ANTALYA-v93",
+  "finishDate": "2026-08-28T09:00:00+00:00",
+  "imo": 9747338,
+  "reportVersionId": "traf-ihs-ANTALYA-v93-OFF_HIRE",
+  "reportType": "OFF_HIRE",
+  "sections": [
+    {
+      "type": "REPORTING_PERIOD",
+      "data": {
+        "startDate": null,
+        "finishDate": "2026-08-28T09:00:00+00:00",
+        "durationHours": null
+      }
+    },
+    {
+      "type": "OFF_HIRE_EVENT",
+      "data": {
+        "delayType": "Off_Hire",
+        "reasonForDelay": null,
+        "offHirePerGrade": {
+          "vlsfo": {
+            "consumption": 59.4561
+          },
+          "mgo": {
+            "consumption": 129.561
+          }
+        }
+      }
+    },
+    {
+      "type": "GENERAL_COMMENTS",
+      "data": {
+        "remark": "Trafigura IHS ledger; voyage 93; WET FREIGHT; MR"
+      }
+    }
+  ],
+  "deleted": false,
+  "syntheticReport": true,
+  "metaData": {
+    "source": "trafigura_offhire_api",
+    "sourceVesselName": "ANTALYA",
+    "sourceVoyageNo": 93,
+    "sourceRows": 4,
+    "customReport": false
+  },
+  "validationIssues": [
+    "START_DATE_MISSING: API/Excel has no off-hire start",
+    "FINISH_IS_VOYAGE_COMPLETE: not the off-hire end",
+    "REASON_MISSING: no reasonForDelay in source",
+    "MULTIPLE_POSTINGS: >1 row per fuel in voyage (netted)"
+  ],
+  "isValid": true,
+  "tenant": "trafigura"
+}

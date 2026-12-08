@@ -1,0 +1,33 @@
+{"level":"INFO","message":"[8:20:36.702 PM]: Creating new connection object"}
+{"level":"INFO","message":"[8:20:36.706 PM]: Creating Connection[id: 41dcea6b-61b8-4d26-8847-0510fd8542c6] with host: SIPNVNH-YQ43144.snowflakecomputing.com, account: SIPNVNH-YQ43144, accessUrl: https://SIPNVNH-YQ43144.snowflakecomputing.com, user: MAYUKH.CHAKRABORTY@ZERONORTH.COM, role: READER, database: undefined, schema: undefined, warehouse: ETL_WH_SMALL, proxy was not configured, password is not provided, region: undefined, authenticator: EXTERNALBROWSER, ocsp mode: INSECURE, os: darwin, os version: 27.2.0"}
+{"level":"INFO","message":"[8:20:36.706 PM]: Connection[id: 41dcea6b-61b8-4d26-8847-0510fd8542c6] additional details: passcode in password is provided, passcode is not provided, private key is not provided, application: undefined, client name: snowflake-sdk, client version: 3.4.1, retry timeout: 300, private key path: undefined, private key pass is not provided, client store temporary credential: false, browser response timeout: 120000"}
+{"level":"INFO","message":"[8:20:36.706 PM]: Connection[id: 41dcea6b-61b8-4d26-8847-0510fd8542c6] - connection object created successfully."}
+{"level":"INFO","message":"[8:20:36.707 PM]: Connection[id: 41dcea6b-61b8-4d26-8847-0510fd8542c6] - async connecting. Associated Snowflake domain: GLOBAL"}
+{"level":"INFO","message":"[8:20:36.708 PM]: Trying to initialize Easy Logging"}
+{"level":"INFO","message":"[8:20:36.709 PM]: No client config detected."}
+{"level":"INFO","message":"[8:20:36.709 PM]: No config file path found. Client config will not be used."}
+{"level":"INFO","message":"[8:20:36.709 PM]: Easy Logging is disabled as no config has been found"}
+{"level":"INFO","message":"[8:20:41.163 PM]: Connection[id: 41dcea6b-61b8-4d26-8847-0510fd8542c6] - authentication successful using: EXTERNALBROWSER"}
+{"level":"INFO","message":"[8:20:41.799 PM]: Connection[id: 41dcea6b-61b8-4d26-8847-0510fd8542c6] - connection established successfully after 5092.33 milliseconds"}
+{"level":"INFO","message":"[3:14:29.211 PM]: Creating new connection object"}
+{"level":"INFO","message":"[3:14:29.214 PM]: Creating Connection[id: 7336638e-7d3f-4229-85b5-7511d4981763] with host: SIPNVNH-YQ43144.snowflakecomputing.com, account: SIPNVNH-YQ43144, accessUrl: https://SIPNVNH-YQ43144.snowflakecomputing.com, user: MAYUKH.CHAKRABORTY@ZERONORTH.COM, role: READER, database: undefined, schema: undefined, warehouse: ETL_WH_SMALL, proxy was not configured, password is not provided, region: undefined, authenticator: EXTERNALBROWSER, ocsp mode: INSECURE, os: darwin, os version: 27.2.0"}
+{"level":"INFO","message":"[3:14:29.214 PM]: Connection[id: 7336638e-7d3f-4229-85b5-7511d4981763] additional details: passcode in password is provided, passcode is not provided, private key is not provided, application: undefined, client name: snowflake-sdk, client version: 3.4.1, retry timeout: 300, private key path: undefined, private key pass is not provided, client store temporary credential: false, browser response timeout: 120000"}
+{"level":"INFO","message":"[3:14:29.214 PM]: Connection[id: 7336638e-7d3f-4229-85b5-7511d4981763] - connection object created successfully."}
+{"level":"INFO","message":"[3:14:29.214 PM]: Connection[id: 7336638e-7d3f-4229-85b5-7511d4981763] - async connecting. Associated Snowflake domain: GLOBAL"}
+{"level":"INFO","message":"[3:14:29.215 PM]: Trying to initialize Easy Logging"}
+{"level":"INFO","message":"[3:14:29.215 PM]: No client config detected."}
+{"level":"INFO","message":"[3:14:29.216 PM]: No config file path found. Client config will not be used."}
+{"level":"INFO","message":"[3:14:29.216 PM]: Easy Logging is disabled as no config has been found"}
+{"level":"INFO","message":"[3:14:33.061 PM]: Connection[id: 7336638e-7d3f-4229-85b5-7511d4981763] - authentication successful using: EXTERNALBROWSER"}
+{"level":"INFO","message":"[3:14:33.524 PM]: Connection[id: 7336638e-7d3f-4229-85b5-7511d4981763] - connection established successfully after 4310.03 milliseconds"}
+{"level":"INFO","message":"[10:10:24.485 AM]: Creating new connection object"}
+{"level":"INFO","message":"[10:10:24.490 AM]: Creating Connection[id: d047e0c7-f287-425a-a0f5-454483e095a3] with host: SIPNVNH-YQ43144.snowflakecomputing.com, account: SIPNVNH-YQ43144, accessUrl: https://SIPNVNH-YQ43144.snowflakecomputing.com, user: MAYUKH.CHAKRABORTY@ZERONORTH.COM, role: READER, database: undefined, schema: undefined, warehouse: ETL_WH_SMALL, proxy was not configured, password is not provided, region: undefined, authenticator: EXTERNALBROWSER, ocsp mode: INSECURE, os: darwin, os version: 27.2.0"}
+{"level":"INFO","message":"[10:10:24.490 AM]: Connection[id: d047e0c7-f287-425a-a0f5-454483e095a3] additional details: passcode in password is provided, passcode is not provided, private key is not provided, application: undefined, client name: snowflake-sdk, client version: 3.4.1, retry timeout: 300, private key path: undefined, private key pass is not provided, client store temporary credential: false, browser response timeout: 120000"}
+{"level":"INFO","message":"[10:10:24.490 AM]: Connection[id: d047e0c7-f287-425a-a0f5-454483e095a3] - connection object created successfully."}
+{"level":"INFO","message":"[10:10:24.490 AM]: Connection[id: d047e0c7-f287-425a-a0f5-454483e095a3] - async connecting. Associated Snowflake domain: GLOBAL"}
+{"level":"INFO","message":"[10:10:24.490 AM]: Trying to initialize Easy Logging"}
+{"level":"INFO","message":"[10:10:24.492 AM]: No client config detected."}
+{"level":"INFO","message":"[10:10:24.492 AM]: No config file path found. Client config will not be used."}
+{"level":"INFO","message":"[10:10:24.492 AM]: Easy Logging is disabled as no config has been found"}
+{"level":"INFO","message":"[10:10:28.896 AM]: Connection[id: d047e0c7-f287-425a-a0f5-454483e095a3] - authentication successful using: EXTERNALBROWSER"}
+{"level":"INFO","message":"[10:10:29.315 AM]: Connection[id: d047e0c7-f287-425a-a0f5-454483e095a3] - connection established successfully after 4824.96 milliseconds"}

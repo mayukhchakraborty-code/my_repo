@@ -1,0 +1,21 @@
+{
+  "_what_this_is": "Real mt PORT report, CONSUMPTION section only, reasons that have something filled in",
+  "imo": 9708617,
+  "reportType": "PORT",
+  "submittedDateUtc": "2026-12-03 04:42:10+00:00",
+  "source_report_id": "60d617c2fe569dcbbfdf2ae7940e1b86",
+  "sections": [
+    {
+      "type": "CONSUMPTION",
+      "data": {
+        "subFuelConsumers": {
+          "boilers": {
+            "raisingCargoTemperature": {
+              "vlsfo": 1.4
+            }
+          }
+        }
+      }
+    }
+  ]
+}

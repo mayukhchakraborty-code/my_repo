@@ -1,0 +1,10 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "veslink-kpi-dashboard",
+      "url": "http://localhost:8511",
+      "port": 8511
+    }
+  ]
+}

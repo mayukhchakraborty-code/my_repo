@@ -1,0 +1,61 @@
+{
+  "id": "8c55c09d-aa0d-59d3-9eae-ead1549d305e",
+  "submittedDateUtc": "2026-11-20T15:01:41+00:00",
+  "startDate": null,
+  "referenceId": "traf-ihs-BAHLA-v3",
+  "finishDate": "2025-12-04T09:00:00+00:00",
+  "imo": 9870812,
+  "reportVersionId": "traf-ihs-BAHLA-v3-OFF_HIRE",
+  "reportType": "OFF_HIRE",
+  "sections": [
+    {
+      "type": "REPORTING_PERIOD",
+      "data": {
+        "startDate": null,
+        "finishDate": "2025-12-04T09:00:00+00:00",
+        "durationHours": null
+      }
+    },
+    {
+      "type": "OFF_HIRE_EVENT",
+      "data": {
+        "delayType": "Off_Hire",
+        "reasonForDelay": null,
+        "offHirePerGrade": {
+          "hsfo": {
+            "consumption": 125.0
+          },
+          "vlsfo": {
+            "consumption": 184.6
+          },
+          "mgo": {
+            "consumption": 148.6
+          }
+        }
+      }
+    },
+    {
+      "type": "GENERAL_COMMENTS",
+      "data": {
+        "remark": "Trafigura IHS ledger; voyage 3; WET FREIGHT; VLCC"
+      }
+    }
+  ],
+  "deleted": false,
+  "syntheticReport": true,
+  "metaData": {
+    "source": "trafigura_offhire_api",
+    "sourceVesselName": "BAHLA",
+    "sourceVoyageNo": 3,
+    "sourceRows": 8,
+    "customReport": false
+  },
+  "validationIssues": [
+    "START_DATE_MISSING: API/Excel has no off-hire start",
+    "FINISH_IS_VOYAGE_COMPLETE: not the off-hire end",
+    "REASON_MISSING: no reasonForDelay in source",
+    "MULTIPLE_POSTINGS: >1 row per fuel in voyage (netted)"
+  ],
+  "isValid": true,
+  "tenant": "trafigura"
+}

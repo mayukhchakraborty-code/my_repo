@@ -1,0 +1,55 @@
+{
+  "id": "22065674-4aa0-5e7c-a833-42694c6a1f6b",
+  "submittedDateUtc": "2026-11-20T15:01:41+00:00",
+  "startDate": null,
+  "referenceId": "traf-ihs-CLIPPER_QUITO-v2",
+  "finishDate": "2026-07-06T21:30:00+00:00",
+  "imo": null,
+  "reportVersionId": "traf-ihs-CLIPPER_QUITO-v2-OFF_HIRE",
+  "reportType": "OFF_HIRE",
+  "sections": [
+    {
+      "type": "REPORTING_PERIOD",
+      "data": {
+        "startDate": null,
+        "finishDate": "2026-07-06T21:30:00+00:00",
+        "durationHours": null
+      }
+    },
+    {
+      "type": "OFF_HIRE_EVENT",
+      "data": {
+        "delayType": "Off_Hire",
+        "reasonForDelay": null,
+        "offHirePerGrade": {
+          "mgo": {
+            "consumption": 75.9
+          }
+        }
+      }
+    },
+    {
+      "type": "GENERAL_COMMENTS",
+      "data": {
+        "remark": "Trafigura IHS ledger; voyage 2; WET FREIGHT; VLGC"
+      }
+    }
+  ],
+  "deleted": false,
+  "syntheticReport": true,
+  "metaData": {
+    "source": "trafigura_offhire_api",
+    "sourceVesselName": "CLIPPER QUITO",
+    "sourceVoyageNo": 2,
+    "sourceRows": 1,
+    "customReport": false
+  },
+  "validationIssues": [
+    "IMO_NOT_FOUND: vessel name not matched in MDA",
+    "START_DATE_MISSING: API/Excel has no off-hire start",
+    "FINISH_IS_VOYAGE_COMPLETE: not the off-hire end",
+    "REASON_MISSING: no reasonForDelay in source"
+  ],
+  "isValid": false,
+  "tenant": "trafigura"
+}

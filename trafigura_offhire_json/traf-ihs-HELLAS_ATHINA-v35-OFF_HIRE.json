@@ -1,0 +1,58 @@
+{
+  "id": "29682d5f-b297-59e0-b47d-5a887db9adc7",
+  "submittedDateUtc": "2026-11-20T15:01:41+00:00",
+  "startDate": null,
+  "referenceId": "traf-ihs-HELLAS_ATHINA-v35",
+  "finishDate": "2026-08-11T00:01:00+00:00",
+  "imo": null,
+  "reportVersionId": "traf-ihs-HELLAS_ATHINA-v35-OFF_HIRE",
+  "reportType": "OFF_HIRE",
+  "sections": [
+    {
+      "type": "REPORTING_PERIOD",
+      "data": {
+        "startDate": null,
+        "finishDate": "2026-08-11T00:01:00+00:00",
+        "durationHours": null
+      }
+    },
+    {
+      "type": "OFF_HIRE_EVENT",
+      "data": {
+        "delayType": "Off_Hire",
+        "reasonForDelay": null,
+        "offHirePerGrade": {
+          "vlsfo": {
+            "consumption": 278.3
+          },
+          "mgo": {
+            "consumption": 245.9
+          }
+        }
+      }
+    },
+    {
+      "type": "GENERAL_COMMENTS",
+      "data": {
+        "remark": "Trafigura IHS ledger; voyage 35; WET FREIGHT; LNG"
+      }
+    }
+  ],
+  "deleted": false,
+  "syntheticReport": true,
+  "metaData": {
+    "source": "trafigura_offhire_api",
+    "sourceVesselName": "HELLAS ATHINA",
+    "sourceVoyageNo": 35,
+    "sourceRows": 2,
+    "customReport": false
+  },
+  "validationIssues": [
+    "IMO_NOT_FOUND: vessel name not matched in MDA",
+    "START_DATE_MISSING: API/Excel has no off-hire start",
+    "FINISH_IS_VOYAGE_COMPLETE: not the off-hire end",
+    "REASON_MISSING: no reasonForDelay in source"
+  ],
+  "isValid": false,
+  "tenant": "trafigura"
+}

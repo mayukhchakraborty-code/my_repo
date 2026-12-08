@@ -1,0 +1,57 @@
+{
+  "id": "584210d2-bf22-53d6-97b8-42dfed163af5",
+  "submittedDateUtc": "2026-11-20T15:01:41+00:00",
+  "startDate": null,
+  "referenceId": "traf-ihs-SEA_PHANTOM-v99",
+  "finishDate": "2026-06-22T16:30:00+00:00",
+  "imo": 9326653,
+  "reportVersionId": "traf-ihs-SEA_PHANTOM-v99-OFF_HIRE",
+  "reportType": "OFF_HIRE",
+  "sections": [
+    {
+      "type": "REPORTING_PERIOD",
+      "data": {
+        "startDate": null,
+        "finishDate": "2026-06-22T16:30:00+00:00",
+        "durationHours": null
+      }
+    },
+    {
+      "type": "OFF_HIRE_EVENT",
+      "data": {
+        "delayType": "Off_Hire",
+        "reasonForDelay": null,
+        "offHirePerGrade": {
+          "vlsfo": {
+            "consumption": 26.4
+          },
+          "mgo": {
+            "consumption": 3.0
+          }
+        }
+      }
+    },
+    {
+      "type": "GENERAL_COMMENTS",
+      "data": {
+        "remark": "Trafigura IHS ledger; voyage 99; WET FREIGHT; BUNKER BARGE"
+      }
+    }
+  ],
+  "deleted": false,
+  "syntheticReport": true,
+  "metaData": {
+    "source": "trafigura_offhire_api",
+    "sourceVesselName": "Sea Phantom",
+    "sourceVoyageNo": 99,
+    "sourceRows": 2,
+    "customReport": false
+  },
+  "validationIssues": [
+    "START_DATE_MISSING: API/Excel has no off-hire start",
+    "FINISH_IS_VOYAGE_COMPLETE: not the off-hire end",
+    "REASON_MISSING: no reasonForDelay in source"
+  ],
+  "isValid": true,
+  "tenant": "trafigura"
+}

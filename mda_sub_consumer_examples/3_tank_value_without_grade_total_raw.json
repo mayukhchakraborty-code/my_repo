@@ -1,0 +1,29 @@
+{
+  "_what_this_is": "Real trafigura PORT report, CONSUMPTION section only, reasons that have something filled in",
+  "imo": 9461697,
+  "reportType": "PORT",
+  "submittedDateUtc": "2026-11-13 21:16:30+00:00",
+  "source_report_id": "dd77a8018691684498e42f7327f92416",
+  "sections": [
+    {
+      "type": "CONSUMPTION",
+      "data": {
+        "subFuelConsumers": {
+          "auxEngine": {
+            "ballastTransfer": {
+              "consumptionPerTank": {
+                "tank1": {
+                  "equipment": {
+                    "id": "20b50377-6823-45db-8717-423168499e84",
+                    "name": "DO SERV TK"
+                  },
+                  "quantity": 0.7
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

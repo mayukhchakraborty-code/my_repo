@@ -1,0 +1,18 @@
+{
+  "name": "zap-snowflake-tool-server",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "node --test",
+    "start": "node --env-file-if-exists=.env.local server.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "private": "true",
+  "dependencies": {
+    "snowflake-sdk": "^3.4.1"
+  }
+}

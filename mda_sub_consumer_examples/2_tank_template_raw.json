@@ -1,0 +1,38 @@
+{
+  "_what_this_is": "Real cmbtech SEA report, CONSUMPTION section only, reasons that have something filled in",
+  "imo": 9749025,
+  "reportType": "SEA",
+  "submittedDateUtc": "2026-12-02 14:15:46+00:00",
+  "source_report_id": "ce080ae566ce13540b7a6e8f9b65f165",
+  "sections": [
+    {
+      "type": "CONSUMPTION",
+      "data": {
+        "subFuelConsumers": {
+          "boilers": {
+            "tankCleaning": {
+              "consumptionPerTank": {
+                "tank4": {
+                  "equipment": {
+                    "id": "806512e0-63dc-41d9-a038-c95b7a62e767",
+                    "name": "MGO (P)"
+                  },
+                  "quantity": 0.5
+                },
+                "tank9": {
+                  "equipment": {
+                    "id": "608c0aa0-c98d-4673-9a49-2bc96b9c279e",
+                    "name": "No1 HFO (S)"
+                  },
+                  "quantity": 11
+                }
+              },
+              "mgo": 0.5,
+              "vlsfo": 11
+            }
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+vessel,voyage,imo,finish_date,off_hire_per_grade,is_valid
+ACACIA RUBRA,175,9468530,2025-10-28T15:50:00+00:00,"{""mgo"": {""consumption"": 45.56}, ""ulsfo"": {""consumption"": 44.3}}",True
+ADVANTAGE LIFE,21,9708564,2026-03-19T17:30:00+00:00,"{""mgo"": {""consumption"": 191.92}}",True
+ALMI SUN,4,9579535,2025-11-17T09:00:00+00:00,"{""vlsfo"": {""consumption"": 0.9}}",True
+ALPINE EAGLE,47,9366275,2025-12-09T14:00:00+00:00,"{""mgo"": {""consumption"": 10.6}}",True
+AMASYA,99,9747326,2026-08-02T11:18:00+00:00,"{""vlsfo"": {""consumption"": 148.279}, ""mgo"": {""consumption"": 100.209}}",True
+ANTALYA,93,9747338,2026-08-28T09:00:00+00:00,"{""vlsfo"": {""consumption"": 59.4561}, ""mgo"": {""consumption"": 129.561}}",True
+BAHLA,3,9870812,2025-12-04T09:00:00+00:00,"{""hsfo"": {""consumption"": 125.0}, ""vlsfo"": {""consumption"": 184.6}, ""mgo"": {""consumption"": 148.6}}",True
+BUNGO CROWN,15,9925875,2025-11-14T00:30:00+00:00,"{""mgo"": {""consumption"": 29.6}}",True
+CAPE EVOLUZIONE,7,9469699,2026-09-16T02:18:00+00:00,"{""vlsfo"": {""consumption"": 35.95}, ""mgo"": {""consumption"": 0.68}}",True
+CL YUWA,1,9985526,2026-03-26T12:18:00+00:00,"{""mgo"": {""consumption"": 1.18}}",True
+CLIO,51,9396660,2026-05-31T09:30:00+00:00,"{""mgo"": {""consumption"": 5.5}}",True
+CLIPPER EXPLORER,37,,2026-06-18T16:42:00+00:00,"{""hsfo"": {""consumption"": 2.0}, ""mgo"": {""consumption"": 1.6}}",False
+CLIPPER QUITO,2,,2026-07-06T21:30:00+00:00,"{""mgo"": {""consumption"": 75.9}}",False
+DALE EX RIDGEBURY ELVIA,51,9353084,2025-12-08T21:12:00+00:00,"{""vlsfo"": {""consumption"": 3.2}, ""mgo"": {""consumption"": 160.9}}",True
+DARYA MAYA,15,9575149,2026-07-26T12:36:00+00:00,"{""vlsfo"": {""consumption"": 4.3}}",True
+DHALKUT,5,9888601,2025-12-24T09:30:00+00:00,"{""hsfo"": {""consumption"": 385.3}, ""mgo"": {""consumption"": 167.3}}",True
+DHT LEOPARD,17,9733961,2025-12-19T13:30:00+00:00,"{""hsfo"": {""consumption"": 54.9}, ""mgo"": {""consumption"": 180.0}}",True
+DOM EXPLORER,52,,2026-08-25T08:00:00+00:00,"{""hsfo"": {""consumption"": 6.45}}",False
+EASTERLY JUPITER,22,9383962,2026-01-20T12:30:00+00:00,"{""mgo"": {""consumption"": 2.24}}",True
+ECO REVOLUTION,73,9725598,2026-01-21T19:45:00+00:00,"{""mgo"": {""consumption"": 214.1}}",True
+ECO WEST COAST,7,9902811,2026-07-17T13:00:00+00:00,"{""hsfo"": {""consumption"": 50.36}, ""vlsfo"": {""consumption"": 139.14}, ""mgo"": {""consumption"": 39.98}}",True
+FUTURE EXPLORER,15,,2025-12-29T12:00:00+00:00,"{""vlsfo"": {""consumption"": 241.1}, ""mgo"": {""consumption"": 103.599}}",False
+GEM NO. 2,4,9735373,2025-11-10T19:00:00+00:00,"{""mgo"": {""consumption"": 20.3}}",True
+GEM NO. 2,5,9735373,2025-12-28T12:00:00+00:00,"{""mgo"": {""consumption"": 7.8}}",True
+GEM NO. 2,6,9735373,2026-02-06T04:30:00+00:00,"{""mgo"": {""consumption"": 16.1}}",True
+GRAMPUS EVER,1,,2025-12-06T17:48:00+00:00,"{""vlsfo"": {""consumption"": 1.49}, ""mgo"": {""consumption"": 0.13}}",False
+HELLAS ATHINA,35,,2026-08-11T00:01:00+00:00,"{""vlsfo"": {""consumption"": 278.3}, ""mgo"": {""consumption"": 245.9}}",False
+HELLAS DIANA,35,,2026-04-03T12:00:00+00:00,"{""vlsfo"": {""consumption"": 186.2}, ""mgo"": {""consumption"": 279.7}}",False
+HW OTTO,43,9394040,2026-01-12T23:00:00+00:00,"{""vlsfo"": {""consumption"": 70.7}, ""mgo"": {""consumption"": 74.6}}",True
+JENGGALA NASSIM,5,9457907,2025-12-28T09:18:00+00:00,"{""hsfo"": {""consumption"": 7.27}}",True
+JENGGALA NASSIM,6,9457907,2026-02-04T18:00:00+00:00,"{""mgo"": {""consumption"": 2.1}}",True
+LEO GREEN,7,,2026-05-05T11:42:00+00:00,"{""hsfo"": {""consumption"": 63.427}, ""mgo"": {""consumption"": 10.559}}",False
+LEO GREEN,8,,2026-07-07T18:30:00+00:00,"{""hsfo"": {""consumption"": 76.19}, ""mgo"": {""consumption"": 158.15}}",False
+MARIA GLORY,14,9314909,2026-04-26T13:36:00+00:00,"{""vlsfo"": {""consumption"": 5.1}}",True
+MARLIN AMETRINE,113,9697234,2025-10-09T02:42:00+00:00,"{""mgo"": {""consumption"": 4.7}}",True
+MARLIN AMETRINE,114,9697234,2025-11-21T12:30:00+00:00,"{""hsfo"": {""consumption"": 1.6}, ""mgo"": {""consumption"": 0.7}}",True
+MARLIN AMETRINE,116,9697234,2026-03-03T03:30:00+00:00,"{""hsfo"": {""consumption"": 131.0}, ""mgo"": {""consumption"": 70.8}}",True
+MARLIN AMMOLITE,100,9697246,2026-08-06T08:06:00+00:00,"{""hsfo"": {""consumption"": 652.37}, ""mgo"": {""consumption"": 104.51}}",True
+MARLIN AQUAMARINE,107,9721906,2026-07-07T11:00:00+00:00,"{""hsfo"": {""consumption"": 425.1}, ""mgo"": {""consumption"": 136.1}}",True
+MARLIN AVENTURINE,93,9721918,2026-07-25T06:00:00+00:00,"{""hsfo"": {""consumption"": 126.2}, ""mgo"": {""consumption"": 116.6}}",True
+MARLIN AZURITE,100,9721920,2025-12-15T16:00:00+00:00,"{""mgo"": {""consumption"": 3.9}}",True
+MARLIN AZURITE,104,9721920,2026-03-02T15:00:00+00:00,"{""mgo"": {""consumption"": 7.88}}",True
+MARLIN AZURITE,106,9721920,2026-05-14T10:00:00+00:00,"{""hsfo"": {""consumption"": 205.2}, ""mgo"": {""consumption"": 187.9}}",True
+MARLIN PEARL,182,9468530,2026-07-18T21:00:00+00:00,"{""vlsfo"": {""consumption"": 165.5}, ""mgo"": {""consumption"": 146.004}, ""ulsfo"": {""consumption"": 17.22}}",True
+METIS MARU,3,9767778,2026-07-25T09:42:00+00:00,"{""mgo"": {""consumption"": 14.66}}",True
+MONJASA MASTER,25,9461659,2026-01-12T11:30:00+00:00,"{""vlsfo"": {""consumption"": 63.3}, ""mgo"": {""consumption"": 0.2}}",True
+NANJING CONFIDENCE,5,9769697,2026-07-07T05:48:00+00:00,"{""mgo"": {""consumption"": 1.029}}",True
+NAVIG8 MARTINEZ,11,9482847,2026-02-09T16:24:00+00:00,"{""vlsfo"": {""consumption"": 514.366}, ""mgo"": {""consumption"": 99.46}}",True
+NAVIGATOR CERES,26,,2025-11-02T11:00:00+00:00,"{""vlsfo"": {""consumption"": 81.7}, ""mgo"": {""consumption"": 52.7}}",False
+NAVIGATOR CETO,29,,2026-02-18T11:00:00+00:00,"{""vlsfo"": {""consumption"": 175.3}, ""mgo"": {""consumption"": 94.5}}",False
+NAVIGATOR COPERNICO,26,,2025-12-21T11:00:00+00:00,{},False
+NAVIGATOR COPERNICO,29,,2026-04-30T20:18:00+00:00,"{""vlsfo"": {""consumption"": 136.6}, ""mgo"": {""consumption"": 91.1}}",False
+NORTH ISLAND,1,9705304,2025-12-30T06:00:00+00:00,"{""mgo"": {""consumption"": 0.2719}}",True
+OCEAN BREEZE,47,9391529,2026-08-02T19:06:00+00:00,"{""mgo"": {""consumption"": 46.09}}",True
+ORIENT PACE,2,9450753,2026-04-25T13:20:00+00:00,"{""vlsfo"": {""consumption"": 5.7}}",True
+PACIFIC JULIA,6,9772046,2026-09-16T12:00:00+00:00,"{""hsfo"": {""consumption"": 9.33}, ""mgo"": {""consumption"": 26.471}}",True
+PEPPINO,1,9586708,2026-01-27T08:15:00+00:00,"{""vlsfo"": {""consumption"": 0.129}}",True
+PERTAMINA PRIME,22,9888508,2026-07-30T13:00:00+00:00,"{""hsfo"": {""consumption"": 82.29}, ""mgo"": {""consumption"": 264.28}}",True
+PRT ACE,2,9713466,2026-01-17T22:20:00+00:00,"{""vlsfo"": {""consumption"": 0.01}}",True
+SC LEGACY,10,9346067,2025-12-28T20:00:00+00:00,"{""mgo"": {""consumption"": 1.9}}",True
+SEA PHANTOM,99,9326653,2026-06-22T16:30:00+00:00,"{""vlsfo"": {""consumption"": 26.4}, ""mgo"": {""consumption"": 3.0}}",True
+SEAWAYS CREST,22,9387920,2025-11-17T09:00:00+00:00,"{""vlsfo"": {""consumption"": 16.0}}",True
+SEAWAYS CREST,26,9387920,2026-04-26T05:12:00+00:00,"{""vlsfo"": {""consumption"": 6.45}}",True
+SEAWAYS LILY,36,9354894,2026-04-12T15:00:00+00:00,"{""vlsfo"": {""consumption"": 89.29}, ""mgo"": {""consumption"": 14.5}}",True
+SFL TIGER,32,9664809,2026-05-25T02:30:00+00:00,"{""hsfo"": {""consumption"": 4.3}, ""mgo"": {""consumption"": 1.0}}",True
+SILVER HOUSTON,13,9683403,2026-06-18T19:42:00+00:00,"{""mgo"": {""consumption"": 74.01}}",True
+SPYROS,26,9877171,2025-11-12T20:12:00+00:00,"{""hsfo"": {""consumption"": 454.0}, ""mgo"": {""consumption"": 185.5}}",True
+STEFANOS D,1,9972610,2025-11-26T07:45:00+00:00,"{""hsfo"": {""consumption"": 4.985}}",True
+STELLA POLARIS,25,9187057,2025-12-04T10:30:00+00:00,"{""mgo"": {""consumption"": 13.2}}",True
+STELLA POLARIS,33,9187057,2026-08-02T21:45:00+00:00,"{""mgo"": {""consumption"": 3.2}}",True
+STRENGTH,21,9418145,2026-03-31T13:30:00+00:00,"{""vlsfo"": {""consumption"": 1.3}}",True
+STRENGTH,23,9418145,2026-06-13T15:42:00+00:00,"{""mgo"": {""consumption"": 18.6}}",True
+SUNNY APATITE,123,9721891,2026-01-26T20:00:00+00:00,"{""vlsfo"": {""consumption"": 13.4}, ""mgo"": {""consumption"": 2.2}}",True
+SUNNY APATITE,129,9721891,2026-05-30T14:18:00+00:00,"{""vlsfo"": {""consumption"": 255.7}, ""mgo"": {""consumption"": 57.2}}",True
+TAHO AMERICA,4,9846055,2025-10-05T10:00:00+00:00,"{""vlsfo"": {""consumption"": 25.262}, ""mgo"": {""consumption"": 0.06}}",True
+TP PROMISE,5,1035765,2026-09-25T20:54:00+00:00,"{""vlsfo"": {""consumption"": 4.3}}",True
+WORLD VIRTUE,41,9860374,2025-10-09T09:00:00+00:00,"{""hsfo"": {""consumption"": 18.515}}",True
+YAMI BENEFIT,7,1036020,2026-06-10T05:12:00+00:00,"{""mgo"": {""consumption"": 0.12}}",True
+YUYO,3,,2025-12-16T23:30:00+00:00,"{""hsfo"": {""consumption"": 79.471}, ""mgo"": {""consumption"": 114.9}}",False

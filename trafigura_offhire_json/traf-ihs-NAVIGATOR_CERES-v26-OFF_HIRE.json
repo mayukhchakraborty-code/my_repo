@@ -1,0 +1,58 @@
+{
+  "id": "407b6020-4810-5e87-8362-c406772ba4a3",
+  "submittedDateUtc": "2026-11-20T15:01:41+00:00",
+  "startDate": null,
+  "referenceId": "traf-ihs-NAVIGATOR_CERES-v26",
+  "finishDate": "2025-11-02T11:00:00+00:00",
+  "imo": null,
+  "reportVersionId": "traf-ihs-NAVIGATOR_CERES-v26-OFF_HIRE",
+  "reportType": "OFF_HIRE",
+  "sections": [
+    {
+      "type": "REPORTING_PERIOD",
+      "data": {
+        "startDate": null,
+        "finishDate": "2025-11-02T11:00:00+00:00",
+        "durationHours": null
+      }
+    },
+    {
+      "type": "OFF_HIRE_EVENT",
+      "data": {
+        "delayType": "Off_Hire",
+        "reasonForDelay": null,
+        "offHirePerGrade": {
+          "vlsfo": {
+            "consumption": 81.7
+          },
+          "mgo": {
+            "consumption": 52.7
+          }
+        }
+      }
+    },
+    {
+      "type": "GENERAL_COMMENTS",
+      "data": {
+        "remark": "Trafigura IHS ledger; voyage 26; WET FREIGHT; HANDY - GAS"
+      }
+    }
+  ],
+  "deleted": false,
+  "syntheticReport": true,
+  "metaData": {
+    "source": "trafigura_offhire_api",
+    "sourceVesselName": "NAVIGATOR CERES",
+    "sourceVoyageNo": 26,
+    "sourceRows": 2,
+    "customReport": false
+  },
+  "validationIssues": [
+    "IMO_NOT_FOUND: vessel name not matched in MDA",
+    "START_DATE_MISSING: API/Excel has no off-hire start",
+    "FINISH_IS_VOYAGE_COMPLETE: not the off-hire end",
+    "REASON_MISSING: no reasonForDelay in source"
+  ],
+  "isValid": false,
+  "tenant": "trafigura"
+}

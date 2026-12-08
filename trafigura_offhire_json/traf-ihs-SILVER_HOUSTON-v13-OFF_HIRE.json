@@ -1,0 +1,55 @@
+{
+  "id": "d5751329-54c4-5108-92f8-ac5048796b20",
+  "submittedDateUtc": "2026-11-20T15:01:41+00:00",
+  "startDate": null,
+  "referenceId": "traf-ihs-SILVER_HOUSTON-v13",
+  "finishDate": "2026-06-18T19:42:00+00:00",
+  "imo": 9683403,
+  "reportVersionId": "traf-ihs-SILVER_HOUSTON-v13-OFF_HIRE",
+  "reportType": "OFF_HIRE",
+  "sections": [
+    {
+      "type": "REPORTING_PERIOD",
+      "data": {
+        "startDate": null,
+        "finishDate": "2026-06-18T19:42:00+00:00",
+        "durationHours": null
+      }
+    },
+    {
+      "type": "OFF_HIRE_EVENT",
+      "data": {
+        "delayType": "Off_Hire",
+        "reasonForDelay": null,
+        "offHirePerGrade": {
+          "mgo": {
+            "consumption": 74.01
+          }
+        }
+      }
+    },
+    {
+      "type": "GENERAL_COMMENTS",
+      "data": {
+        "remark": "Trafigura IHS ledger; voyage 13; WET FREIGHT; MR"
+      }
+    }
+  ],
+  "deleted": false,
+  "syntheticReport": true,
+  "metaData": {
+    "source": "trafigura_offhire_api",
+    "sourceVesselName": "SILVER HOUSTON",
+    "sourceVoyageNo": 13,
+    "sourceRows": 5,
+    "customReport": false
+  },
+  "validationIssues": [
+    "START_DATE_MISSING: API/Excel has no off-hire start",
+    "FINISH_IS_VOYAGE_COMPLETE: not the off-hire end",
+    "REASON_MISSING: no reasonForDelay in source",
+    "MULTIPLE_POSTINGS: >1 row per fuel in voyage (netted)"
+  ],
+  "isValid": true,
+  "tenant": "trafigura"
+}

@@ -1,0 +1,8 @@
+id: marine
+name: Marine Engineering
+summary: |
+  Marine engineering reference knowledge: ship fuels and alternative fuels, IMO and EU emissions
+  regulation (CII, EEXI, EU ETS, FuelEU, IMO Net-Zero Framework), ship performance and efficiency
+  calculations, and a glossary of maritime abbreviations. Use for questions about how ships,
+  engines and fuels work or what a regulation requires. Has no tools, only reference text.
+visibility: dev

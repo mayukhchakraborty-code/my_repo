@@ -1,0 +1,61 @@
+{
+  "id": "147e6401-8eb2-5d3d-80cd-6d93787ee743",
+  "submittedDateUtc": "2026-11-20T15:01:41+00:00",
+  "startDate": null,
+  "referenceId": "traf-ihs-MARLIN_PEARL-v182",
+  "finishDate": "2026-07-18T21:00:00+00:00",
+  "imo": 9468530,
+  "reportVersionId": "traf-ihs-MARLIN_PEARL-v182-OFF_HIRE",
+  "reportType": "OFF_HIRE",
+  "sections": [
+    {
+      "type": "REPORTING_PERIOD",
+      "data": {
+        "startDate": null,
+        "finishDate": "2026-07-18T21:00:00+00:00",
+        "durationHours": null
+      }
+    },
+    {
+      "type": "OFF_HIRE_EVENT",
+      "data": {
+        "delayType": "Off_Hire",
+        "reasonForDelay": null,
+        "offHirePerGrade": {
+          "vlsfo": {
+            "consumption": 165.5
+          },
+          "mgo": {
+            "consumption": 146.004
+          },
+          "ulsfo": {
+            "consumption": 17.22
+          }
+        }
+      }
+    },
+    {
+      "type": "GENERAL_COMMENTS",
+      "data": {
+        "remark": "Trafigura IHS ledger; voyage 182; WET FREIGHT; BITUMEN"
+      }
+    }
+  ],
+  "deleted": false,
+  "syntheticReport": true,
+  "metaData": {
+    "source": "trafigura_offhire_api",
+    "sourceVesselName": "MARLIN PEARL",
+    "sourceVoyageNo": 182,
+    "sourceRows": 7,
+    "customReport": false
+  },
+  "validationIssues": [
+    "START_DATE_MISSING: API/Excel has no off-hire start",
+    "FINISH_IS_VOYAGE_COMPLETE: not the off-hire end",
+    "REASON_MISSING: no reasonForDelay in source",
+    "MULTIPLE_POSTINGS: >1 row per fuel in voyage (netted)"
+  ],
+  "isValid": true,
+  "tenant": "trafigura"
+}

@@ -1,0 +1,10 @@
+id: snowflake
+name: Snowflake Data
+summary: |
+  Query the company's Snowflake data warehouse (read-only). Best documented data: vessel noon reports in
+  PROD_ACCESS.MDA_REPORTS (reports, fuel consumption, bunkering, remaining on board, cargo, navigation, weather,
+  main engine, equipment, operating conditions, idle port stays). Use when the user asks for real data about
+  vessels, voyages, fuel consumption, bunkers or reports: counts, totals, trends, lists or lookups.
+  Workflow: read the table docs, then snowflake_runQuery with ONE SELECT using fully-qualified names; use
+  snowflake_listDatabases / listSchemas / listTables to explore anything not documented.
+visibility: dev

@@ -1,0 +1,24 @@
+# OPTIONAL - only to turn on "Download report" (.xlsx) and "Tenant PDF report".
+# For the Snowsight container runtime: replace the workspace's pyproject.toml with this.
+# Packages come from Snowflake's PyPI repository (the PUBLIC role has
+# SNOWFLAKE.PYPI_REPOSITORY_USER in this account). If the app then fails to start,
+# put the original pyproject.toml back: the app works without these three packages.
+
+[project]
+name = "streamlit-app"
+requires-python = "~=3.11.0"
+version = "0.0.1"
+description = ""
+dependencies = [
+    "streamlit[snowflake]",
+    "openpyxl",
+    "reportlab",
+    "matplotlib",
+]
+
+[tool.uv]
+constraint-dependencies = ["numba>=0.56.0"]
+exclude-newer = "7 days"
+
+[tool.uv.exclude-newer-package]
+streamlit = false

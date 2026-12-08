@@ -1,0 +1,60 @@
+{
+  "id": "5436b7c4-861b-5898-b430-904da7552a98",
+  "submittedDateUtc": "2026-11-20T15:01:41+00:00",
+  "startDate": null,
+  "referenceId": "traf-ihs-ECO_WEST_COAST-v7",
+  "finishDate": "2026-07-17T13:00:00+00:00",
+  "imo": 9902811,
+  "reportVersionId": "traf-ihs-ECO_WEST_COAST-v7-OFF_HIRE",
+  "reportType": "OFF_HIRE",
+  "sections": [
+    {
+      "type": "REPORTING_PERIOD",
+      "data": {
+        "startDate": null,
+        "finishDate": "2026-07-17T13:00:00+00:00",
+        "durationHours": null
+      }
+    },
+    {
+      "type": "OFF_HIRE_EVENT",
+      "data": {
+        "delayType": "Off_Hire",
+        "reasonForDelay": null,
+        "offHirePerGrade": {
+          "hsfo": {
+            "consumption": 50.36
+          },
+          "vlsfo": {
+            "consumption": 139.14
+          },
+          "mgo": {
+            "consumption": 39.98
+          }
+        }
+      }
+    },
+    {
+      "type": "GENERAL_COMMENTS",
+      "data": {
+        "remark": "Trafigura IHS ledger; voyage 7; WET FREIGHT; SUEZMAX"
+      }
+    }
+  ],
+  "deleted": false,
+  "syntheticReport": true,
+  "metaData": {
+    "source": "trafigura_offhire_api",
+    "sourceVesselName": "ECO WEST COAST",
+    "sourceVoyageNo": 7,
+    "sourceRows": 3,
+    "customReport": false
+  },
+  "validationIssues": [
+    "START_DATE_MISSING: API/Excel has no off-hire start",
+    "FINISH_IS_VOYAGE_COMPLETE: not the off-hire end",
+    "REASON_MISSING: no reasonForDelay in source"
+  ],
+  "isValid": true,
+  "tenant": "trafigura"
+}

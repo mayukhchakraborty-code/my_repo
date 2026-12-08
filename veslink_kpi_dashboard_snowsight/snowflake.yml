@@ -1,0 +1,19 @@
+# Optional: deploy with the Snowflake CLI instead of deploy.sql
+#   snow streamlit deploy --replace --database <APP_DB> --schema <APP_SCHEMA>
+definition_version: 2
+entities:
+  veslink_kpi_dashboard:
+    type: streamlit
+    identifier:
+      name: veslink_kpi_dashboard
+    title: Veslink Outbound KPIs
+    query_warehouse: <WAREHOUSE>
+    main_file: streamlit_app.py
+    stage: veslink_kpi_stage
+    artifacts:
+      - streamlit_app.py
+      - environment.yml
+      - utils/__init__.py
+      - utils/snowflake_session.py
+      - utils/kpi_utils.py
+      - utils/pdf_report.py
